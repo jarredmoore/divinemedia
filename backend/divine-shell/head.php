@@ -5,13 +5,13 @@ if (!defined('DM_ROUTE_SHELL_INCLUDED')) {
     $dmFrontendRedirect=dirname(__DIR__).'/divine-api/public-redirect.php';
     if(is_file($dmFrontendRedirect)){require_once $dmFrontendRedirect;}
 
-    $dmThemeValues = ['default', 'code-black', 'cold-black', 'cozy'];
+    $dmThemeValues = ['default', 'code-black', 'cold-black', 'cozy', 'cozy-creative'];
     $dmRequestedTheme = $_GET['theme'] ?? null;
     $dmCookieTheme = $_COOKIE['dm_view_theme'] ?? null;
     $dmTheme = is_string($dmRequestedTheme) && in_array($dmRequestedTheme, $dmThemeValues, true)
         ? $dmRequestedTheme : (is_string($dmCookieTheme) && in_array($dmCookieTheme, $dmThemeValues, true) ? $dmCookieTheme : 'default');
     if ($dmTheme === 'cold-black') $dmTheme = 'code-black';
-    if ($dmTheme === 'cozy') $dmTheme = 'default';
+    if (in_array($dmTheme, ['cozy', 'cozy-creative'], true)) $dmTheme = 'default';
     $dmHost = strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? '')[0]);
     if (!headers_sent() && in_array($dmHost, ['divinemedia.us', 'www.divinemedia.us', 'media.divinemedia.us'], true)) {
         setcookie('dm_view_theme', $dmTheme, ['expires'=>time()+31536000, 'path'=>'/', 'domain'=>'divinemedia.us', 'secure'=>true, 'httponly'=>false, 'samesite'=>'Lax']);

@@ -39,6 +39,8 @@ The studio’s **Video link** card accepts a video or channel URL. YouTube embed
 - **Production branch:** `production/divine-media`. Changes or merges require explicit approval.
 - **Feature work:** small, reversible changes on separate branches, reviewed through pull requests.
 
+The Cozy theme’s new display name and warm cosmic treatment are documented in [Cozy Creative](docs/COZY-CREATIVE-THEME.md). Existing Default/Cozy preferences remain compatible.
+
 GitHub is the source of truth. Netlify handles frontend previews and production delivery; Azure hosts AVideo and Encoder. A merged pull request and a deployed release are separate steps—verify the deployed source and rollback reference for each service.
 
 Existing videos and thumbnail processing must be preserved. Backend changes need a verified backup, a scoped deployment plan, and a rollback path. Keep credentials and private runtime configuration out of commits, frontend bundles, and logs.

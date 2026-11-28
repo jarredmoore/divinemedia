@@ -28,3 +28,5 @@
 .cb-scene.cb-still{height:100svh;min-height:590px}.cb-still .cb-stage{position:relative;height:100%;min-height:590px}.cb-still .cb-poster{opacity:1}.cb-still .cb-split,.cb-still .cb-scene-reveal{display:none}.cb-still .cb-hero-copy,.cb-still .cb-scroll-cue{opacity:1;transform:none;visibility:visible!important}
 
 .cb-navigation>a.cb-archive-link{text-decoration:none;font-family:inherit;display:block}.sidebar a.nav-link{text-decoration:none}
+/* Keep the longer Cozy Creative option within the desktop header's tool group. */
+@media(min-width:1001px) and (max-width:1600px){.app.cold-black .cb-navigation{gap:12px}.app.cold-black .cb-header{gap:14px}}
