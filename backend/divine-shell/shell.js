@@ -1,7 +1,7 @@
 (() => {
  'use strict';
  const COOKIE='dm_view_theme',KEY='divine-media:theme:v1';
- const normalize=v=>v==='cozy'?'default':v==='cold-black'?'code-black':['default','code-black'].includes(v)?v:null;
+ const normalize=v=>['cozy','cozy-creative'].includes(v)?'default':v==='cold-black'?'code-black':['default','code-black'].includes(v)?v:null;
  const params=new URLSearchParams(location.search);
  const shared=document.cookie.split(';').map(v=>v.trim()).find(v=>v.startsWith(COOKIE+'='));
  let theme=normalize(params.get('theme'))||normalize(shared?.slice(COOKIE.length+1))||normalize(document.documentElement.dataset.dmTheme)||'default';
@@ -24,7 +24,7 @@
   };
  }
  function updateLinks(root=document){for(const a of root.querySelectorAll('a[href]')){const raw=a.getAttribute('href');if(!raw||/^(#|javascript:|mailto:|tel:)/i.test(raw)||a.hasAttribute('download'))continue;const next=canonical(raw);if(next!==raw)a.setAttribute('href',next)}}
- function picker(){const label=document.createElement('label');label.className='dm-route-picker';const name=document.createElement('span');name.className='dm-route-sr';name.textContent='Viewing theme';const select=document.createElement('select');select.setAttribute('aria-label','Viewing theme');for(const [value,text] of [['default','Cozy'],['code-black','Code Black']]){const option=new Option(text,value);select.add(option)}select.value=theme;select.addEventListener('change',()=>{theme=select.value;persist();const u=new URL(location.href);u.searchParams.set('theme',theme);history.replaceState(null,'',u);for(const s of document.querySelectorAll('.dm-route-picker select'))s.value=theme;updateLinks()});label.append(name,select);return label}
+ function picker(){const label=document.createElement('label');label.className='dm-route-picker';const name=document.createElement('span');name.className='dm-route-sr';name.textContent='Viewing theme';const select=document.createElement('select');select.setAttribute('aria-label','Viewing theme');for(const [value,text] of [['default','Cozy Creative'],['code-black','Code Black']]){const option=new Option(text,value);select.add(option)}select.value=theme;select.addEventListener('change',()=>{theme=select.value;persist();const u=new URL(location.href);u.searchParams.set('theme',theme);history.replaceState(null,'',u);for(const s of document.querySelectorAll('.dm-route-picker select'))s.value=theme;updateLinks()});label.append(name,select);return label}
  function refreshBrand(root=document){
   for(const img of root.querySelectorAll('.dm-route-brand img,.dm-brand>img,.dmc-brand>img,.navbar-brand img')){
    if(img.getAttribute('src')!=='/divine-shell/mark.svg?v=34-glass-1')img.setAttribute('src','/divine-shell/mark.svg?v=34-glass-1');

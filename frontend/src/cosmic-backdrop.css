@@ -1,0 +1,14 @@
+.dm-cosmos{position:fixed;inset:-42px 0;z-index:-2;pointer-events:none;overflow:hidden;transform:translate3d(0,var(--pd-parallax,0px),0)}
+.dm-cosmos[data-motion=true]{will-change:transform}
+.dm-cosmos img{width:100%;height:100%;display:block;object-fit:cover}
+@media(prefers-reduced-motion:reduce){.dm-cosmos{transform:none;will-change:auto}}
+/* Three repeating tiles drift by exactly one tile, so wrapping has no visible seam. */
+.dm-starfield{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.dm-stars{position:absolute;top:0;left:0;width:100%;height:calc(100% + 768px);background-repeat:repeat;background-size:768px 768px;pointer-events:none;animation:dm-stars-drift var(--dm-star-duration) linear infinite;animation-play-state:paused}
+.dm-stars-distant{background-image:url('/themes/shared/stars-distant.svg');--dm-star-duration:320s;opacity:.36}
+.dm-stars-middle{background-image:url('/themes/shared/stars-middle.svg');--dm-star-duration:220s;opacity:.48}
+.dm-stars-near{background-image:url('/themes/shared/stars-near.svg');--dm-star-duration:150s;opacity:.64}
+.dm-cosmos[data-motion=true] .dm-stars{animation-play-state:running;will-change:transform}
+@keyframes dm-stars-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-768px,0)}}
+@media(prefers-reduced-motion:reduce){.dm-stars{animation:none;will-change:auto}}
+@media(forced-colors:active){.dm-starfield{display:none}}
