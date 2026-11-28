@@ -25,5 +25,5 @@ if (!defined('DM_ROUTE_SHELL_INCLUDED')) {
 <meta name="theme-color" content="#000000">
 <link rel="apple-touch-icon" sizes="180x180" href="https://divinemedia.us/icons/apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="/divine-shell/mark.svg?v=34-glass-1">
-<script class="doNotSepareteTag" src="/divine-shell/shell.js?v=34-glass-2" defer></script>
+<script class="doNotSepareteTag" src="/divine-shell/shell.js?v=34-cozy-creative-1" defer></script>
 <?php } ?>
