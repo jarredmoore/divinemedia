@@ -2,7 +2,7 @@
 
 Frontend review on PR #62; no production frontend merge.
 
-- Trife Trizzil: removed Champ background and bundled asset. New original lightweight SVG vinyl/turntable scene, preserving native playlist 377 and its permissions.
+- Trife Trizzil: removed Champ background and bundled asset. Native cover JPEGs for private records 74–76 were also replaced with the new DJ scene; originals are backed up in `/var/www/tmp/trife-cover-refresh-20261203` on the AVideo container, with audio files/status unchanged. New original lightweight SVG vinyl/turntable scene, preserving native playlist 377 and its permissions.
 - Planet Derrty / Derrty Player: removed white-backed standalone Derrty Ent marks; existing cosmic artwork is used instead. Purple D inside the record is unchanged. Source Drive files are retained.
 - Derrty DJs: new `/channel/derrty-djs` presentation with the complete original roster poster from `Derrty Djs/derrt dj's back.jpg` (Drive `15pDIf2HLyHRmgzkcJOb4w3-KsUPHkcF3`). Links to Trife’s existing DJ playlist. No audio was present in this folder; no duplicate playlist, fabricated tracks or individual DJ accounts were created from names on the poster.
 - St. Lunatics: display exports from `psds/lunatic_2016.psd` (`15Efzd5Lr0G0qpbMWzZJY8vYnPPP95LzS`) and `psds/lunatic collage.psd` (`1oZiU38J2-XuDp_FbgQwa5HrbMghYn3lf`). The original media-wall video header is retained. Artwork displayed uncropped in-page, with descriptive captions and no raw-file navigation.
