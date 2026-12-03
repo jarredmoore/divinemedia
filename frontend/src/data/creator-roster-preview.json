@@ -611,5 +611,17 @@
     "clientId": null,
     "projectIds": [],
     "credits": []
+  },
+  {
+    "id": "draft-derrty-djs",
+    "slug": "derrty-djs",
+    "name": "Derrty DJs",
+    "kind": "project",
+    "status": "draft",
+    "needsName": false,
+    "nativeUserId": null,
+    "clientId": null,
+    "projectIds": [],
+    "credits": []
   }
 ]

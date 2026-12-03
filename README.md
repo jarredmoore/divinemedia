@@ -230,3 +230,5 @@ December 3 creator release: [Start the Peace](https://divinemedia.us/channel/sta
 Original editorial and channel previews: [AVideo/schema.org mapping, sources and intake status](docs/PRESS-AND-CHANNELS.md).
 
 Trife Trizzil DJ creator and MP3 intake: [native playlist, audio correction and verification](docs/TRIFE-TRIZZIL.md).
+
+Channel artwork and creator roster updates: [CHANNEL-ARTWORK.md](docs/CHANNEL-ARTWORK.md).

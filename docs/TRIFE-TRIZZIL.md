@@ -14,7 +14,7 @@ Private server journal and backup: `/srv/divinemedia/private-imports/trife-trizz
 
 ## Creator and playlist presentation
 
-`/channel/trife-trizzil` is the managed DJ creator presentation, with the supplied **the champ cd copy.jpg** as its fullscreen background. It references existing native playlist membership dynamically, so added audio appears after Refresh playlist without a source-code change. All/Mixes/Tracks/Drops & short clips filters are available, along with normal account-based upload and playlist management. Explicit source metadata marks the imported mixes; short unclassified audio is shown as a short clip, not assigned an invented artist credit. No drop files have been supplied or fabricated.
+`/channel/trife-trizzil` is the managed DJ creator presentation, with a lightweight, original dark vinyl/turntable SVG as its fullscreen background (the Champ artwork was removed at the owner’s request). It references existing native playlist membership dynamically, so added audio appears after Refresh playlist without a source-code change. All/Mixes/Tracks/Drops & short clips filters are available, along with normal account-based upload and playlist management. Explicit source metadata marks the imported mixes; short unclassified audio is shown as a short clip, not assigned an invented artist credit. No drop files have been supplied or fabricated.
 
 Trife Trizzil is added as a creator/DJ roster entry, not a project. There are now 18 creator candidates and 33 channel/project candidates. No independent native User/login has been provisioned; DivineCreative continues managing the native playlist. Provision the real creator identity and delegation through AVideo before inviting an artist account. Frontend creator references never grant permissions or transfer ownership.
 
@@ -22,7 +22,7 @@ The new playlist is private; its existing St. Louis member retains its prior pub
 
 ## Derrty branding
 
-The updated **Derrty Logo.jpg** is used on Planet Derrty and Derrty Player listings and hero branding. The original white-backed artwork is preserved with contain sizing; no substitute mark or altered lettering is introduced. The purple D inside the player record remains. Planet Derrty is not restored to header/sidebar navigation.
+The white-backed **Derrty Logo.jpg** display has been removed at the owner’s request. Planet Derrty and Derrty Player use the existing cosmic artwork until a suitable transparent/vector mark is supplied. The purple D inside the player record remains. Planet Derrty is not restored to header/sidebar navigation.
 
 ## Source folders and metadata
 
