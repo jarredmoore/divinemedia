@@ -51,3 +51,4 @@
 }
 @media(prefers-reduced-motion:reduce){.pd-cosmos{transform:none;will-change:auto}.pd-cosmic{scroll-behavior:auto}}
 @media(forced-colors:active){.pd-cosmos{display:none}.pd-cosmic .pd-channel-hero h1 em{background:none;-webkit-text-fill-color:CanvasText;color:CanvasText;filter:none}}
+.pd-disc .pd-purple-d{color:#c28cff;background:radial-gradient(circle,#33203e,#141018);border:1px solid #a87add77;text-shadow:0 0 16px #995dce50}

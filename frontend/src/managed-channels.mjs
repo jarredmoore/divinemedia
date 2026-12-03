@@ -9,6 +9,12 @@ export const managedChannels=[{
  byline:'Film. Music. Community. Opportunity.',portrait:'/channels/start-the-peace/logo.png',
  description:'A St. Louis community and youth-opportunity platform.',
  status:'presentation-review',nativeUserId:null
+},{
+ slug:'st-lunatics',name:'St. Lunatics',href:'/channel/st-lunatics',portrait:'/icons/divine-logo.svg',byline:'St. Louis. Music. History.',description:'Music, film and stories from the St. Lunatics creative network.',nativeUserId:null
+},{
+ slug:'derrty-player',name:'Derrty Player',href:'/channel/derrty-player',portrait:'/icons/divine-logo.svg',byline:'Derrty Entertainment / The listening room',description:'A modern listening room inspired by the original Derrty Player archive.',ownerId:1,playlistId:372,recordIds:[39,42,61,40,41],nativeUserId:null
 }];
 export function managedChannelFromPath(path){return managedChannels.find(c=>path===c.href||path===c.href+'/')||null}
 export const planetDerrty=managedChannels[0];
+
+export const derrtyPlayer=managedChannels.find(c=>c.slug==='derrty-player');
