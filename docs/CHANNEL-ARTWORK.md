@@ -12,3 +12,7 @@ Frontend review on PR #62; no production frontend merge.
 PSD masters and duplicate copies remain untouched on Drive. Exports use their existing merged composite, without regenerating text or logos. Other ambiguous PSD names were left unassigned.
 
 Validation: 60 unit tests, Vite production build, six routes at 1440/390/320 px; no horizontal overflow, missing images, old Champ/standalone Derrty logo references, or browser page errors. Existing private audio access stays native AVideo.
+
+## Creator identity updates
+
+Christopher Jones retains his existing creator draft identity and canonical slug; Topher is a searchable alias and `/creator-preview/topher` resolves to that same record. City Spud already existed as a creator candidate; his record now carries “President of Derrty Entertainment,” explicitly confirmed by DivineCreative, with links to St. Lunatics and Derrty Player. These are roster metadata updates, not new AVideo accounts, permissions or client-registry sync.

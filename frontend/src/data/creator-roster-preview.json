@@ -129,7 +129,11 @@
     "nativeUserId": null,
     "clientId": null,
     "projectIds": [],
-    "credits": []
+    "credits": [],
+    "aliases": [
+      "Topher"
+    ],
+    "profileSummary": "Christopher Jones, also known as Topher."
   },
   {
     "id": "draft-493129382514",
@@ -141,7 +145,10 @@
     "nativeUserId": null,
     "clientId": null,
     "projectIds": [],
-    "credits": []
+    "credits": [],
+    "role": "President of Derrty Entertainment",
+    "roleSource": "Confirmed by DivineCreative",
+    "profileSummary": "City Spud \u00b7 creator and President of Derrty Entertainment. Role confirmed by DivineCreative."
   },
   {
     "id": "draft-858db163584d",
