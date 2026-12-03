@@ -226,3 +226,5 @@ AVideo is a trademark of World Wide Broadcast Network, Inc. Existing copyright, 
 Creator onboarding and Start the Peace review: [source mapping and workflow](docs/CREATOR-ONBOARDING.md).
 
 December 3 creator release: [Start the Peace](https://divinemedia.us/channel/start-the-peace) and [draft creator roster](https://divinemedia.us/creator-preview). The roster is a public review presentation, not newly provisioned accounts. Gallery shares use photo-specific Divine Media page links; Sanity gallery assets remain public. The two requested video sample imports are pending and are not included in this release.
+
+Original editorial and channel previews: [AVideo/schema.org mapping, sources and intake status](docs/PRESS-AND-CHANNELS.md).
