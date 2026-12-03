@@ -129,7 +129,11 @@
     "nativeUserId": null,
     "clientId": null,
     "projectIds": [],
-    "credits": []
+    "credits": [],
+    "aliases": [
+      "Topher"
+    ],
+    "profileSummary": "Christopher Jones, also known as Topher."
   },
   {
     "id": "draft-493129382514",
@@ -141,7 +145,10 @@
     "nativeUserId": null,
     "clientId": null,
     "projectIds": [],
-    "credits": []
+    "credits": [],
+    "role": "President of Derrty Entertainment",
+    "roleSource": "Confirmed by DivineCreative",
+    "profileSummary": "City Spud \u00b7 creator and President of Derrty Entertainment. Role confirmed by DivineCreative."
   },
   {
     "id": "draft-858db163584d",
@@ -528,6 +535,19 @@
     "credits": []
   },
   {
+    "id": "draft-e0d0a8d27044",
+    "slug": "trife-trizzil",
+    "name": "Trife Trizzil",
+    "kind": "creator",
+    "role": "DJ",
+    "status": "draft",
+    "needsName": false,
+    "nativeUserId": null,
+    "clientId": null,
+    "projectIds": [],
+    "credits": []
+  },
+  {
     "id": "draft-c600fb509c37",
     "slug": "ucme2021",
     "name": "UCME2021",
@@ -591,6 +611,18 @@
     "id": "draft-6268899404ae",
     "slug": "yani-company",
     "name": "Yani Company",
+    "kind": "project",
+    "status": "draft",
+    "needsName": false,
+    "nativeUserId": null,
+    "clientId": null,
+    "projectIds": [],
+    "credits": []
+  },
+  {
+    "id": "draft-derrty-djs",
+    "slug": "derrty-djs",
+    "name": "Derrty DJs",
     "kind": "project",
     "status": "draft",
     "needsName": false,
