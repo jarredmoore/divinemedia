@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {normalizeCredits} from '../../packages/creator-credits.mjs';
+test('credits allow collaborators across roles and default to invisible unverified references',()=>{const r=normalizeCredits([{creatorId:'person-a',name:'A',role:'photographer',users_id:1},{creatorId:'person-a',name:'A',role:'director'}]);assert.equal(r.length,2);assert.equal(r[0].showPublicly,false);assert.equal(r[0].verification,'unverified');assert(!('users_id'in r[0]));assert.throws(()=>normalizeCredits([{creatorId:'a',name:'A',role:'admin'}]));assert.throws(()=>normalizeCredits([{creatorId:'a',name:'A',role:'artist'},{creatorId:'a',name:'A',role:'artist'}]));});
