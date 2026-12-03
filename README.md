@@ -222,3 +222,7 @@ If you want the old version with Streamer and Encoder together (Version 3.4.1) d
 Divine Media builds on [AVideo](https://github.com/WWBN/AVideo) and [AVideo Encoder](https://github.com/WWBN/AVideo-Encoder), developed by WWBN and the upstream community. AVideo was formerly known as YouPHPTube; legacy names remain in parts of the codebase.
 
 AVideo is a trademark of World Wide Broadcast Network, Inc. Existing copyright, trademark, and third-party license notices remain applicable. See the repository’s [LICENSE](LICENSE) and [upstream licensing information](https://platform.avideo.com/AVideo_OpenSource).
+
+Creator onboarding and Start the Peace review: [source mapping and workflow](docs/CREATOR-ONBOARDING.md).
+
+December 3 creator release: [Start the Peace](https://divinemedia.us/channel/start-the-peace) and [draft creator roster](https://divinemedia.us/creator-preview). The roster is a public review presentation, not newly provisioned accounts. Gallery shares use photo-specific Divine Media page links; Sanity gallery assets remain public. The two requested video sample imports are pending and are not included in this release.

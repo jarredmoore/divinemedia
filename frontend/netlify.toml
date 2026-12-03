@@ -12,3 +12,6 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+[context.production.environment]
+  VITE_CREATOR_ROSTER_PREVIEW = "true"
