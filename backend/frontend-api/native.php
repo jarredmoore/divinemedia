@@ -84,8 +84,15 @@ function dm_playlist(int $id): PlayList {
 function dm_playlist_items(int $id): array {
     require_once $GLOBALS['global']['systemRootPath'].'objects/playlist.php';
     if(!PlayList::canSee($id,User::getId())){dm_error('Playlist access denied.',403);}
-    $out=[];foreach(array_slice(PlayList::getVideosFromPlaylist($id,false),0,100) as $row){
-        $video=Video::getVideo((int)($row['videos_id']??$row['id']),Video::SORT_TYPE_VIEWABLE,false,false,false,true);
+    // Read native membership before visibility filtering; the native convenience listing hides inactive drafts.
+    $table=PlayList::getTableName().'_has_videos';
+    if(!preg_match('/^[a-zA-Z0-9_]+$/D',$table)){dm_error('Playlist storage unavailable.',503);}
+    $stmt=$GLOBALS['global']['mysqli']->prepare('SELECT videos_id FROM '.$table.' WHERE playlists_id=? ORDER BY `order`,videos_id LIMIT 100');
+    $stmt->bind_param('i',$id);$stmt->execute();$members=$stmt->get_result()->fetch_all(MYSQLI_ASSOC);$stmt->close();
+    $out=[];foreach($members as $row){
+        $videoId=(int)$row['videos_id'];
+        // Editors can preview their inactive media; other viewers keep native visibility filtering.
+        $video=Video::getVideo($videoId,Video::canEdit($videoId)?'':Video::SORT_TYPE_VIEWABLE,false,false,false,true);
         if(!empty($video['id'])){$out[]=dm_item($video);}
     }return $out;
 }

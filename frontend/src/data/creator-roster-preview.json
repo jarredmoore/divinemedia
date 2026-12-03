@@ -528,6 +528,19 @@
     "credits": []
   },
   {
+    "id": "draft-e0d0a8d27044",
+    "slug": "trife-trizzil",
+    "name": "Trife Trizzil",
+    "kind": "creator",
+    "role": "DJ",
+    "status": "draft",
+    "needsName": false,
+    "nativeUserId": null,
+    "clientId": null,
+    "projectIds": [],
+    "credits": []
+  },
+  {
     "id": "draft-c600fb509c37",
     "slug": "ucme2021",
     "name": "UCME2021",

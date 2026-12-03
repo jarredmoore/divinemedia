@@ -1,0 +1,33 @@
+<?php
+if(PHP_SAPI!=='cli')exit(1);
+ini_set('display_errors','0');ini_set('error_log','/dev/null');ob_start();
+$stage=getenv('DM_INTAKE');if(!$stage||!preg_match('~^/var/www/tmp/trife-intake-[a-z0-9]+$~D',$stage))throw new Exception('Invalid intake stage');
+require '/var/www/html/AVideo/videos/configuration.php';require_once $global['systemRootPath'].'objects/video.php';require_once $global['systemRootPath'].'objects/playlist.php';require_once $global['systemRootPath'].'divine-api/import-hold.php';
+_session_start();$_SESSION['user']=User::getUserFromID(1);if(!User::isAdmin())throw new Exception('Native administrative context unavailable');register_shutdown_function(static function(){$_SESSION=[];if(session_status()===PHP_SESSION_ACTIVE)session_destroy();});
+$db=$global['mysqli'];$u=$db->query('SELECT id,isAdmin FROM users WHERE id=1')->fetch_assoc();if(!$u||empty($u['isAdmin']))throw new Exception('Managing owner unavailable');
+$tracks=json_decode(file_get_contents($stage.'/manifest.json'),true,512,JSON_THROW_ON_ERROR);
+$old=$db->query('SELECT * FROM videos WHERE id=70')->fetch_assoc();if(!$old||(int)$old['users_id']!==1||$old['filename']!=='video_261202234847_v685b'||$old['status']!=='a'||!in_array($old['type'],['video','audio'],true))throw new Exception('Original audio record changed; stopping');
+$oldVideo=new Video('','',70);$source=Video::getSourceFile($oldVideo->getFilename(),'.mp3');$paths=Video::getPaths($oldVideo->getFilename());$audioPath=$paths['path'].$oldVideo->getFilename().'.mp3';if(!is_file($audioPath))throw new Exception('Original MP3 missing');
+$probe=json_decode(shell_exec('ffprobe -v quiet -show_entries stream=codec_type,codec_name -of json '.escapeshellarg($audioPath)),true);if(count($probe['streams']??[])!==1||$probe['streams'][0]['codec_type']!=='audio'||$probe['streams'][0]['codec_name']!=='mp3')throw new Exception('Original audio stream verification failed');
+if(!is_file($stage.'/backup-record70.json'))file_put_contents($stage.'/backup-record70.json',json_encode($old,JSON_PRETTY_PRINT));$oldHash=hash_file('sha256',$audioPath);$out=[];$storage=rtrim(Video::getStoragePath(),'/');
+foreach($tracks as $t){if(!preg_match('/^[0-9]+\.mp3$/D',$t['local']))throw new Exception('Invalid staged file');$src=$stage.'/'.$t['local'];if(!is_file($src)||hash_file('sha256',$src)!==$t['sha256'])throw new Exception('Staged source verification failed');}
+foreach($tracks as $t){
+ $filename='trife_'.substr($t['sha256'],0,32);$q=$db->prepare('SELECT id,status,users_id FROM videos WHERE filename=?');$q->bind_param('s',$filename);$q->execute();$existing=$q->get_result()->fetch_assoc();$q->close();
+ if($existing){if($existing['status']!=='i'||(int)$existing['users_id']!==1)throw new Exception('Existing intake state changed');$id=(int)$existing['id'];}
+ else{
+  $dir=$storage.'/'.$filename;if(is_link($dir))throw new Exception('Invalid source directory');if(!is_dir($dir)&&!mkdir($dir,0755))throw new Exception('Native storage unavailable');$dest=$dir.'/'.$filename.'.mp3';if((!is_file($dest)&&!copy($stage.'/'.$t['local'],$dest))||hash_file('sha256',$dest)!==$t['sha256'])throw new Exception('Native source copy verification failed');chmod($dest,0644);
+  if(!is_file($dir.'/'.$filename.'.jpg')&&!copy($stage.'/champ.jpg',$dir.'/'.$filename.'.jpg'))throw new Exception('Cover copy failed');chmod($dir.'/'.$filename.'.jpg',0644);
+  $v=new Video($t['title'],$filename,0);$v->setUsers_id(1);$v->setType('audio');$v->setStatus('i');$v->setCan_share(0);$v->setCan_download(0);$seconds=(int)round($t['duration']);$v->setDuration(sprintf('%02d:%02d:%02d',intdiv($seconds,3600),intdiv($seconds%3600,60),$seconds%60));
+  $meta=['collection'=>'Trife Trizzil — Mixes & Drops','artist'=>'Trife Trizzil','album'=>'Old School mixes','contentKind'=>'mix','sourceFilename'=>$t['name'],'sourceDriveId'=>$t['driveId'],'sha256'=>$t['sha256'],'embeddedTags'=>$t['tags'],'sourceTechnicalMetadata'=>$t['technical'],'credits'=>[['name'=>'Trife Trizzil','role'=>'DJ','verification'=>'creator-provided']]];
+  $v->setDescription(htmlspecialchars(json_encode($meta,JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE),ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8'));$id=$v->save(false,true);if(!$id)throw new Exception('Native audio draft save failed');DivineImportHold::hold($v,bin2hex(random_bytes(24)));
+ }
+ $v=new Video('','',$id);if($v->getType()!=='audio'||$v->getStatus()!=='i')throw new Exception('Private audio state verification failed');$out[]=['id'=>$id,'filename'=>$filename,'title'=>$t['title'],'status'=>'i','type'=>'audio','sha256'=>$t['sha256']];
+}
+// Type-only correction for the existing audio record; source bytes and publication are unchanged.
+if($old['type']==='video'){$q=$db->prepare("UPDATE videos SET type='audio' WHERE id=70 AND users_id=1 AND filename=? AND type='video' AND status='a'");$q->bind_param('s',$old['filename']);if(!$q->execute()||$q->affected_rows!==1)throw new Exception('Audio classification correction failed');$q->close();}
+if(class_exists('VideoCacheHandler')){$cache=new VideoCacheHandler($old['filename']);$cache->deleteCache(false,false);}
+$check=$db->query('SELECT type,status,users_id FROM videos WHERE id=70')->fetch_assoc();if($check['type']!=='audio'||$check['status']!==$old['status']||(int)$check['users_id']!==1||hash_file('sha256',$audioPath)!==$oldHash)throw new Exception('Original audio preservation check failed');
+$name='Trife Trizzil — Mixes & Drops';$owner=1;$q=$db->prepare('SELECT id,status FROM playlists WHERE name=? AND users_id=?');$q->bind_param('si',$name,$owner);$q->execute();$row=$q->get_result()->fetch_assoc();$q->close();
+if($row){if($row['status']!=='private')throw new Exception('Existing playlist visibility changed');$pid=(int)$row['id'];}else{$status='private';$q=$db->prepare('INSERT INTO playlists(name,users_id,status)VALUES(?,?,?)');$q->bind_param('sis',$name,$owner,$status);if(!$q->execute())throw new Exception('Native private playlist creation failed');$pid=(int)$db->insert_id;$q->close();}
+$list=new PlayList($pid);$ids=array_merge(array_column($out,'id'),[70]);foreach($ids as $order=>$id){if(!$list->addVideo($id,true,$order))throw new Exception('Native playlist membership failed');}
+$result=['playlistId'=>$pid,'visibility'=>'private','ownerId'=>1,'items'=>$out,'recordIds'=>$ids,'correctedAudio'=>['id'=>70,'before'=>$old['type'],'after'=>'audio','status'=>$old['status'],'sourceHashUnchanged'=>true],'encodingJobsStarted'=>0];file_put_contents($stage.'/result.json',json_encode($result,JSON_PRETTY_PRINT));$_SESSION=[];if(session_status()===PHP_SESSION_ACTIVE)session_destroy();while(ob_get_level())ob_end_clean();echo 'DM_RESULT '.json_encode($result);

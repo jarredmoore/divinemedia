@@ -1,0 +1,56 @@
+{
+  "playlistId": 377,
+  "newAudio": [
+    {
+      "id": 74,
+      "type": "audio",
+      "status": "i",
+      "nativeSourceExists": true,
+      "nativePlaybackProjected": true,
+      "sourceSha256": "cac6bc6257f1ae07d3294b0d45221118dfeba7ae4be555db29eea84b4584cba0"
+    },
+    {
+      "id": 75,
+      "type": "audio",
+      "status": "i",
+      "nativeSourceExists": true,
+      "nativePlaybackProjected": true,
+      "sourceSha256": "b5e04222adb5810d4bcb40d06aba9d4654413f038521820cf6b54b5e3304e0d6"
+    },
+    {
+      "id": 76,
+      "type": "audio",
+      "status": "i",
+      "nativeSourceExists": true,
+      "nativePlaybackProjected": true,
+      "sourceSha256": "d84f246f9f515621ad8de004c63c5dfcc62ca618cad432cfa18173b5e7788afe"
+    }
+  ],
+  "originalAudio": {
+    "id": 70,
+    "before": "video",
+    "after": "audio",
+    "mp3SourceUnchanged": true,
+    "visibilityUnchanged": true
+  },
+  "newAudioAnonymousResponse": 404,
+  "playlistAnonymousResponse": 401,
+  "encodingJobsStarted": 0,
+  "nativePlaylistRead": {
+    "editorIds": [
+      75,
+      76,
+      70,
+      74
+    ],
+    "types": [
+      "Listen",
+      "Listen",
+      "Listen",
+      "Listen"
+    ],
+    "visibility": "private",
+    "phpLintPassed": true,
+    "backupVerified": true
+  }
+}
