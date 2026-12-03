@@ -1,6 +1,6 @@
 # Creator onboarding and Start the Peace
 
-Reviewed December 3, 2026. Feature branch only; production publication requires approval.
+Reviewed December 3, 2026. Production publication approved by the user on December 3, 2026. The public roster remains a draft review presentation, not provisioned accounts.
 
 ## Verified sources
 
@@ -57,3 +57,7 @@ Folder search initially omitted binary-only children. Full folder listing confir
 ## Roster preview
 
 Build with `VITE_CREATOR_ROSTER_PREVIEW=true npm run build` to enable `/creator-preview` and individual `/creator-preview/<slug>` draft presentations. The default production build excludes the preview route. The roster includes the 17 creator candidates (one unnamed) and 33 channel/project candidates, preserving source spellings for review. Search, type filters, pagination and individual profile stubs are provided. Known existing page links are references, not ownership assignments. Native user/client IDs remain null and credits unassigned; no accounts, invitation emails, backend records or Sanity documents are created by the preview. Drive links and folder IDs are omitted from the browser fixture. The preview URL is shareable to anyone who has it; it is not an authenticated administrative portal.
+
+### On-site image viewing and sharing
+
+Start the Peace gallery images open in an accessible in-page dialog, with keyboard navigation and photo-specific canonical page links (`/channel/start-the-peace#photo-<document-id>`). Shared links reopen the viewer, including photos beyond the first gallery page. Image clicks no longer navigate to raw CDN files. This changes navigation, not storage authorization: the imported gallery derivatives still come from the existing public Sanity dataset. Private image delivery and server migration are not completed by this UI change; do not treat public Sanity images as gated or promise screenshot/copy protection. Existing native AVideo media access rules remain unchanged.
