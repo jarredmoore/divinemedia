@@ -1,6 +1,6 @@
 # Original editorial, St. Lunatics and Derrty Player
 
-Feature branch: `feat/press-and-derrty-channels`. Production unchanged until approved publication.
+Feature branch: `feat/press-and-derrty-channels`. Production publication approved December 3, 2026. Planet Derrty is removed from header/sidebar navigation; its direct route and private archive permissions are preserved.
 
 ## Preview routes
 
