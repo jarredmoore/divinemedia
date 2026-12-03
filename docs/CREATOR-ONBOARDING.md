@@ -61,3 +61,5 @@ Build with `VITE_CREATOR_ROSTER_PREVIEW=true npm run build` to enable `/creator-
 ### On-site image viewing and sharing
 
 Start the Peace gallery images open in an accessible in-page dialog, with keyboard navigation and photo-specific canonical page links (`/channel/start-the-peace#photo-<document-id>`). Shared links reopen the viewer, including photos beyond the first gallery page. Image clicks no longer navigate to raw CDN files. This changes navigation, not storage authorization: the imported gallery derivatives still come from the existing public Sanity dataset. Private image delivery and server migration are not completed by this UI change; do not treat public Sanity images as gated or promise screenshot/copy protection. Existing native AVideo media access rules remain unchanged.
+
+The approved December 3 production release explicitly enables the public draft roster using `frontend/netlify.toml`'s production build environment. Unconfigured/local default builds still exclude it. Remove that production flag to retire the roster preview; it is not an access-control boundary.
