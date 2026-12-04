@@ -1,2 +1,2 @@
-// Only explicitly published excerpt files belong here; never full native source URLs.
-export function channelPreviews(channel){return (channel.previews||[]).filter(p=>Number.isInteger(p.avideoId)&&/^\/audio-previews\/[a-z0-9-]+\.mp3$/.test(p.audioUrl)).map(p=>({...p,type:'Listen',duration:'00:01:30',preview:true,meta:{artist:p.artist,album:'90-second preview'}}))}
+// Only explicitly approved public copies belong here; private native source URLs are never projected.
+export function channelPreviews(channel){return (channel.previews||[]).filter(p=>Number.isInteger(p.avideoId)&&/^\/audio-previews\/[a-z0-9-]+\.mp3$/.test(p.audioUrl)).map(p=>({...p,type:'Listen',duration:p.publicFull?p.duration:'00:01:30',preview:!p.publicFull,publicSample:true,meta:{artist:p.artist,album:p.publicFull?'Full track · public listening':'90-second preview'}}))}
