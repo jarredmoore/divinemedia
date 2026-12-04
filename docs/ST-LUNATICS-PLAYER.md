@@ -11,3 +11,11 @@ While testing seek, fixed reselecting the currently loaded track: keep its loade
 Validation: 62 frontend unit tests and Vite build. Browser playback at 1440/390/320 px verifies complete Check, preview switching, seek with pointer interaction, volume, previous/next, sign-in overlay, one H1/main shell, no browser-native audio bars, no horizontal overflow and no page errors. Test: frontend/tests/browser/st-lunatics-player.cjs.
 
 Frontend preview/feature branch only until approved for production. No native record, source file or access setting was changed.
+
+## Mobile background autoplay
+
+Adds explicit autoplay, muted/defaultMuted and inline playback setup to the existing media-wall background. Retries playback on canplay and pageshow, while preserving the native pause state in the button. Keeps explicit user pause, hidden/offscreen pause, data-saver and reduced-motion behavior; poster and manual play button remain available when browser policy blocks autoplay.
+
+Verified against the actual public media-wall source in a Chromium mobile emulation without autoplay-policy overrides or a user gesture. Also verified manual pause, restored-page pause, offscreen pause and reduced-motion poster. This does not establish behavior on a physical iPhone in Low Power Mode; browser/system autoplay restrictions still apply.
+
+Browser check: `ST_LUNATICS_URL=<preview channel URL> node frontend/tests/browser/st-lunatics-autoplay.cjs` (provide PLAYWRIGHT_MODULE when needed). Frontend-only change; no media source or permission changes.
