@@ -1,0 +1,37 @@
+[
+  {
+    "id": 39,
+    "file": "check-90-2262474bc1.mp3",
+    "seconds": 89.939592,
+    "sha256": "2262474bc164dace1a568e90c1f15be3887afc0b0cf8cbd9d3505345d3470e87",
+    "bytes": 1439494
+  },
+  {
+    "id": 40,
+    "file": "swagg-on-the-corner-90-d1ca2c73ad.mp3",
+    "seconds": 89.939592,
+    "sha256": "d1ca2c73ada34521d0c42e49231ba5f9508dae178dc953da5420df8bab4cd0fd",
+    "bytes": 1439494
+  },
+  {
+    "id": 41,
+    "file": "what-it-dew-90-30e6575361.mp3",
+    "seconds": 89.939592,
+    "sha256": "30e6575361d7e5dc3d74cac573c8f592b97c2bb5796058484eff0e8d037f50a3",
+    "bytes": 1439494
+  },
+  {
+    "id": 68,
+    "file": "get-low-2-da-flo-90-b448afd08b.mp3",
+    "seconds": 89.939592,
+    "sha256": "b448afd08b90549396d3eaf36eb78fa86d19bd0bc69a9d42f6f2d1d3539328cb",
+    "bytes": 1439494
+  },
+  {
+    "id": 70,
+    "file": "well-always-rep-st-louis-90-2d2d160acf.mp3",
+    "seconds": 89.939592,
+    "sha256": "2d2d160acfc60c2df424176a5c31468cb0bdef5e72aca10f4fd6d445eff20c66",
+    "bytes": 1439494
+  }
+]

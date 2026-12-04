@@ -1,0 +1,4 @@
+import React,{useRef} from 'react';
+import {channelPreviews} from './audio-previews.mjs';
+import {workspace} from './platform-client.mjs';
+export default function PublicAudioPreviews({channel}){const root=useRef(null);return <section className='public-audio-previews' ref={root}><span className='sl-kicker'>LISTEN / 90-SECOND PREVIEWS</span><h2>Hear the sound.</h2><p>Try these excerpts. Full tracks and the remaining playlist require authorized sign-in.</p>{channelPreviews(channel).map(t=><article key={t.avideoId}><h3>{t.title}</h3><p>{t.meta.artist}</p><audio controls preload='none' src={t.audioUrl} aria-label={t.title+' — 90-second preview'} onPlay={e=>{root.current.querySelectorAll('audio').forEach(a=>{if(a!==e.currentTarget)a.pause()});document.querySelector('video.sl-wall')?.pause()}}/></article>)}<button onClick={()=>workspace('account')}>Sign in for full tracks</button><a href={channel.href+'#channel-collection'}>Open the full playlist</a></section>}
