@@ -4,7 +4,7 @@ export function normalizeTheme(value){if(value==='cozy'||value==='cozy-creative'
 export function resolveTheme({search='',cookie='',stored=null}={}){
  const requested=normalizeTheme(new URLSearchParams(search).get('theme'));if(requested)return requested;
  const match=cookie.split(';').map(v=>v.trim()).find(v=>v.startsWith(THEME_COOKIE+'='));
- const shared=match&&normalizeTheme(match.slice(THEME_COOKIE.length+1));return shared||normalizeTheme(stored)||'default';
+ const shared=match&&normalizeTheme(match.slice(THEME_COOKIE.length+1));return shared||normalizeTheme(stored)||'backstage';
 }
 export function readCurrentTheme(){let stored=null,cookie='';try{cookie=globalThis.document?.cookie||''}catch{};try{stored=globalThis.localStorage?.getItem(THEME_KEY)}catch{/* storage can be blocked */}return resolveTheme({search:globalThis.location?.search,cookie,stored})}
 export function persistTheme(value){const theme=normalizeTheme(value)||'default';try{localStorage.setItem(THEME_KEY,theme)}catch{/* optional preference */}
