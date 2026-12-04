@@ -4,7 +4,7 @@ test('explicit theme wins, then shared preference wins over stale host-local sto
  assert.equal(resolveTheme({search:'?theme=default',cookie:'dm_view_theme=code-black',stored:'code-black'}),'default');
  assert.equal(resolveTheme({cookie:'other=1; dm_view_theme=code-black',stored:'default'}),'code-black');
  assert.equal(resolveTheme({cookie:'dm_view_theme=default',stored:'code-black'}),'default');
- assert.equal(resolveTheme({search:'?theme=cold-black'}),'code-black');assert.equal(resolveTheme({search:'?theme=<script>',cookie:'dm_view_theme=invalid'}),'default');
+ assert.equal(resolveTheme({search:'?theme=cold-black'}),'code-black');assert.equal(resolveTheme({search:'?theme=<script>',cookie:'dm_view_theme=invalid'}),'backstage');
 });
 test('Cozy Creative accepts its new URL label and preserves existing Default preferences',()=>{
  assert.equal(resolveTheme({search:'?theme=cozy'}),'default');assert.equal(resolveTheme({search:'?theme=cozy-creative'}),'default');assert.equal(resolveTheme({cookie:'dm_view_theme=cozy-creative'}),'default');assert.equal(resolveTheme({cookie:'dm_view_theme=cozy'}),'default');assert.equal(resolveTheme({stored:'default'}),'default');
@@ -17,7 +17,8 @@ test('public route handoff keeps path, existing options and the selected theme o
 test('theme propagation does not rewrite foreign links or credential-bearing URLs',()=>{
  for(const url of ['https://example.com/','mailto:a@example.com','https://u:p@media.divinemedia.us/user','https://media.divinecreativegroup.com/Encoder/?pass=example'])assert.equal(themedUrl(url,'code-black'),url);
 });
-test('Backstage persists independently and uses the dark native handoff',()=>{
+test('Backstage is the new default, preserves saved choices and uses the dark native handoff',()=>{
+ assert.equal(resolveTheme(), 'backstage');
  assert.equal(resolveTheme({search:'?theme=backstage'}),'backstage');
  assert.equal(resolveTheme({cookie:'dm_view_theme=backstage',stored:'default'}),'backstage');
  assert.equal(new URL(themedUrl('https://divinemedia.us/creator/upload','backstage')).searchParams.get('theme'),'backstage');

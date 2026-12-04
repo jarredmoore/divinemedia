@@ -16,3 +16,11 @@ Validation: 60 unit tests, Vite production build, six routes at 1440/390/320 px;
 ## Creator identity updates
 
 Christopher Jones retains his existing creator draft identity and canonical slug; Topher is a searchable alias and `/creator-preview/topher` resolves to that same record. City Spud already existed as a creator candidate; his record now carries “President of Derrty Entertainment,” explicitly confirmed by DivineCreative, with links to St. Lunatics and Derrty Player. These are roster metadata updates, not new AVideo accounts, permissions or client-registry sync.
+
+## DJ correction — December 4, 2026
+
+Trife Trizzil is Nelly’s touring DJ, independently presented, not a member of Derrty DJs (owner correction). Removed cross-promotion that implied membership. Derrty DJs listing uses a transparent display export of the supplied `derrty djs.eps`; original source colors and lettering are retained. Historical roster poster is unchanged.
+
+Star layers are modestly brighter (0.48 / 0.62 / 0.82); slow speeds, reduced-motion handling and hidden-tab pause remain. Backstage is now the fallback for visitors without a valid explicit or saved theme. Existing choices still take precedence.
+
+Requested native playlist 377 order: 70, 74, 75, 76. Track 70 credits: Potzee (Spifwell), Blue Ghost (Taylor Made), Murphy Lee (St. Lunatics), supplied by DivineCreative. No additional Qour 03 affiliation is inferred from the initial transcription. Native update verification is recorded separately once completed; audio files and visibility must remain unchanged.
