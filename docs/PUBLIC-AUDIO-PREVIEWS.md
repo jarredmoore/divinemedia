@@ -11,3 +11,7 @@ Native record 70 was previously public. At the owner’s direction it is now ina
 Validation: 61 unit tests and Vite build; mobile/desktop browser tests cover actual excerpt playback/duration, end prompt, no anonymous private requests, St. Lunatics samples, and authenticated full-audio playback using an API fixture. Native anonymous API denial and native owner-playlist projection are verified separately before publication. Browser script: frontend/tests/browser/public-audio-previews.cjs.
 
 Live native verification before publishing: anonymous full-record API 70 returns 404; private playlist 377 returns 401; direct full MP3 URL returns 404 with private/no-store headers. Native owner projection still returns `[70,74,75,76]` as four Listen items, playlist private.
+
+## Full first-track revision
+
+Owner superseded the verse-preview request: Check and We’ll always rep St. Louis are now approved as complete guest tracks, not clipped excerpts. Separately encoded public copies are bundled on Netlify with content-hashed `-full-` filenames; only these two entire recordings are deliberately public. Get Low 2 Da Flo remains a 90-second second selection on Planet Derrty and St. Lunatics. Private native source records, other full tracks, playlists and permissions are unchanged. No verse markers or performer boundaries were guessed. The full Check source is 268 seconds; the full St. Louis upload is approximately 227 seconds. Byte/hash/duration evidence: PUBLIC-FULL-TRACKS.json.

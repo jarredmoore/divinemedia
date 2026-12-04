@@ -1,0 +1,18 @@
+[
+  {
+    "id": 39,
+    "file": "check-full-c34f4197dd.mp3",
+    "seconds": 268.329796,
+    "sha256": "c34f4197ddff7f4cf032461d4833647a9396809037b97b5a1bbbb230741cf092",
+    "bytes": 4293737,
+    "publicFull": true
+  },
+  {
+    "id": 70,
+    "file": "well-always-rep-st-louis-full-0f592df447.mp3",
+    "seconds": 227.343673,
+    "sha256": "0f592df447798df5085d91cf2fe7103da9bb26c6590b0318ab0cdafdfac05232",
+    "bytes": 3637959,
+    "publicFull": true
+  }
+]
