@@ -232,3 +232,5 @@ Original editorial and channel previews: [AVideo/schema.org mapping, sources and
 Trife Trizzil DJ creator and MP3 intake: [native playlist, audio correction and verification](docs/TRIFE-TRIZZIL.md).
 
 Channel artwork and creator roster updates: [CHANNEL-ARTWORK.md](docs/CHANNEL-ARTWORK.md).
+
+Public listening-room excerpts: [PUBLIC-AUDIO-PREVIEWS.md](docs/PUBLIC-AUDIO-PREVIEWS.md).

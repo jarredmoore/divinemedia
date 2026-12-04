@@ -31,3 +31,5 @@ The Champ artwork and original St. Louis MP3 are in the Trife creator folder; th
 ## Private playlist preview correction
 
 The native adapter previously requested only viewable-status rows even for editors, so an owner’s private playlist omitted inactive audio drafts. The adapter now checks `Video::canEdit` for each native member: authorized editors can preview inactive rows; everyone else retains native viewability filtering. Playlist access still requires native permission. The change is guarded, PHP-linted and backed up on Azure, with automatic rollback if the native playlist does not resolve all four expected audio members. This affects the existing read adapter only; it does not publish media or bypass the delivery gate.
+
+December 4 preview release supersedes the prior public-status note for record 70: its full recording is now inactive/private and only a separate 90-second excerpt is public. See PUBLIC-AUDIO-PREVIEWS.md.
