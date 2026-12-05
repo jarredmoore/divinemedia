@@ -6,8 +6,15 @@ import PressCard from './PressCard.jsx';
 import {pressStories} from './editorial.mjs';
 
 export default function ArtistChannel({artist,items,onOpen,onBack}){
- const[art,setArt]=useState(null),[zoom,setZoom]=useState(false),[message,setMessage]=useState('');const dialog=useRef(null),returnFocus=useRef(null);
+ const[art,setArt]=useState(null),[zoom,setZoom]=useState(false),[message,setMessage]=useState('');const dialog=useRef(null),returnFocus=useRef(null),hero=useRef(null);
  useEffect(()=>{const previous=document.title;document.title=artist.name+' · Divine Media';return()=>{document.title=previous}},[artist.name]);
+ useEffect(()=>{const el=hero.current;if(!artist.heroFullBleed||!el)return;const motion=matchMedia('(prefers-reduced-motion: reduce)'),connection=navigator.connection;let frame=0,visible=true;
+  const render=()=>{frame=0;const active=visible&&!document.hidden&&!motion.matches&&!connection?.saveData;const rect=el.getBoundingClientRect();const limit=matchMedia('(max-width:600px)').matches?30:64;const offset=active?Math.min(limit,Math.max(0,-rect.top*.16)):0;el.style.setProperty('--artist-parallax',offset+'px');el.dataset.parallax=active?'on':'off'};
+  const schedule=()=>{if(!frame&&!document.hidden)frame=requestAnimationFrame(render)};
+  const settings=()=>{cancelAnimationFrame(frame);frame=0;render()};const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;settings()});observer.observe(el);
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);document.addEventListener('visibilitychange',settings);motion.addEventListener('change',settings);connection?.addEventListener?.('change',settings);render();
+  return()=>{cancelAnimationFrame(frame);observer.disconnect();removeEventListener('scroll',schedule);removeEventListener('resize',schedule);document.removeEventListener('visibilitychange',settings);motion.removeEventListener('change',settings);connection?.removeEventListener?.('change',settings);el.style.removeProperty('--artist-parallax');delete el.dataset.parallax};
+ },[artist.slug,artist.heroFullBleed]);
  const scroll=id=>document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
  const openArt=index=>{returnFocus.current=document.activeElement;setZoom(false);setArt(index)};
  const closeArt=()=>{setArt(null);returnFocus.current?.focus()};
@@ -21,7 +28,7 @@ export default function ArtistChannel({artist,items,onOpen,onBack}){
  const playPreview=item=>onOpen({...item,previewSeconds:90});
  const share=async()=>{try{const url=location.href;if(navigator.share)await navigator.share({title:artist.name+' · Divine Media',url});else{await navigator.clipboard.writeText(url);setMessage('Artist page link copied.')}}catch(e){if(e.name!=='AbortError')setMessage('Use your browser’s share option to share this page.')}};
  return <main className="dm-artist-page">
-  <section className={"dm-artist-hero"+(artist.heroFullBleed?" dm-artist-full-bleed":"")} aria-labelledby="artist-title"><img className="dm-artist-backdrop" src={artist.header} alt="" fetchPriority="high"/><div className="dm-artist-hero-shade"/>
+  <section ref={hero} className={"dm-artist-hero"+(artist.heroFullBleed?" dm-artist-full-bleed":"")} aria-labelledby="artist-title"><img className="dm-artist-backdrop" src={artist.header} alt="" fetchPriority="high"/><div className="dm-artist-hero-shade"/>
    <div className="dm-artist-hero-top"><button onClick={onBack}><ArrowLeft size={16}/>Artists</button><span>DIVINE MEDIA / ARTIST SPOTLIGHT</span></div>
    <div className="dm-artist-identity"><div className="dm-artist-kicker">MUSIC. FILM. ART.</div><h1 id="artist-title">{artist.name}</h1><p className="dm-artist-byline">{artist.byline}</p><p>{artist.description}</p><div className="dm-artist-actions"><button className="primary" onClick={()=>scroll('artist-releases')}><Music size={18}/>Explore releases<ArrowDown size={16}/></button><a className="secondary" href={artist.store} target="_blank" rel="noopener noreferrer"><ShoppingBag size={18}/>Official store<ArrowUpRight size={16}/></a><button className="dm-artist-share" onClick={share} aria-label="Share artist page"><Share2 size={18}/></button></div>{message&&<p role="status">{message}</p>}</div>
    <div className="dm-artist-portrait"><img src={artist.portrait} alt={artist.name} width="560" height="560"/><span>THE ARTIST. THE CULTURE.</span></div>

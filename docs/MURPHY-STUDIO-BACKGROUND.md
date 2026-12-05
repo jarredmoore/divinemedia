@@ -7,3 +7,5 @@ The display copy is intentionally public and can be saved or screenshotted like 
 Hero fills at least one viewport, uses the entire available width, with light gradients for readable white text and a mobile crop focused on the face. The secondary boxed portrait is hidden only in this hero; directory portrait and all release artwork stay intact. No media playback, checkout or native AVideo permissions change.
 
 Validation: Vite build and visual/browser checks at 1440/390/320 px verify full viewport height, original display dimensions, no horizontal overflow and no image navigation anchor. Preview release only until approved for production.
+
+Parallax: photo drifts behind fixed hero copy on scroll, capped at 64 px desktop / 30 px mobile. Extra image coverage prevents exposed edges. Passive scroll events schedule one animation frame only when needed; no perpetual animation loop. Hidden/offscreen, reduced-motion and data-saver states disable the effect; listeners and frames are cleaned up on navigation.
