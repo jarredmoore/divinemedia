@@ -234,3 +234,5 @@ Trife Trizzil DJ creator and MP3 intake: [native playlist, audio correction and 
 Channel artwork and creator roster updates: [CHANNEL-ARTWORK.md](docs/CHANNEL-ARTWORK.md).
 
 Public listening-room excerpts: [PUBLIC-AUDIO-PREVIEWS.md](docs/PUBLIC-AUDIO-PREVIEWS.md).
+
+Murphy Lee sharing-card implementation and verification: [MURPHY-SOCIAL-SHARING.md](docs/MURPHY-SOCIAL-SHARING.md).
