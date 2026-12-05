@@ -1,1 +1,1 @@
-export function youtubeEmbedUrl(embed){return embed?.provider==='youtube'&&typeof embed.id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(embed.id)?'https://www.youtube-nocookie.com/embed/'+embed.id+'?playsinline=1&rel=0':null}
+export function youtubeEmbedUrl(embed){return embed?.provider==='youtube'&&typeof embed.id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(embed.id)?'https://www.youtube-nocookie.com/embed/'+embed.id+'?playsinline=1&rel=0'+(Number.isInteger(embed.start)&&embed.start>0&&embed.start<=86400?'&start='+embed.start:''):null}
