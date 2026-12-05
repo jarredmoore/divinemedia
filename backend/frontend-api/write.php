@@ -37,8 +37,16 @@ if(in_array($action,['playlist','playlist-item','library'],true)){
     if(!$p->addVideo($video,$add)){dm_error('Playlist could not be updated.');}dm_reply(['message'=>'Playlist updated.']);
 }
 if($action==='profile'){
-    $u=new User(User::getId());$name=dm_text($body['name']??'',100);if($name===''){dm_error('Enter your display name.');}
-    $u->setName($name);if(!$u->save()){dm_error('Profile could not be saved.');}
+    $name=dm_text($body['name']??'',100);if($name==='')dm_error('Enter your display name.');
+    // Update only whitelisted public columns, never identity, credentials or permissions.
+    $fields=['name'=>$name];
+    if(array_key_exists('about',$body))$fields['about']=dm_text($body['about'],4000);
+    foreach(['photoURL','backgroundURL','donationLink'] as $field){if(array_key_exists($field,$body)){$value=trim(is_string($body[$field])?$body[$field]:'');if($value!==''&&dm_profile_url($value)==='')dm_error('Use a valid public HTTPS URL for profile images and support links.');$fields[$field]=$value;}}
+    $columns=implode(',',array_map(fn($key)=>'`'.$key.'`=?',array_keys($fields)));
+    $stmt=$global['mysqli']->prepare('UPDATE users SET '.$columns.' WHERE id=?');
+    if(!$stmt)dm_error('Profile could not be saved.',503);
+    $values=array_values($fields);$values[]=(int)User::getId();$types=str_repeat('s',count($fields)).'i';
+    $stmt->bind_param($types,...$values);if(!$stmt->execute())dm_error('Profile could not be saved.');
     dm_reply(['message'=>'Profile saved.']);
 }
 if($action==='studio-save'){
