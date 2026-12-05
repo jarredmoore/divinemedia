@@ -238,3 +238,5 @@ Public listening-room excerpts: [PUBLIC-AUDIO-PREVIEWS.md](docs/PUBLIC-AUDIO-PRE
 Murphy Lee sharing-card implementation and verification: [MURPHY-SOCIAL-SHARING.md](docs/MURPHY-SOCIAL-SHARING.md).
 
 Shared artist/channel social cards and playlist privacy: [PUBLIC-SHARING-CARDS.md](docs/PUBLIC-SHARING-CARDS.md).
+
+Installed AVideo fields and prioritized sync map: [AVIDEO-FIELD-SYNC.md](docs/AVIDEO-FIELD-SYNC.md).
