@@ -36,7 +36,11 @@ if($action==='embed-add'){
         else{
             // Revalidate availability without the Data API, then use AVideo's installed save handler.
             try{(new DivineYouTube())->single($id);}catch(RuntimeException $e){dm_error('This video is no longer available for embedding.',422);}
-            $item=$record['items'][$id];$result=dm_native('plugin/BulkEmbed/save.json.php',['itemsToSave'=>[$item]],false,true);
+            $item=$record['items'][$id];
+            // Run the installed handler in the already-authorized request. A second loopback
+            // request can lose the native admin context and incorrectly deny the save.
+            $previousPost=$_POST;$_POST=['itemsToSave'=>[DivineYouTube::nativeItem($item)]];$level=ob_get_level();ob_start();
+            try{require $global['systemRootPath'].'plugin/BulkEmbed/save.json.php';}finally{while(ob_get_level()>$level)ob_end_clean();$_POST=$previousPost;}
             $saved=dm_existing_embed($id);
             if(!$saved){dm_error('The platform could not confirm this embed. Check your library before retrying.',502);}
             $reply=['id'=>$saved,'duplicate'=>false,'message'=>'Video added to your Divine Media channel.'];

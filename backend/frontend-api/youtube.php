@@ -10,7 +10,9 @@ class DivineYouTube {
         $id=null;if($host==='youtu.be'){$id=ltrim($path,'/');}
         elseif($path==='/watch'){parse_str($p['query']??'',$q);$id=$q['v']??null;}
         elseif(preg_match('~^/(?:embed|shorts|live)/([A-Za-z0-9_-]{11})$~D',$path,$m)){$id=$m[1];}
-        if(is_string($id)&&preg_match('/^[A-Za-z0-9_-]{11}$/D',$id)){return ['kind'=>'video','id'=>$id,'url'=>'https://www.youtube.com/watch?v='.$id];}
+        if(is_string($id)&&preg_match('/^[A-Za-z0-9_-]{11}$/D',$id)){$source=['kind'=>'video','id'=>$id,'url'=>'https://www.youtube.com/watch?v='.$id];parse_str($p['query']??'',$args);$raw=$args['start']??$args['t']??'';$start=0;
+            if(is_string($raw)&&preg_match('/^(?:(\d{1,2})h)?(?:(\d{1,3})m)?(\d{1,5})s?$/D',$raw,$m))$start=(int)($m[1]??0)*3600+(int)($m[2]??0)*60+(int)($m[3]??0);
+            if($start>0&&$start<=86400)$source['start']=$start;return $source;}
         if($host==='youtu.be'){return null;}
         if(preg_match('~^/channel/(UC[A-Za-z0-9_-]{22})(?:/(?:videos|shorts|streams))?$~D',$path,$m)){return ['kind'=>'channel','id'=>$m[1],'url'=>'https://www.youtube.com/channel/'.$m[1]];}
         if(preg_match('~^/@([A-Za-z0-9_.-]{3,100})(?:/(?:videos|shorts|streams))?$~D',$path,$m)){return ['kind'=>'channel','handle'=>$m[1],'url'=>'https://www.youtube.com/@'.$m[1]];}
@@ -36,6 +38,10 @@ class DivineYouTube {
     private static function item(string $id,array $snippet,array $extra=[]): array {
         return ['id'=>$id,'title'=>(string)($snippet['title']??'YouTube video'),'description'=>(string)($snippet['description']??''),'channelTitle'=>(string)($snippet['channelTitle']??''),'date'=>(string)($snippet['publishedAt']??''),'duration'=>(string)($extra['duration']??'PT0S'),'thumbs'=>'https://i.ytimg.com/vi/'.$id.'/hqdefault.jpg','link'=>'https://www.youtube.com/embed/'.$id,'providerMetadata'=>['provider'=>'youtube','syncedAt'=>gmdate('c'),'description'=>(string)($snippet['description']??''),'publishedAt'=>(string)($snippet['publishedAt']??''),'duration'=>(string)($extra['duration']??''),'tags'=>array_slice($snippet['tags']??[],0,30),'statistics'=>array_filter(array_intersect_key($extra['statistics']??[],array_flip(['viewCount','likeCount','commentCount'])),static fn($value)=>is_scalar($value)&&preg_match('/^[0-9]{1,20}$/D',(string)$value))]];
     }
+    // BulkEmbed's save contract accepts scalar source fields, not nested preview metadata.
+    public static function nativeItem(array $item): array {
+        $result=[];foreach(['id','title','description','channelTitle','date','duration','thumbs','link'] as $key){$result[$key]=is_scalar($item[$key]??null)?(string)$item[$key]:'';}return $result;
+    }
     public static function feed(string $xml,string $channelId): array {
         if(stripos($xml,'<!DOCTYPE')!==false){throw new RuntimeException('youtube_feed_invalid');}
         $previous=libxml_use_internal_errors(true);try{$feed=simplexml_load_string($xml,'SimpleXMLElement',LIBXML_NONET);}finally{libxml_clear_errors();libxml_use_internal_errors($previous);}
@@ -56,7 +62,7 @@ class DivineYouTube {
         return self::item($id,['title'=>$data['title'],'channelTitle'=>$data['author_name']??'']);
     }
     public function preview(array $source,string $key,string $page=''): array {
-        if($source['kind']==='video'){$item=null;if($key!==''){try{$item=$this->metadata($source['id'],$key);}catch(RuntimeException $e){}}return ['channel'=>null,'items'=>[$item??$this->single($source['id'])],'mode'=>'single','notice'=>'YouTube hosts this video. Its own playback and embedding restrictions still apply.','next'=>null];}
+        if($source['kind']==='video'){$item=null;if($key!==''){try{$item=$this->metadata($source['id'],$key);}catch(RuntimeException $e){}}$item=$item??$this->single($source['id']);if(!empty($source['start']))$item['link'].='?start='.(int)$source['start'];return ['channel'=>null,'items'=>[$item],'mode'=>'single','notice'=>'YouTube hosts this video. Its own playback and embedding restrictions still apply.','next'=>null];}
         $channelId=$source['id']??null;
         try{
             $lookup=$channelId?['id'=>$channelId]:['forHandle'=>$source['handle']];$data=$this->api('channels',['part'=>'id,snippet,contentDetails']+$lookup,$key);$channel=$data['items'][0]??null;

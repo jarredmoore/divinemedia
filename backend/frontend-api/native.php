@@ -70,7 +70,7 @@ function dm_item(array $row): array {
     $cu=AVideoPlugin::loadPluginIfEnabled('CustomizeUser');if(!$draftPreview&&$cu&&!CustomizeUser::videoPasswordIsGood($id)){$allowed=false;}
     $embed=null;if($allowed&&($row['type']??'')==='embed'){
         require_once __DIR__.'/youtube.php';$external=DivineYouTube::source((string)($row['videoLink']??''));
-        if(($external['kind']??'')==='video'){$embed=['provider'=>'youtube','id'=>$external['id'],'src'=>'https://www.youtube-nocookie.com/embed/'.$external['id']];}
+        if(($external['kind']??'')==='video'){$embed=['provider'=>'youtube','id'=>$external['id'],'src'=>'https://www.youtube-nocookie.com/embed/'.$external['id'],'start'=>(int)($external['start']??0)];}
     }
     $source=$allowed&&!$embed?Video::getFirstSource($row['filename']??''):[];
     $url=dm_media_url($source['url']??$source['src']??null);

@@ -22,3 +22,8 @@ check($meta['providerMetadata']['statistics']===['viewCount'=>'120','likeCount'=
 check($meta['providerMetadata']['tags']===['music'],'Source tags missing');
 try{(new DivineYouTube(fn($url)=>['status'=>200,'body'=>json_encode(['items'=>[['status'=>['privacyStatus'=>'private','embeddable'=>true]]]])]))->metadata($video,'synthetic-key');throw new LogicException('Private metadata exposed');}catch(RuntimeException $e){}
 echo "\nYouTube metadata allowlist and privacy: pass\n";
+
+$timestamp=DivineYouTube::source('https://www.youtube.com/watch?v=c63xxNuIb0s&t=126s');check(($timestamp['start']??null)===126,'Timestamp lost');
+$timestampPreview=(new DivineYouTube(fn($url)=>['status'=>200,'body'=>json_encode(['title'=>'Timestamp video'])]))->preview($timestamp,'');check(str_ends_with($timestampPreview['items'][0]['link'],'?start=126'),'Embed timestamp lost');
+$native=DivineYouTube::nativeItem($meta+['unexpected'=>['nested'=>'value']]);check(!isset($native['providerMetadata'])&&!isset($native['unexpected'])&&count(array_filter($native,'is_string'))===count($native),'Nested metadata leaked to native save');
+echo "Timestamp and native scalar contract: pass\n";
