@@ -15,3 +15,5 @@ Live native verification before publishing: anonymous full-record API 70 returns
 ## Full first-track revision
 
 Owner superseded the verse-preview request: Check and We’ll always rep St. Louis are now approved as complete guest tracks, not clipped excerpts. Separately encoded public copies are bundled on Netlify with content-hashed `-full-` filenames; only these two entire recordings are deliberately public. Get Low 2 Da Flo remains a 90-second second selection on Planet Derrty and St. Lunatics. Private native source records, other full tracks, playlists and permissions are unchanged. No verse markers or performer boundaries were guessed. The full Check source is 268 seconds; the full St. Louis upload is approximately 227 seconds. Byte/hash/duration evidence: PUBLIC-FULL-TRACKS.json.
+
+December 5 credit correction: the St. Louis track’s display and native artist metadata now read “Potzee Spifwell (Quor), Blue Ghost (Taylor Made), Murphy Lee (St. Lunatics).” Track title, audio, visibility and order are unchanged.
