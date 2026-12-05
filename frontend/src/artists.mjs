@@ -2,7 +2,7 @@
 export const featuredArtists=[{
  slug:'murphy-lee',name:'Murphy Lee',byline:'National recording artist · St. Lunatics',
  description:'Music, film, and the artwork behind the releases. Explore Murphy Lee’s world, presented by Divine Media.',
- portrait:'/artists/murphy-lee/portrait.webp',header:'/artists/murphy-lee/header.webp',store:'https://store.newmurph.com/',
+ portrait:'/artists/murphy-lee/portrait.webp',header:'/artists/murphy-lee/studio-background.webp',heroFullBleed:true,store:'https://store.newmurph.com/',
  artworkCredit:'Artwork by Divine Creative Group',
  releases:[
   {id:'you-see-me',title:'You See Me DVD',kind:'Documentary + companion soundtrack',cover:'/artists/murphy-lee/you-see-me-dvd.webp',description:'The documentary and its companion soundtrack, together as the DVD release.',checkout:'https://store.newmurph.com/Home/Details/2',checkoutLabel:'View DVD release',privateBonus:true,previewIds:[]},
