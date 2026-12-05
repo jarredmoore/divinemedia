@@ -36,7 +36,7 @@ if ($method === 'GET') {
             if($own){$item['status']=dm_text($row['status']??'',30);$item['visibility']=($row['status']??'')==='u'?'unlisted':(($row['status']??'')==='a'?'public':'private');}
             $out[]=$item;
         }
-        $meta=[];if($action==='channel'&&!empty($out)){require_once $root.'objects/subscribe.php';$target=(int)$out[0]['userId'];$meta=['userId'=>$target,'following'=>User::isLogged()&&!empty(Subscribe::getSubscribeFromID(User::getId(),$target)),'followers'=>(int)Subscribe::getTotalSubscribes($target)];}
+        $meta=[];if($action==='channel'&&!empty($out)){require_once $root.'objects/subscribe.php';$target=(int)$out[0]['userId'];$meta=['profile'=>dm_public_profile(User::getUserFromID($target)),'userId'=>$target,'following'=>User::isLogged()&&!empty(Subscribe::getSubscribeFromID(User::getId(),$target)),'followers'=>(int)Subscribe::getTotalSubscribes($target)];}
         dm_reply(['items'=>$action==='channels'?array_values($channels):$out,'channel'=>$meta,'page'=>(int)$_REQUEST['current']]);
     }
     if($action==='video'){

@@ -3,11 +3,24 @@ if(!defined('DM_FRONTEND_API')){http_response_code(404);exit;}
 function dm_text($value, int $limit = 200): string { return mb_substr(trim(strip_tags(is_scalar($value)?(string)$value:'')),0,$limit); }
 function dm_id($value): int { $id=filter_var($value,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>2147483647]]); if(!$id){dm_error('Invalid item identifier.');} return $id; }
 function dm_require_user(): int { if(!User::isLogged()){dm_error('Sign in to continue.',401);} return (int)User::getId(); }
+// Only explicitly public native fields cross the frontend boundary.
+function dm_profile_url($value): string {
+    if(!is_string($value)||strlen($value)>1000)return '';
+    $p=parse_url($value);
+    if(preg_match('/(?:[?&])(?:token|access_token|key|signature|sig|password|code)=/i',$value))return '';
+    return filter_var($value,FILTER_VALIDATE_URL)&&($p['scheme']??'')==='https'&&empty($p['user'])&&empty($p['pass'])?$value:'';
+}
+function dm_public_profile(array $row): array {
+    $image=function($v){if(is_string($v)&&preg_match('~^videos/[A-Za-z0-9_./-]+$~D',$v)&&!str_contains($v,'..'))$v='https://media.divinemedia.us/'.$v;return dm_profile_url($v);};
+    return ['name'=>dm_text($row['name']??'',100),'channelName'=>dm_text($row['channelName']??'',100),
+        'about'=>dm_text($row['about']??'',4000),'photoURL'=>$image($row['photoURL']??''),
+        'backgroundURL'=>$image($row['backgroundURL']??''),'donationLink'=>dm_profile_url($row['donationLink']??'')];
+}
 function dm_user(): ?array {
     if(!User::isLogged()){return null;}
     $row=User::getUserFromID(User::getId());
     return ['id'=>(int)User::getId(),'username'=>dm_text($row['user']??'',100),'name'=>dm_text($row['name']??$row['user']??'',100),
-        'permissions'=>['embed'=>(bool)(User::canUpload()&&AVideoPlugin::loadPluginIfEnabled('BulkEmbed')&&BulkEmbed::canBulkEmbed()),'upload'=>(bool)User::canUpload(),'stream'=>(bool)User::canStream(),'comment'=>(bool)User::canComment()]];
+        'publicProfile'=>dm_public_profile($row),'permissions'=>['embed'=>(bool)(User::canUpload()&&AVideoPlugin::loadPluginIfEnabled('BulkEmbed')&&BulkEmbed::canBulkEmbed()),'upload'=>(bool)User::canUpload(),'stream'=>(bool)User::canStream(),'comment'=>(bool)User::canComment()]];
 }
 function dm_native(string $path, array $data=[], bool $binary=false, bool $allowError=false): array {
     // Paths are hard-coded adapter calls, never supplied by the browser.

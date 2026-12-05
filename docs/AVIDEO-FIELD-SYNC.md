@@ -25,3 +25,11 @@ Read-only audit of the installed Azure AVideo schema plus current frontend adapt
 5. Add individual public playlist sharing only after a permission-aware public route exists. Store only missing presentation fields; do not duplicate native membership, order or visibility.
 
 This release’s social cards are populated from the approved frontend presentation registry. They are automatically generated for registered artist/listed channel pages at build time, not falsely labeled as a live AVideo profile sync. New native field values were not copied into public pages during this read-only audit.
+
+## Native creator profile editor (December 5, 2026)
+
+The signed-in `/account` card now reads and writes native `users.name`, `about`, `photoURL`, `backgroundURL` and `donationLink`. The existing `channelName` is read-only to preserve URLs. Public native channel responses expose only these six whitelisted presentation fields, after the existing public media visibility filter. The frontend shows the banner, avatar and biography without linking images to standalone CDN files.
+
+Profile writes use prepared, column-restricted SQL against the authenticated actor. Posted account IDs, credentials, roles, permissions and handle changes are ignored. Native `externalOptions`, private contact fields and verification state are neither returned nor rewritten. The isolated PHP contract is `php backend/tests/profile-contract.php`; production deployment also lints all changed PHP files.
+
+DivineCreativeGroup is the pilot native account. Its existing display name/avatar/handle are retained. Its biography is sourced from the supplied professional résumé and divinecreativegroup.com, excluding private contact information. Public website/Instagram/LinkedIn references are included in the biography; no separate native social columns are invented. Image URL editing uses public HTTPS display copies; native image upload, dedicated social fields, richer credits and dynamic native-channel OG generation remain separate follow-ups. Managed artist/channel registries are not overwritten with the admin profile.
