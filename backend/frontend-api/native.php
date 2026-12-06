@@ -20,7 +20,7 @@ function dm_user(): ?array {
     if(!User::isLogged()){return null;}
     $row=User::getUserFromID(User::getId());
     return ['id'=>(int)User::getId(),'username'=>dm_text($row['user']??'',100),'name'=>dm_text($row['name']??$row['user']??'',100),
-        'publicProfile'=>dm_public_profile($row),'permissions'=>['embed'=>(bool)(User::canUpload()&&AVideoPlugin::loadPluginIfEnabled('BulkEmbed')&&BulkEmbed::canBulkEmbed()),'upload'=>(bool)User::canUpload(),'stream'=>(bool)User::canStream(),'comment'=>(bool)User::canComment()]];
+        'publicProfile'=>dm_public_profile($row),'permissions'=>['manageHomepage'=>(bool)User::isAdmin(),'embed'=>(bool)(User::canUpload()&&AVideoPlugin::loadPluginIfEnabled('BulkEmbed')&&BulkEmbed::canBulkEmbed()),'upload'=>(bool)User::canUpload(),'stream'=>(bool)User::canStream(),'comment'=>(bool)User::canComment()]];
 }
 function dm_native(string $path, array $data=[], bool $binary=false, bool $allowError=false): array {
     // Paths are hard-coded adapter calls, never supplied by the browser.
@@ -82,7 +82,7 @@ function dm_item(array $row): array {
         }
     }
 
-    return ['id'=>$id,'avideoId'=>$id,'title'=>dm_text($row['title']??'',140),'description'=>dm_text($row['description']??'',10000),
+    return ['id'=>$id,'avideoId'=>$id,'featured'=>!empty($row['isSuggested']),'channelFeatured'=>!empty($row['isChannelSuggested']),'title'=>dm_text($row['title']??'',140),'description'=>dm_text($row['description']??'',10000),
         'userId'=>(int)($row['users_id']??0),'creator'=>dm_text($user['channelName']??$user['name']??$user['user']??'Creator',100),'channel'=>dm_text($user['channelName']??$user['user']??'',100),
         'categoryId'=>(int)($row['categories_id']??0),'image'=>dm_media_url(Video::getPoster($id)),'img'=>dm_media_url(Video::getPoster($id))??'/placeholder.svg',
         'type'=>$audio?'Listen':'Watch','tag'=>dm_text($row['category']??($audio?'AUDIO':'VIDEO'),100),'duration'=>dm_text($row['duration']??'',30),

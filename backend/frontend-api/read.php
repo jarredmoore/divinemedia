@@ -1,6 +1,7 @@
 <?php
 if(!defined('DM_FRONTEND_API')){http_response_code(404);exit;}
 if ($method === 'GET') {
+    if($action==='homepage'){require __DIR__.'/homepage.php';}
     if(in_array($action,['creator-options','creator-record'],true)){require __DIR__.'/creator-details.php';}
     if ($action === 'captcha') { dm_reply(dm_native('objects/getCaptcha.php',[],true)); }
     if (in_array($action,['categories','channels','channel','catalog','creator-videos'],true)) {
@@ -36,6 +37,7 @@ if ($method === 'GET') {
             if($own){$item['status']=dm_text($row['status']??'',30);$item['visibility']=($row['status']??'')==='u'?'unlisted':(($row['status']??'')==='a'?'public':'private');}
             $out[]=$item;
         }
+        if($action==='channel'){usort($out,fn($a,$b)=>(int)$b['channelFeatured']<=>(int)$a['channelFeatured']);}
         $meta=[];if($action==='channel'&&!empty($out)){require_once $root.'objects/subscribe.php';$target=(int)$out[0]['userId'];$meta=['profile'=>dm_public_profile(User::getUserFromID($target)),'userId'=>$target,'following'=>User::isLogged()&&!empty(Subscribe::getSubscribeFromID(User::getId(),$target)),'followers'=>(int)Subscribe::getTotalSubscribes($target)];}
         dm_reply(['items'=>$action==='channels'?array_values($channels):$out,'channel'=>$meta,'page'=>(int)$_REQUEST['current']]);
     }
