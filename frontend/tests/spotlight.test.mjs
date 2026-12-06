@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {spotlightItems} from '../src/spotlight.mjs';
+test('Spotlight includes only explicit native featured records, without discarding the catalog',()=>{const rows=[{id:20,featured:true},{id:4,featured:false},{id:5},{id:11,featured:'1'},{id:33,featured:true}];assert.deepEqual(spotlightItems(rows).map(i=>i.id),[20,33]);assert.equal(rows.length,5);assert.deepEqual(spotlightItems([]),[])});

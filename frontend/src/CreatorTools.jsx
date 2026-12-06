@@ -2,6 +2,7 @@ import React from 'react';
 import {Upload,Link2,Clapperboard,Library,Radio,Video,Settings2,Newspaper,Users,MonitorUp,Code,UserRound} from './GlassIcons.jsx';
 import {workspace} from './platform-client.mjs';
 const tools=[
+ ['homepage','Homepage & Spotlight','Choose native AVideo featured titles for the homepage and creator channels.',Settings2,'manageHomepage','Manage'],
  ['upload','Upload media','Add video, audio, images or documents.',Upload,'upload','Create'],
  ['embed','Add a video link','Embed YouTube or import a supported public video link.',Link2,'upload','Create'],
  ['studio','Live studio','Prepare a broadcast and connect your streaming software.',Radio,'stream','Create'],
@@ -21,7 +22,7 @@ const tools=[
 export default function CreatorTools({session}){
  const p=session?.user?.permissions||{},cap=session?.capabilities||{};
  const grants={...p,account:true,playlists:Boolean(cap.playlists),live:Boolean(cap.live),stream:Boolean(p.stream&&cap.live)};
- return <div className="dm-creator-tools"><p className="dm-creator-intro">Manage your public and private catalog, publishing and playlists from one place. Listening, downloads and sharing follow each title’s access settings.</p>{['Create','Manage','Additional tools'].map(group=><section className="dm-creator-section" key={group} aria-label={group+' tools'}><h2>{group}</h2><div className="dm-creator-tool-list">{tools.filter(t=>t[5]===group).map(([id,label,description,Icon,grant,,destination])=>{
+ return <div className="dm-creator-tools"><p className="dm-creator-intro">Manage your public and private catalog, publishing and playlists from one place. Listening, downloads and sharing follow each title’s access settings.</p>{['Create','Manage','Additional tools'].map(group=><section className="dm-creator-section" key={group} aria-label={group+' tools'}><h2>{group}</h2><div className="dm-creator-tool-list">{tools.filter(t=>t[5]===group&&(t[4]!=='manageHomepage'||p.manageHomepage)).map(([id,label,description,Icon,grant,,destination])=>{
  const ready=Boolean(grant&&grants[grant]);const status=!grant?'Not available yet':ready?'':grant==='playlists'||grant==='live'?'Not enabled':'Permission required';
  return <button className="dm-creator-tool" key={id} disabled={!ready} onClick={()=>workspace(destination||id)}><Icon size={30}/><span><strong>{label}</strong><small>{description}</small>{status&&<span className="dm-creator-tool-status">{status}</span>}</span></button>;
  })}</div></section>)}</div>;
