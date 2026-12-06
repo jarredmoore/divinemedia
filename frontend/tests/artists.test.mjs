@@ -26,5 +26,5 @@ test('four offerings pair the colorful companion CD with the You See Me DVD',()=
 test('Lunatics presentations link the existing managed roster without fabricating accounts or offers',()=>{
  for(const slug of ['nelly','city-spud','kyjuan','slo-down']){const a=artistFromPath('/artists/'+slug);assert(a);assert.equal(a.memberOf,'St. Lunatics');assert.equal(a.nativeUserId,null);assert(a.heroFullBleed);assert.equal(a.releases.length,0);assert(!a.store);assert(a.relatedChannels.some(c=>c.href==='/channel/st-lunatics'));assert(a.socialImage.startsWith('/artists/'+slug+'/'));}
  assert.equal(artistFromPath('/artists/nelly').gallery.length,0);
- for(const slug of ['kyjuan','slo-down']){assert(artistFromPath('/artists/'+slug).placeholderArtwork);assert.equal(artistFromPath('/artists/'+slug).gallery.length,0);}
+ assert(artistFromPath('/artists/kyjuan').placeholderArtwork);assert.equal(artistFromPath('/artists/slo-down').portrait,'/artists/slo-down/portrait.webp');assert(!artistFromPath('/artists/slo-down').placeholderArtwork);
 });
