@@ -213,6 +213,18 @@
     "credits": []
   },
   {
+    "id": "draft-derrty-djs",
+    "slug": "derrty-djs",
+    "name": "Derrty DJs",
+    "kind": "project",
+    "status": "draft",
+    "needsName": false,
+    "nativeUserId": null,
+    "clientId": null,
+    "projectIds": [],
+    "credits": []
+  },
+  {
     "id": "draft-0e8dfeb79f9b",
     "slug": "divine-creative-group",
     "name": "Divine Creative Group",
@@ -298,6 +310,40 @@
     "publicProfileHref": "/artists/kyjuan",
     "memberOf": "St. Lunatics",
     "role": "Recording artist"
+  },
+  {
+    "id": "draft-9a9b832e1d2e",
+    "slug": "lawrence-bryant",
+    "name": "Lawrence Bryant",
+    "kind": "creator",
+    "status": "draft",
+    "needsName": false,
+    "nativeUserId": null,
+    "clientId": null,
+    "projectIds": [],
+    "credits": [],
+    "aliases": [
+      "LB"
+    ],
+    "role": "Photographer",
+    "profileSummary": "Lawrence Bryant, known as LB. Photography, assignments for the St. Louis American and collaborative projects with Divine Creative Group.",
+    "roleSource": "Confirmed by DivineCreative"
+  },
+  {
+    "id": "draft-69389016f51e",
+    "slug": "lb-photography",
+    "name": "LB Photography",
+    "kind": "channel",
+    "status": "draft",
+    "needsName": false,
+    "nativeUserId": null,
+    "clientId": null,
+    "projectIds": [],
+    "credits": [],
+    "creatorSlug": "lawrence-bryant",
+    "publicProfileHref": "/channel/lb-photography",
+    "publicProfileLabel": "Open photography channel",
+    "profileSummary": "The photography channel for Lawrence Bryant: selected photographs and collaborative projects."
   },
   {
     "id": "draft-db0d4ac897d9",
@@ -522,6 +568,19 @@
     "credits": []
   },
   {
+    "id": "draft-e7d9763de2d4",
+    "slug": "tdubbo",
+    "name": "TDubbo",
+    "kind": "creator",
+    "status": "draft",
+    "needsName": false,
+    "nativeUserId": null,
+    "clientId": null,
+    "projectIds": [],
+    "credits": [],
+    "profileSummary": "Managed creator record. Source artwork is available for review; biography and credits await confirmation."
+  },
+  {
     "id": "draft-5f2dc0d2e488",
     "slug": "teresa",
     "name": "TERESA",
@@ -624,18 +683,6 @@
     "id": "draft-6268899404ae",
     "slug": "yani-company",
     "name": "Yani Company",
-    "kind": "project",
-    "status": "draft",
-    "needsName": false,
-    "nativeUserId": null,
-    "clientId": null,
-    "projectIds": [],
-    "credits": []
-  },
-  {
-    "id": "draft-derrty-djs",
-    "slug": "derrty-djs",
-    "name": "Derrty DJs",
     "kind": "project",
     "status": "draft",
     "needsName": false,
