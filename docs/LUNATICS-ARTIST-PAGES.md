@@ -8,7 +8,7 @@ Nelly’s supplied `Nelly.jpg` remains the full-screen studio background. The ph
 
 City Spud uses the car portrait as background, wall portrait as avatar, plus the supplied event archive image. That event is not assigned an unverified birthday date or identity.
 
-Kyjuan and Slo Down use explicitly approved abstract branded placeholders until their photos arrive. Empty store/release/listening/press/gallery sections are omitted. Kyjuan links to Start the Peace; all four link to the group channel.
+Kyjuan uses an explicitly approved abstract branded placeholder until his photo arrives. Slo Down uses the user-supplied 877 × 877 portrait as an optimized local display copy, plus a versioned sharing image; no expiring Instagram CDN URL is used by the site. His original fetched image remains outside the public build. Empty store/release/listening/press/gallery sections are omitted. Kyjuan links to Start the Peace; all four link to the group channel.
 
 Only optimized display copies and sharing-card derivatives are committed. Source originals remain in the existing Drive folders and private working files; no source download URLs or originals enter the public build. Galleries open on-site, support keyboard navigation/zoom, and share the artist page rather than navigating to an isolated CDN image. Existing download/right-click behavior remains unchanged.
 
