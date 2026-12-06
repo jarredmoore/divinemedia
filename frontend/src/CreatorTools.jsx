@@ -2,6 +2,7 @@ import React from 'react';
 import {Upload,Link2,Clapperboard,Library,Radio,Video,Settings2,Newspaper,Users,MonitorUp,Code,UserRound} from './GlassIcons.jsx';
 import {workspace} from './platform-client.mjs';
 const tools=[
+ ['catalogIntake','Catalog, EPK & submissions','Organize works, review rights and prepare an artist press kit and submission package.',Library,'account','Create'],
  ['homepage','Homepage & Spotlight','Choose native AVideo featured titles for the homepage and creator channels.',Settings2,'manageHomepage','Manage'],
  ['upload','Upload media','Add video, audio, images or documents.',Upload,'upload','Create'],
  ['embed','Add a video link','Embed YouTube or import a supported public video link.',Link2,'upload','Create'],

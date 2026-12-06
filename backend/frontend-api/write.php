@@ -1,5 +1,6 @@
 <?php
 if(!defined('DM_FRONTEND_API')){http_response_code(404);exit;}
+if($action==='creator-catalog'){require __DIR__.'/catalog.php';}
 if($action==='homepage'){require __DIR__.'/homepage.php';}
 if($action==='reaction'){
     $id=dm_id($body['video']??0);dm_video($id);$value=(int)($body['value']??0);
