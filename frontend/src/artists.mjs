@@ -1,3 +1,4 @@
+import {lunaticsArtists} from './lunatics-artists.mjs';
 // Approved public presentation only. No masters, private soundtrack files or download grants.
 export const featuredArtists=[{
  slug:'murphy-lee',name:'Murphy Lee',byline:'National recording artist · St. Lunatics',
@@ -17,6 +18,7 @@ export const featuredArtists=[{
   {id:'dvd',title:'You See Me — documentary disc',image:'/artists/murphy-lee/ondvd.webp',layout:'square',width:850,height:850}
  ],merchandise:[]
 }];
+featuredArtists.push(...lunaticsArtists);
 export function artistFromPath(path){const match=/^\/artists\/([a-z0-9-]+)\/?$/.exec(path);return match?featuredArtists.find(a=>a.slug===match[1])||null:null}
 export function releasePreviews(release,items){
  if(release.privateBonus)return [];

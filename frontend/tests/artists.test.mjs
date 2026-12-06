@@ -22,3 +22,9 @@ test('official purchase destinations remain release specific; masters are not we
 test('track display formatting leaves native records untouched',()=>{const item={title:'1DIVINEIntro'};assert.equal(artistTrackTitle(item.title),'DIVINE Intro');assert.equal(item.title,'1DIVINEIntro');assert.equal(artistTrackTitle('12FlowersandBars'),'Flowersand Bars')});
 
 test('four offerings pair the colorful companion CD with the You See Me DVD',()=>{const releases=featuredArtists[0].releases;assert.equal(releases.length,4);const dvd=releases.find(r=>r.id==='you-see-me'),album=releases.find(r=>r.id==='you-see-me-cd');assert.equal(album.includedWith,dvd.id);assert.notEqual(album.cover,dvd.cover);assert.equal(album.cover,'/artists/murphy-lee/you-see-me-cover.webp');assert(!releases.some(r=>r.id==='ml10'));assert.equal(album.checkout,dvd.checkout);assert.equal(album.privateBonus,true);assert.deepEqual(releasePreviews(album,[]),[])});
+
+test('Lunatics presentations link the existing managed roster without fabricating accounts or offers',()=>{
+ for(const slug of ['nelly','city-spud','kyjuan','slo-down']){const a=artistFromPath('/artists/'+slug);assert(a);assert.equal(a.memberOf,'St. Lunatics');assert.equal(a.nativeUserId,null);assert(a.heroFullBleed);assert.equal(a.releases.length,0);assert(!a.store);assert(a.relatedChannels.some(c=>c.href==='/channel/st-lunatics'));assert(a.socialImage.startsWith('/artists/'+slug+'/'));}
+ assert.equal(artistFromPath('/artists/nelly').gallery.length,0);
+ for(const slug of ['kyjuan','slo-down']){assert(artistFromPath('/artists/'+slug).placeholderArtwork);assert.equal(artistFromPath('/artists/'+slug).gallery.length,0);}
+});

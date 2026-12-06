@@ -21,7 +21,7 @@ const tools=[
 export default function CreatorTools({session}){
  const p=session?.user?.permissions||{},cap=session?.capabilities||{};
  const grants={...p,account:true,playlists:Boolean(cap.playlists),live:Boolean(cap.live),stream:Boolean(p.stream&&cap.live)};
- return <div className="dm-creator-tools"><p className="dm-creator-intro">Create, publish and manage your work from one place.</p>{['Create','Manage','Additional tools'].map(group=><section className="dm-creator-section" key={group} aria-label={group+' tools'}><h2>{group}</h2><div className="dm-creator-tool-list">{tools.filter(t=>t[5]===group).map(([id,label,description,Icon,grant,,destination])=>{
+ return <div className="dm-creator-tools"><p className="dm-creator-intro">Manage your public and private catalog, publishing and playlists from one place. Listening, downloads and sharing follow each title’s access settings.</p>{['Create','Manage','Additional tools'].map(group=><section className="dm-creator-section" key={group} aria-label={group+' tools'}><h2>{group}</h2><div className="dm-creator-tool-list">{tools.filter(t=>t[5]===group).map(([id,label,description,Icon,grant,,destination])=>{
  const ready=Boolean(grant&&grants[grant]);const status=!grant?'Not available yet':ready?'':grant==='playlists'||grant==='live'?'Not enabled':'Permission required';
  return <button className="dm-creator-tool" key={id} disabled={!ready} onClick={()=>workspace(destination||id)}><Icon size={30}/><span><strong>{label}</strong><small>{description}</small>{status&&<span className="dm-creator-tool-status">{status}</span>}</span></button>;
  })}</div></section>)}</div>;

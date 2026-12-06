@@ -148,7 +148,9 @@
     "credits": [],
     "role": "President of Derrty Entertainment",
     "roleSource": "Confirmed by DivineCreative",
-    "profileSummary": "City Spud \u00b7 creator and President of Derrty Entertainment. Role confirmed by DivineCreative."
+    "profileSummary": "City Spud \u00b7 creator and President of Derrty Entertainment. Role confirmed by DivineCreative.",
+    "publicProfileHref": "/artists/city-spud",
+    "memberOf": "St. Lunatics"
   },
   {
     "id": "draft-858db163584d",
@@ -292,7 +294,10 @@
     "nativeUserId": null,
     "clientId": null,
     "projectIds": [],
-    "credits": []
+    "credits": [],
+    "publicProfileHref": "/artists/kyjuan",
+    "memberOf": "St. Lunatics",
+    "role": "Recording artist"
   },
   {
     "id": "draft-db0d4ac897d9",
@@ -376,7 +381,10 @@
     "nativeUserId": null,
     "clientId": null,
     "projectIds": [],
-    "credits": []
+    "credits": [],
+    "publicProfileHref": "/artists/nelly",
+    "memberOf": "St. Lunatics",
+    "role": "Recording artist"
   },
   {
     "id": "draft-99ef8cb1872e",
@@ -436,7 +444,10 @@
     "nativeUserId": null,
     "clientId": null,
     "projectIds": [],
-    "credits": []
+    "credits": [],
+    "publicProfileHref": "/artists/slo-down",
+    "memberOf": "St. Lunatics",
+    "role": "Artist"
   },
   {
     "id": "draft-c055c6f99f83",
