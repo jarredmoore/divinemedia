@@ -4,7 +4,9 @@ December 6, 2026. Nelly, City Spud, Kyjuan and Slo Down reuse Murphy Lee’s art
 
 Public fields include name, biography/description, role, MusicGroup affiliation, managed presentation identity, related channels/projects, avatar, full-screen banner, gallery dimensions and available per-image credits. Person/MusicGroup structured data and crawler-readable OG/Twitter sharing cards use the same approved profile data. City Spud’s presidency is user-confirmed. No private contact details, unverified photographer names, birthdays/dates, accounts, memberships or commerce offers are fabricated.
 
-Nelly’s supplied `Nelly.jpg` is the full-screen studio background. The alternate studio view and three birthday archive photographs are included. The two DLUX-watermarked photos retain their complete imagery and visible marks, with per-image publication credit. City Spud uses the car portrait as background, wall portrait as avatar, plus the supplied event archive image. That event is not assigned an unverified birthday date or identity.
+Nelly’s supplied `Nelly.jpg` remains the full-screen studio background. The photo gallery is withdrawn at the user's request; alternate and birthday display files are removed from the public build, along with their ImageObject gallery metadata. The background uses an optimized display copy, with no full-image, original-download or gallery-opening link, matching Murphy's treatment. Source originals remain outside the public build. Publicly displayed images remain retrievable by browsers.
+
+City Spud uses the car portrait as background, wall portrait as avatar, plus the supplied event archive image. That event is not assigned an unverified birthday date or identity.
 
 Kyjuan and Slo Down use explicitly approved abstract branded placeholders until their photos arrive. Empty store/release/listening/press/gallery sections are omitted. Kyjuan links to Start the Peace; all four link to the group channel.
 
