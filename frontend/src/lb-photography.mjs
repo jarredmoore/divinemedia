@@ -1,0 +1,6 @@
+export const lbPhotography={slug:'lb-photography',name:'LB Photography',creatorName:'Lawrence Bryant',creatorSlug:'lawrence-bryant',aliases:['LB'],role:'Photographer',description:'Photography, photojournalism and the projects behind the pictures. Work from Lawrence Bryant’s archive, presented by Divine Media.',poster:'/channels/lb-photography/celebrations.webp',nativeVideoId:null,photos:[
+ {id:'celebrations',title:'Wedding day',alt:'A wedding direction sign beside outdoor chairs.',category:'Celebrations',image:'/channels/lb-photography/celebrations.webp',width:920,height:613},
+ {id:'sports',title:'Football in motion',alt:'A football play photographed from the sideline.',category:'Sports',image:'/channels/lb-photography/sports.webp',width:920,height:613},
+ {id:'portrait',title:'Portrait study',alt:'A seated portrait beside a window overlooking the St. Louis skyline.',category:'Portraits',image:'/channels/lb-photography/portraits.webp',width:368,height:307},
+ {id:'performance',title:'On stage',alt:'A guitarist performing under stage lighting.',category:'Live performance',image:'/channels/lb-photography/performance.webp',width:920,height:674}
+].map(p=>({...p,credit:'Photography: Lawrence Bryant / LB Photography'}))};
