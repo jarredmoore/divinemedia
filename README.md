@@ -240,3 +240,7 @@ Murphy Lee sharing-card implementation and verification: [MURPHY-SOCIAL-SHARING.
 Shared artist/channel social cards and playlist privacy: [PUBLIC-SHARING-CARDS.md](docs/PUBLIC-SHARING-CARDS.md).
 
 Installed AVideo fields and prioritized sync map: [AVIDEO-FIELD-SYNC.md](docs/AVIDEO-FIELD-SYNC.md).
+
+### Artist catalog workflow
+
+Signed-in creators can open `/creator/catalog` in the Digital Portal to organize works, track credits and rights readiness, and download an EPK or selected-work submission ZIP. Native AVideo remains the media and permission source. See [Studio catalog readiness](docs/STUDIO-CATALOG-READINESS.md) for workflow, export contents and limitations.
