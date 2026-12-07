@@ -44,6 +44,11 @@
   status = 301
 
 [[redirects]]
+  from = "/terms.html"
+  to = "/privacy#ownership"
+  status = 301
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
