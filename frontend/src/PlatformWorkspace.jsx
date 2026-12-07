@@ -1,3 +1,4 @@
+import {PrivacyLink} from './LegalFooter.jsx';
 import HomepageSettings from './HomepageSettings.jsx';
 import {CreatorProfileFields,PublicCreatorProfile} from './CreatorProfile.jsx';
 import {managedChannels} from './managed-channels.mjs';
@@ -61,7 +62,7 @@ export default function PlatformWorkspace({onOpenItem,items}){
  {view==='studio'&&(session?.user?.permissions?.stream?<><p>Automatic recording and restreaming remain off.</p>{data&&<><form onSubmit={submit('studio-save',{},load)}><label>Broadcast title<input name="title" defaultValue={data.title} required maxLength={140}/></label><label>Visibility<select name="visibility" defaultValue={data.visibility||'unlisted'}><option value="unlisted">Unlisted</option><option value="public">Public</option></select></label><button disabled={busy}>Save broadcast</button></form><label>OBS server<input readOnly value={data.server||''}/></label><details><summary>Show private stream key</summary><p>Treat this key like a password.</p><input aria-label="Private stream key" readOnly value={data.key||''}/></details></>}</>:<p>Your account does not have permission to broadcast.</p>)}
  {view==='videos'&&<><PagedItems items={data?.items||[]} label="media titles">{v=><StudioRecord key={v.id} item={v} run={run} busy={busy} openMedia={openMedia} load={load}/>}</PagedItems>{data&&!data.items?.length&&<p>You haven't uploaded any titles yet.</p>}</>}
  {view==='queue'&&<>{(data?.items||[]).map(i=><article className="dm-workspace-row" key={i.id}><h3>{i.title}</h3><p>{i.status}{i.format?' · '+i.format:''}</p>{i.canRetry&&<button disabled={busy} onClick={()=>run(async()=>{await platform('encoder-action',{method:'POST',data:{operation:'retry',id:i.id}});await load()})}>Queue retry</button>}{i.canRemove&&<button disabled={busy} onClick={()=>{if(window.confirm('Remove this encoding job? Original media remains in your library.'))run(async()=>{await platform('encoder-action',{method:'POST',data:{operation:'remove',id:i.id}});await load()})}}>Remove job</button>}{Number.isFinite(i.progress)&&<progress value={i.progress} max="100"/>}</article>)}{data&&!data.items?.length&&<p>No encoding jobs for your account.</p>}</>}
- </>}</section></div>,document.body);
+ </>}<PrivacyLink/></section></div>,document.body);
 }
 function MediaTile({item,open}){return <button className="dm-workspace-tile" onClick={()=>open(item.id)} title={item.title}><img src={item.image||item.img||artworkFallback(item)} alt="" loading="lazy" onError={e=>recoverArtwork(e,item)}/><strong>{item.title}</strong><span>{item.creator}</span></button>}
 function Playlist({list,busy,run,load,openMedia}){

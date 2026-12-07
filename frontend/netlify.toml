@@ -9,6 +9,41 @@
   status = 301
   force = true
 [[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/privacy-policy/"
+  to = "/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/policy.html"
+  to = "/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/copyright"
+  to = "/privacy#copyright"
+  status = 301
+
+[[redirects]]
+  from = "/terms"
+  to = "/privacy#ownership"
+  status = 301
+
+[[redirects]]
+  from = "/terms-of-service"
+  to = "/privacy#ownership"
+  status = 301
+
+[[redirects]]
+  from = "/refund-policy"
+  to = "/privacy#orders"
+  status = 301
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
