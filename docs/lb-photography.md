@@ -18,3 +18,7 @@ The updated Lawrence Bryant Drive folder contains `Copy of Feguson Justified Pho
 ## Roster
 
 The creator directory contains 55 records: 20 creators, 34 projects and one channel. Lawrence Bryant/LB and LB Photography are linked. Similar source folder names remain separate pending confirmation. Draft records do not create user accounts or grant catalog access.
+
+## Ferguson channel update
+
+The supplied feature image and official EPS logo now support `/channel/ferguson-justified`, linked from LB Photography. Existing public AVideo record 84 was found and connected as the background for both photography pages; no transfer or new encoding was necessary. This supersedes the earlier pending-video note. See [Ferguson Justified](FERGUSON-JUSTIFIED.md).
