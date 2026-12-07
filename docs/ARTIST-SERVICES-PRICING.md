@@ -55,3 +55,35 @@ A local starter ZIP was prepared with the Creative/Grayscale HTML, CSS, JavaScri
 3. Build permission-aware hosted EPK routes, then usage metering and free-plan enrollment.
 4. Test recurring billing, cancellation, quota behavior and purchase fulfillment before selling paid plans.
 5. Add delegated artist management, domains and analytics as separate verified capabilities.
+
+## Storydoc reference: interactive EPK structure
+
+Source: https://www.storydoc.com/blog/electronic-press-kit-examples , read December 7, 2026. The article is by Dominika Krukowska and shows an updated date of November 6, 2026. Treat its layouts as inspiration; its article and template gallery do not establish permission to redistribute Storydoc templates as Divine products.
+
+Useful direction for our own EPKs: a concise story-led introduction, selected playable work, press imagery/coverage, live-performance evidence, technical materials and a clear next action. It also illustrates social statistics and audience-engagement reporting. These are product ideas, not verified Divine features or proof of a template license.
+
+### Original Divine layout families
+
+| Layout | Best fit | Content priorities |
+| --- | --- | --- |
+| Artist / Band | Samimah, Murphy Lee, Kyjuan, St. Lunatics | Hero identity, short biography, selected recordings/videos, release history, press and booking/licensing contact |
+| DJ / Performer | Trife Trizzil and other DJs | Mixes, live-performance clips, verified past appearances, stage plot/technical rider and booking action |
+| Film / Education | Start the Peace, documentaries and educational creators | Trailer, synopsis, creator/team credits, project stage, stills, supporting coverage and partnership/screener request |
+| Photography / Visual Artist | Lawrence Bryant and visual creators | Selected collection, credited display images, background story, publication history and licensing/inquiry action |
+
+All layouts use the same catalog/profile records and existing media permissions. Layout variation must not create a second uploader, independent ownership database or duplicate catalog.
+
+### Additional fields to bring forward
+
+- Approved short biography and optional longer biography; professional roles and project affiliations.
+- Selected public samples and authorized review media, explicit thumbnail/display-image versus original/master distinction, approved downloadable press assets and rights notes.
+- Press references with publisher, author/date and original URL; distinguish external coverage from creator-provided claims.
+- Technical rider and stage plot as separately permissioned native documents; performance history with dates/venues and sources. Availability/calendar integrations remain planned.
+- Optional verified audience metrics with platform/source/as-of date. Do not manufacture follower totals, mix external statistics with Divine reactions or promise a general YouTube share-count API.
+- One primary purpose per EPK: booking, licensing, collaboration, partnership or screener review. Contact forms and booking/calendar integrations require separate implementation rather than decorative buttons.
+
+### Current gaps and rollout
+
+The present export supports biography, a public display-image URL, selected works/credits, contact text and permission-preserving review links. Next: original template selection, structured social/press fields and rider attachments, followed by permission-aware hosted EPKs with inline playback. Calendar, inquiry workflows and privacy-reviewed analytics follow after those foundations. Analytics and third-party tracking are not activated by this research.
+
+Keep a free, useful basic EPK. Premium value should come from expanded catalogs/media budgets, richer customization and management—not from weakening baseline privacy or withholding accurate creator credits. Hands-on Divine Creative Group setup remains a separate professional service. Storydoc research does not change the proposed price points or activate billing.
