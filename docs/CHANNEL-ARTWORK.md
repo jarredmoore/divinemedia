@@ -28,3 +28,7 @@ Requested native playlist 377 order: 70, 74, 75, 76. Track 70 credits: Potzee (S
 ## December 4 creator correction and unlisting
 
 Removed the current Nelly touring-DJ claim from Trife’s channel byline, description and creator preview at the owner’s correction. Derrty Player is unlisted from the creator directory, St. Lunatics navigation/rooms, and City Spud’s related links. Its direct route, existing media, previews and native permissions remain intact for design review. Unlisting is not an access restriction. The owner superseded separate verse previews with two complete guest tracks: Check and We’ll always rep St. Louis. Get Low 2 Da Flo remains a 90-second second selection. See PUBLIC-AUDIO-PREVIEWS.md.
+
+## St. Lunatics logo and download
+
+The supplied `lunatic head.jpg` (Drive `1XgYO2WoRCAwPrsJuIoh3TzMSx5sTeGq4`) now supplies the channel/creator listing thumbnail. A small uncropped version and explicit JPEG download are shown on the St. Lunatics channel. User confirmed City Spud drew the original and Jarred Moore digitized/adapted it, with Divine Media maintaining the digital archive. Both are credited on the page and in the downloadable JPEG’s XMP metadata. Copyright owner and licensing authority are not inferred from authorship or file possession. 2007–present is labeled as the digital archive/maintenance period, not the JPEG creation date or an asserted copyright term. The source PSD remains private. The downloadable JPEG preserves the supplied compressed image stream and adds only metadata; the thumbnail is a separate web display derivative.

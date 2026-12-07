@@ -10,7 +10,7 @@ export const managedChannels=[{
  description:'A St. Louis community and youth-opportunity platform.',
  status:'presentation-review',nativeUserId:null
 },{
- slug:'st-lunatics',name:'St. Lunatics',href:'/channel/st-lunatics',portrait:'/channels/st-lunatics/city-free.webp',byline:'St. Louis. Music. History.',description:'Music, film and stories from the St. Lunatics creative network.',nativeUserId:null
+ slug:'st-lunatics',name:'St. Lunatics',href:'/channel/st-lunatics',portrait:'/channels/st-lunatics/logo-thumb.webp',brandLogo:true,byline:'St. Louis. Music. History.',description:'Music, film and stories from the St. Lunatics creative network.',nativeUserId:null
 },{
  slug:'derrty-player',listed:false,name:'Derrty Player',href:'/channel/derrty-player',portrait:'/channels/planet-derrty/cosmos.webp',byline:'Derrty Entertainment / The listening room',description:'A modern listening room inspired by the original Derrty Player archive.',ownerId:1,playlistId:372,previews:[{"avideoId": 40, "title": "Swagg On The Corner", "artist": "Murphy Lee", "audioUrl": "/audio-previews/swagg-on-the-corner-90-d1ca2c73ad.mp3"}, {"avideoId": 41, "title": "What It Dew", "artist": "Murphy Lee & Yo Gotti", "audioUrl": "/audio-previews/what-it-dew-90-30e6575361.mp3"}],recordIds:[39,42,61,40,41],nativeUserId:null
 },{
