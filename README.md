@@ -244,3 +244,7 @@ Installed AVideo fields and prioritized sync map: [AVIDEO-FIELD-SYNC.md](docs/AV
 ### Artist catalog workflow
 
 Signed-in creators can open `/creator/catalog` in the Digital Portal to organize works, track credits and rights readiness, and download an EPK or selected-work submission ZIP. Native AVideo remains the media and permission source. See [Studio catalog readiness](docs/STUDIO-CATALOG-READINESS.md) for workflow, export contents and limitations.
+
+### Artist services and free-tier proposal
+
+The [artist services and EPK pricing proposal](docs/ARTIST-SERVICES-PRICING.md) adds a free entry tier, Creator/Studio package ideas and optional managed setup, with an EPK Builder comparison and permissively licensed template sources. Prices and quotas are draft recommendations; billing and plan enforcement are not activated.
