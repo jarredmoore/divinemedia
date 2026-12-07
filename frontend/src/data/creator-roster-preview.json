@@ -148,7 +148,7 @@
     "credits": [],
     "role": "President of Derrty Entertainment",
     "roleSource": "Confirmed by DivineCreative",
-    "profileSummary": "City Spud \u00b7 creator and President of Derrty Entertainment. Role confirmed by DivineCreative.",
+    "profileSummary": "City Spud · creator and President of Derrty Entertainment. Role confirmed by DivineCreative.",
     "publicProfileHref": "/artists/city-spud",
     "memberOf": "St. Lunatics"
   },
@@ -309,7 +309,7 @@
     "credits": [],
     "publicProfileHref": "/artists/kyjuan",
     "memberOf": "St. Lunatics",
-    "role": "Artist \u00b7 Producer \u00b7 Co-Founder, Start the Peace",
+    "role": "Artist · Producer · Co-Founder, Start the Peace",
     "roleSource": "Owner-provided biography; Start the Peace official team page.",
     "profileSummary": "KyJuan Cleveland is a St. Lunatics artist, filmmaker, event curator and community organizer, and producer/co-founder of Start the Peace.",
     "aliases": [
@@ -576,7 +576,7 @@
   {
     "id": "draft-e7d9763de2d4",
     "slug": "tdubbo",
-    "name": "TDubbo",
+    "name": "T-Dubb-O",
     "kind": "creator",
     "status": "draft",
     "needsName": false,
@@ -584,7 +584,12 @@
     "clientId": null,
     "projectIds": [],
     "credits": [],
-    "profileSummary": "Managed creator record. Source artwork is available for review; biography and credits await confirmation."
+    "profileSummary": "Recording artist. Original artwork and The Drop that Spilled the Cup archive; detailed credits and catalog readiness under review.",
+    "aliases": [
+      "TDubbo",
+      "T Dubb O"
+    ],
+    "publicProfileHref": "/artists/t-dubb-o"
   },
   {
     "id": "draft-5f2dc0d2e488",
@@ -622,7 +627,7 @@
     "clientId": null,
     "projectIds": [],
     "credits": [],
-    "profileSummary": "Trife Trizzil \u00b7 DJ, mixes, tracks and DJ drops on Divine Media.",
+    "profileSummary": "Trife Trizzil · DJ, mixes, tracks and DJ drops on Divine Media.",
     "roleSource": "Confirmed by DivineCreative; independent of the Derrty DJs collective."
   },
   {
