@@ -25,6 +25,7 @@ export function nativeArticleDraft(story){return {type:'article',title:story.tit
 export function recoverPressImage(event,story){const image=event.currentTarget;if(image.dataset.pressFallback)return;image.dataset.pressFallback='true';image.src=story.fallbackImage||'/placeholder.svg';}
 
 export const stLunaticsReferences=[
+ {id:'gimmie-1997',title:'Gimmie What U Got — 1997',publisher:'Discogs · release 1766979',byline:'D2 Entertainment · D2E0024 · US cassette single',description:'The 1997 cassette release lists a radio edit and instrumental, with production credited to Jay E. Explore the original catalog entry and its release credits.',url:'https://www.discogs.com/release/1766979-St-Lunatics-Gimmie-What-U-Got'},
  {id:'get-low-2009',title:'Get Low 2 Da Flo — the 2009 coverage',publisher:'HipHop-N-More',date:'2009-05-03',byline:'Navjosh · May 3, 2009',description:'Contemporary coverage of the St. Lunatics track, with production credited to Play-N-Skillz.',url:'https://hiphop-n-more.com/2009/05/st-lunatics-get-low-2-da-flo/'},
  {id:'shared-tiktok',title:'A clip shared by the community',publisher:'TikTok · @rnb_hiphop_live',byline:'Shared reference',description:'Open the supplied TikTok post on its source platform. Performance details and credits are awaiting review.',url:'https://www.tiktok.com/@rnb_hiphop_live/video/7533308292009970966'}
 ];
