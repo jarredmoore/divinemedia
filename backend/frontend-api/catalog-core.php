@@ -7,13 +7,14 @@ final class DivineCatalog {
     static function normalize(array $input,callable $canEdit): array {
         $catalogs=$input['catalogs']??[];if(!is_array($catalogs)||count($catalogs)>50)throw new InvalidArgumentException('Use up to 50 artist catalogs.');$out=[];$ids=[];$total=0;
         foreach($catalogs as $c){if(!is_array($c))throw new InvalidArgumentException('Invalid artist catalog.');$id=self::text($c['id']??'',80);if(!preg_match('/^[a-zA-Z0-9-]{8,80}$/D',$id)||isset($ids[$id]))throw new InvalidArgumentException('Invalid or duplicate catalog reference.');$ids[$id]=true;$p=$c['profile']??[];$profile=[];
-            foreach(['artist'=>140,'headline'=>200,'bio'=>6000,'contact'=>254,'website'=>600,'image'=>600]as $k=>$max)$profile[$k]=self::text($p[$k]??'',$max);
+            foreach(['artist'=>140,'headline'=>200,'bio'=>6000,'contact'=>254,'website'=>600,'image'=>600,'imageCredit'=>500]as $k=>$max)$profile[$k]=self::text($p[$k]??'',$max);
+            $profile['view']=self::choice($p['view']??'artist',['artist','dj','film','photography']);
             if($profile['artist']==='')throw new InvalidArgumentException('Enter an artist name.');
             foreach(['website','image']as $k){if($profile[$k]!==''&&(!filter_var($profile[$k],FILTER_VALIDATE_URL)||parse_url($profile[$k],PHP_URL_SCHEME)!=='https'||parse_url($profile[$k],PHP_URL_USER)||parse_url($profile[$k],PHP_URL_PASS)))throw new InvalidArgumentException('Use a public HTTPS presentation link.');}
             $entries=$c['entries']??[];if(!is_array($entries)||count($entries)>100||($total+=count($entries))>500)throw new InvalidArgumentException('Use up to 100 works per artist and 500 total.');$works=[];$seen=[];
             foreach($entries as $e){if(!is_array($e))throw new InvalidArgumentException('Invalid catalog work.');$w=[];$w['id']=self::text($e['id']??'',80);if(!preg_match('/^[a-zA-Z0-9-]{8,80}$/D',$w['id'])||isset($seen[$w['id']]))throw new InvalidArgumentException('Invalid or duplicate work reference.');$seen[$w['id']]=true;
                 foreach(['title'=>200,'version'=>100,'genre'=>100,'credits'=>3000,'masterOwner'=>500,'compositionOwners'=>1000,'beatSource'=>500,'agreementRef'=>1000,'restrictions'=>1500,'sourceLocation'=>1000,'backupDate'=>10,'isrc'=>12,'iswc'=>15,'upc'=>14]as $k=>$max)$w[$k]=self::text($e[$k]??'',$max);
-                $w['portfolio']=self::choice($e['portfolio']??'music',['music','film','education']);$w['releaseStatus']=self::choice($e['releaseStatus']??'unreleased',['unreleased','released']);
+                $w['portfolio']=self::choice($e['portfolio']??'music',['music','film','education','photography']);$w['releaseStatus']=self::choice($e['releaseStatus']??'unreleased',['unreleased','released']);
                 foreach(['composition','master','beat']as $k)$w[$k]=self::choice($e[$k]??'review',['review','cleared','restricted','not-applicable']);
                 foreach(['bmi','copyright']as $k)$w[$k]=self::choice($e[$k]??'check',['check','yes','no']);
                 foreach(['wav','mp3','qualityChecked','creditsChecked','selected']as $k){if(isset($e[$k])&&!is_bool($e[$k]))throw new InvalidArgumentException('Invalid catalog checkbox.');$w[$k]=$e[$k]??false;}

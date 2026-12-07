@@ -5,7 +5,7 @@ Open `/creator/catalog` while signed in, or choose **Catalog & EPK** inside the 
 ## One workflow
 
 1. Create an artist catalog and enter an approved name, headline, biography, inquiries contact and optional public website/press-image display URL.
-2. Add works in Original Music, Film & Visual Storytelling or Education & Family Media. Start with ten works rather than importing an entire archive blindly.
+2. Add works in Original Music, Film & Visual Storytelling, Education & Family Media or Photography & Visual Art. Start with ten works rather than importing an entire archive blindly.
 3. Upload through existing Studio/Encoder tools, with native details and thumbnails. Return to Catalog and attach the native record. Uploaded media permissions and ownership remain authoritative. Switching between Studio upload and catalog retains the current catalog draft.
 4. Enter contributor roles, master/production owner, composition owners/splits, beat source, agreement/review reference, usage restrictions and registration status. Unknown rights remain Needs review.
 5. Optionally record original-file location, backup verification date, WAV/MP3 availability and assigned ISRC/ISWC/UPC identifiers. The catalog does not copy or back up the artist’s Mac, Drive or external drive.
@@ -39,3 +39,13 @@ Frontend tests cover readiness boundaries, safe EPK HTML/URLs, omission of priva
 - Structured contributor identities and agreements rather than free-text references; extend native tags/metadata only where semantics match.
 - Account delegation, reviewed artist identity mapping, recipient grants and hosted permission-aware EPKs.
 - Original media delivery bundles, archival restore/import and verified backup recovery.
+
+## Original EPK views
+
+Section 3 offers Artist / Band, DJ / Performer, Film / Education and Photography / Visual Art. These are original HTML/CSS views of the same artist catalog, not Bootstrap themes or separate websites. The choice is stored as `profile.view`. Existing catalogs without a view use Artist / Band.
+
+Click a view to preview it with the current artist profile and selected works. Preview is allowed before saving; exports still require a saved catalog. Save to retain the choice across sessions. Downloaded EPK filenames include the view name, and submission metadata records the selected view. The submission ZIP reuses exactly the same renderer and existing readiness checks.
+
+Optional `profile.imageCredit` is exported as a press-image credit; only approved public display-image URLs are used. Photography is now a supported portfolio label without changing native media categories or granting rights. No private media URLs, agreement references or source locations are included in EPKs. Review buttons open the existing authenticated/public Divine Media watch route according to native permissions; these views do not introduce a public EPK hosting route or inline access grants.
+
+All views use system fonts, original styling, black glass surfaces, local icon color, visible keyboard focus, print styles and reduced-motion support. There are no new runtime libraries, stock template code, analytics scripts or billing/plan restrictions. Preview permits user-initiated external links through a sandboxed iframe; scripts/forms remain disabled.

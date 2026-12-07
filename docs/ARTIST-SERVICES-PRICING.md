@@ -91,3 +91,7 @@ Keep a free, useful basic EPK. Premium value should come from expanded catalogs/
 ### Downloadable starter archive
 
 Direct download: https://divinemedia.us/downloads/divine-media-epk-template-starters.zip . Contains the two code reference packs, their MIT notices, pinned upstream commits and a README explaining dependencies/demo assets. Demo photographs are excluded. This download is not a deployment of those templates into the product.
+
+## Direction adopted: original catalog views
+
+The Bootstrap starter direction is superseded for product development. Original Artist, DJ, Film/Education and Photography EPK views now use the existing catalog and export renderer; the stored view is presentation only. The earlier starter ZIP remains an archived research download and is not integrated into Divine Media. Hosted EPK URLs, calendars, analytics and paid-plan activation remain separate work.

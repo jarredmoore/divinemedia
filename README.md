@@ -248,3 +248,5 @@ Signed-in creators can open `/creator/catalog` in the Digital Portal to organize
 ### Artist services and free-tier proposal
 
 The [artist services and EPK pricing proposal](docs/ARTIST-SERVICES-PRICING.md) adds a free entry tier, Creator/Studio package ideas and optional managed setup, with an EPK Builder comparison and permissively licensed template sources. Prices and quotas are draft recommendations; billing and plan enforcement are not activated.
+
+Studio’s EPK section now offers original Artist, DJ, Film/Education and Photography views of the same catalog. Preview a view, save the choice and export the matching EPK or submission package; no Bootstrap dependency is used.
