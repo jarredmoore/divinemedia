@@ -3,7 +3,7 @@ export const pressStories=[{
  title:'Murphy Lee. A voice in St. Louis history.',eyebrow:'FROM THE DIVINE CREATIVE ARCHIVE',
  summary:'Music, community and the moments behind the headlines. Revisiting Murphy Lee’s place in the St. Louis Sound opening weekend.',
  author:'DivineCreative',eventDate:'2021-08-28',artist:'Murphy Lee',creatorSlug:'murphy-lee',
- image:'/press/murphy-lee/official-live.webp',imageAlt:'Murphy Lee performing on stage in a St. Louis Blues jersey',imageCredit:'Captured by Videll — credit retained from the supplied photograph.',
+ image:'/press/murphy-lee/official-live-v2.jpg',fallbackImage:'/press/murphy-lee/official-live.webp',imageAlt:'Murphy Lee performing on stage in a St. Louis Blues jersey',imageCredit:'Captured by Videll — credit retained from the supplied photograph.',
  sections:[
  {heading:'The city. The sound. The story.',text:'An artist’s story lives beyond the stage. It lives in the images, the collaborations and the moments a city chooses to remember. This Divine Media archive feature brings Murphy Lee’s live-performance imagery together with the public record of St. Louis Sound at the Missouri History Museum.'},
  {heading:'An opening weekend for St. Louis music',text:'The museum’s opening-weekend program listed Murphy Lee for the August 28, 2021 ribbon-cutting with Missouri Historical Society president Dr. Frances Levine. The St. Louis American subsequently documented the opening weekend in a photo gallery. These references place the event in its historical context; they are not announcements for an upcoming performance.'},
@@ -21,3 +21,5 @@ export function articleSchema(story){return {'@context':'https://schema.org','@t
 // AVideo's Articles plugin stores article body in the native Video description.
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function nativeArticleDraft(story){return {type:'article',title:story.title,status:'i',description:'<p>'+esc(story.summary)+'</p>'+story.sections.map(s=>'<h2>'+esc(s.heading)+'</h2><p>'+esc(s.text)+'</p>').join('')+'<h2>Supporting references</h2><ul>'+story.sources.map(s=>{const u=new URL(s.url);if(u.protocol!=='https:')throw Error('References must use HTTPS');return '<li><a href="'+esc(u.href)+'">'+esc(s.publisher+' — '+s.title)+'</a></li>'}).join('')+'</ul>',metadata:{schema:articleSchema(story),credits:story.archiveCredits,sourceOfTruth:'native AVideo article after authorized intake'}};}
+
+export function recoverPressImage(event,story){const image=event.currentTarget;if(image.dataset.pressFallback)return;image.dataset.pressFallback='true';image.src=story.fallbackImage||'/placeholder.svg';}
