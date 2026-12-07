@@ -87,3 +87,7 @@ All layouts use the same catalog/profile records and existing media permissions.
 The present export supports biography, a public display-image URL, selected works/credits, contact text and permission-preserving review links. Next: original template selection, structured social/press fields and rider attachments, followed by permission-aware hosted EPKs with inline playback. Calendar, inquiry workflows and privacy-reviewed analytics follow after those foundations. Analytics and third-party tracking are not activated by this research.
 
 Keep a free, useful basic EPK. Premium value should come from expanded catalogs/media budgets, richer customization and management—not from weakening baseline privacy or withholding accurate creator credits. Hands-on Divine Creative Group setup remains a separate professional service. Storydoc research does not change the proposed price points or activate billing.
+
+### Downloadable starter archive
+
+Direct download: https://divinemedia.us/downloads/divine-media-epk-template-starters.zip . Contains the two code reference packs, their MIT notices, pinned upstream commits and a README explaining dependencies/demo assets. Demo photographs are excluded. This download is not a deployment of those templates into the product.
