@@ -32,3 +32,7 @@ Removed the current Nelly touring-DJ claim from Trife’s channel byline, descri
 ## St. Lunatics logo and download
 
 The supplied `lunatic head.jpg` (Drive `1XgYO2WoRCAwPrsJuIoh3TzMSx5sTeGq4`) now supplies the channel/creator listing thumbnail. A small uncropped version and explicit JPEG download are shown on the St. Lunatics channel. User confirmed City Spud drew the original and Jarred Moore digitized/adapted it, with Divine Media maintaining the digital archive. Both are credited on the page and in the downloadable JPEG’s XMP metadata. Copyright owner and licensing authority are not inferred from authorship or file possession. 2007–present is labeled as the digital archive/maintenance period, not the JPEG creation date or an asserted copyright term. The source PSD remains private. The downloadable JPEG preserves the supplied compressed image stream and adds only metadata; the thumbnail is a separate web display derivative.
+
+## Additional St. Lunatics archive references
+
+The channel’s archive section links separately to HipHop-N-More’s May 3, 2009 Navjosh post about Get Low 2 Da Flo (production credited there to Play-N-Skillz) and the supplied TikTok post by @rnb_hiphop_live. These are external source links, not copied articles, downloaded media or native uploads. TikTok did not expose usable title/author preview data during inspection, so performance details, dates and rights are not inferred. This coverage is separate from the Murphy Lee museum feature.
