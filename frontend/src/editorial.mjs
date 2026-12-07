@@ -23,3 +23,8 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 export function nativeArticleDraft(story){return {type:'article',title:story.title,status:'i',description:'<p>'+esc(story.summary)+'</p>'+story.sections.map(s=>'<h2>'+esc(s.heading)+'</h2><p>'+esc(s.text)+'</p>').join('')+'<h2>Supporting references</h2><ul>'+story.sources.map(s=>{const u=new URL(s.url);if(u.protocol!=='https:')throw Error('References must use HTTPS');return '<li><a href="'+esc(u.href)+'">'+esc(s.publisher+' — '+s.title)+'</a></li>'}).join('')+'</ul>',metadata:{schema:articleSchema(story),credits:story.archiveCredits,sourceOfTruth:'native AVideo article after authorized intake'}};}
 
 export function recoverPressImage(event,story){const image=event.currentTarget;if(image.dataset.pressFallback)return;image.dataset.pressFallback='true';image.src=story.fallbackImage||'/placeholder.svg';}
+
+export const stLunaticsReferences=[
+ {id:'get-low-2009',title:'Get Low 2 Da Flo — the 2009 coverage',publisher:'HipHop-N-More',date:'2009-05-03',byline:'Navjosh · May 3, 2009',description:'Contemporary coverage of the St. Lunatics track, with production credited to Play-N-Skillz.',url:'https://hiphop-n-more.com/2009/05/st-lunatics-get-low-2-da-flo/'},
+ {id:'shared-tiktok',title:'A clip shared by the community',publisher:'TikTok · @rnb_hiphop_live',byline:'Shared reference',description:'Open the supplied TikTok post on its source platform. Performance details and credits are awaiting review.',url:'https://www.tiktok.com/@rnb_hiphop_live/video/7533308292009970966'}
+];
