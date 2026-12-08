@@ -33,3 +33,6 @@
  .cozy-creative .manifesto,.cozy-creative .creator-directory{padding:22px}
 }
 @media(forced-colors:active){.cozy-backdrop{display:none}}
+
+/* DCG black replaces the former space/planet backdrop. */
+.cozy-creative,.cozy-creative>.content{background:#050506}.cozy-creative main{background:#050506}.cozy-creative .cozy-backdrop{display:none}

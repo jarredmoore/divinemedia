@@ -39,7 +39,7 @@ The studio’s **Video link** card accepts a video or channel URL. YouTube embed
 - **Production branch:** `production/divine-media`. Changes or merges require explicit approval.
 - **Feature work:** small, reversible changes on separate branches, reviewed through pull requests.
 
-The Cozy theme’s new display name and warm cosmic treatment are documented in [Cozy Creative](docs/COZY-CREATIVE-THEME.md). Existing Default/Cozy preferences remain compatible.
+The Cozy theme’s display name and history are documented in [Cozy Creative](docs/COZY-CREATIVE-THEME.md). Existing Default/Cozy preferences remain compatible.
 
 GitHub is the source of truth. Netlify handles frontend previews and production delivery; Azure hosts AVideo and Encoder. A merged pull request and a deployed release are separate steps—verify the deployed source and rollback reference for each service.
 
@@ -268,3 +268,5 @@ Artist pages, public channels and playlist tools now share a logo-and-menu heade
 The shared logo/menu header stays fixed with a transparent background in Cozy Creative, Backstage and Code Black. Cozy Creative removes sidebar marketing copy and provides a reduced-motion-aware back-to-top control after scrolling.
 
 All three discovery themes now use the fixed transparent header. Cozy Creative displays its logo in the desktop sidebar, retaining the header logo on mobile where the sidebar is hidden. Sidebar marketing copy stays removed.
+
+Cozy Creative now uses DCG black without the former planet backdrop. Header controls overlay hero artwork without a reserved black strip. Spotlight supports one muted public video preview at a time and slow image motion, with static fallbacks for reduced motion/data saving and blocked autoplay. All creator-directory entry points use `/creators`.

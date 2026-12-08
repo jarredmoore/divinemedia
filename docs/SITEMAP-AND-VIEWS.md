@@ -13,7 +13,7 @@
 | `/watch/:id` | Media player | Native media ID and current permission checks |
 | `/privacy` | Privacy & Rights | Shared business policy |
 
-`?view=rows` and `?view=grid` choose the collection template without changing its content or canonical URL. Browser Back/Forward restores the template. Cozy Creative and Backstage share the native Featured header selections. Slider uses posters and explicit Play; it never starts several video decoders. Rotation pauses for focus, hover, hidden tabs, reduced motion, data saving and active media playback.
+`?view=rows` and `?view=grid` choose the collection template without changing its content or canonical URL. Browser Back/Forward restores the template. Cozy Creative and Backstage share the native Featured header selections. Slider autoplays one eligible public video muted and inline, retaining a poster when playback is blocked. Image slides drift gently side-to-side. It never starts several video decoders. Rotation pauses for focus, hover, hidden tabs, reduced motion, data saving and active media playback.
 
 ## Routed full-page workspace
 
