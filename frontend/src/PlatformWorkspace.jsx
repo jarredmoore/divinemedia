@@ -1,6 +1,6 @@
 import SiteHeader from './SiteHeader.jsx';
 import {applyRouteMetadata} from './route-metadata.mjs';
-import {workspaceRoutes} from './site-routes.mjs';
+import {workspaceRoutes,normalizeRoutePath,workspaceView} from './site-routes.mjs';
 import {PrivacyLink} from './LegalFooter.jsx';
 import HomepageSettings from './HomepageSettings.jsx';
 import {CreatorProfileFields,PublicCreatorProfile} from './CreatorProfile.jsx';
@@ -24,7 +24,7 @@ const CatalogStudio=React.lazy(()=>import('./CatalogStudio.jsx'));
 const routes=workspaceRoutes;
 const studioViews=['catalogIntake','homepage','creator','upload','embed','videos','queue','studio','playlists','account'];
 const titles={catalogIntake:'Catalog intake & readiness',homepage:'Homepage & Spotlight',shop:'Divine shop',creator:'Digital Portal',account:'Your account',signup:'Create your account',recover:'Reset your password',verify:'Verify your email',videos:'Your videos',embed:'Add a video link',upload:'Upload media',queue:'Encoding queue',studio:'Live studio',playlists:'Your playlists',later:'Watch later',favorites:'Favorites',notifications:'Notifications',channels:'Creator channels',channel:'Creator channel',category:'Category',categories:'Categories',live:'Live on Divine Media'};
-function fromPath(){if(managedChannels.some(c=>location.pathname===c.href||location.pathname===c.href+'/'))return null;const alias=legacyCreatorView(location.pathname,location.search);if(alias)return alias;for(const [view,path] of Object.entries(routes))if(location.pathname===path)return {view};if(/^\/category\/[A-Za-z0-9_-]+$/.test(location.pathname))return {view:'category',category:location.pathname.split('/')[2]};if(location.pathname.startsWith('/channel/'))return {view:'channel',channel:decodeURIComponent(location.pathname.slice(9))};return null}
+function fromPath(){const pathname=normalizeRoutePath(location.pathname);if(managedChannels.some(c=>pathname===c.href||pathname===c.href+'/'))return null;const alias=legacyCreatorView(pathname,location.search);if(alias)return alias;const view=workspaceView(pathname);if(view)return {view};if(/^\/category\/[A-Za-z0-9_-]+$/.test(pathname))return {view:'category',category:pathname.split('/')[2]};if(pathname.startsWith('/channel/'))return {view:'channel',channel:decodeURIComponent(pathname.slice(9))};return null}
 export default function PlatformWorkspace({onOpenItem,items}){
  const[state,setState]=useState(fromPath),[data,setData]=useState(null),[error,setError]=useState(''),[loading,setLoading]=useState(false),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
  const{session,status,refresh}=usePlatform(),box=useRef(null),previous=useRef('/'),request=useRef(0),view=state?.view,studioArea=studioViews.includes(view);
