@@ -4,3 +4,13 @@ header.dm-site-header{position:relative!important;inset:auto!important;display:f
 .dm-site-menu-card .dm-display{flex-basis:100%}.dm-site-menu-card .dm-display-panel{position:static;width:100%;max-width:none;margin-top:12px;box-shadow:none}.dm-site-menu-card .dm-display-trigger{justify-content:flex-start;width:100%}.dm-site-menu-card .dm-install-card button{width:auto}.dm-workspace-page .dm-site-header{padding-left:0!important;padding-right:0!important}.dm-workspace-page .dm-workspace-top{margin-top:16px}.dm-site-menu-card .dm-menu-tools select{font:inherit}
 
 .dm-menu-links>a>.dm-glass-icon{flex:0 0 32px;width:32px;height:32px}.dm-menu-links>a>.dm-glass-icon:last-child{flex:0 0 18px;width:18px;height:18px}
+
+/* Cozy Creative: quiet controls remain reachable as the page scrolls. */
+html[data-theme="default"] .app>.content>header.dm-site-header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;background:transparent!important;border-bottom:0!important;box-shadow:none!important;pointer-events:none}
+html[data-theme="default"] .app>.content>header.dm-site-header>:is(a,button,nav){pointer-events:auto}
+html[data-theme="default"] .app>.content{padding-top:78px}
+html[data-theme="default"] .app>.sidebar{padding-top:82px}
+.dm-top-sentinel{display:block;width:1px;height:1px;pointer-events:none;position:absolute}
+.dm-back-to-top{position:fixed;bottom:110px;right:24px;z-index:90;width:42px;height:42px;display:grid;place-items:center;background:#15181eef;color:#fff;border:1px solid #ffffff36;border-radius:50%;box-shadow:0 4px 16px #0004;cursor:pointer}
+.dm-back-to-top:focus-visible{outline:2px solid #9cddff;outline-offset:4px}
+@media(max-width:600px){html[data-theme="default"] .app>.content{padding-top:66px}.dm-back-to-top{right:20px;bottom:100px}}
