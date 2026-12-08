@@ -109,6 +109,7 @@ function App(){
 
  return <div className={"app "+(coldBlack?"cold-black ":(!artist?"cozy-creative ":""))+(backstage?"backstage ":"")+(sidebarCollapsed?"sidebar-collapsed":"")}>
  {!coldBlack&&<aside className={'sidebar '+(menu?'open':'')}>
+ <a className="dm-sidebar-logo" href="/" aria-label="Divine Media home"><img src="/icons/divine-logo.svg" alt=""/></a>
 
  <button className="sidebar-toggle" type="button" onClick={()=>setSidebarCollapsed(v=>!v)} aria-label={sidebarCollapsed?"Expand sidebar":"Collapse sidebar"} title={sidebarCollapsed?"Expand sidebar":"Collapse sidebar"}>{sidebarCollapsed?<PanelLeftOpen size={19}/>:<PanelLeftClose size={19}/>}</button><div className="side-label">EXPLORE</div><nav>{links.map(([name,Icon])=><button key={name} className={'nav-link '+(tab===name?'active':'')} onClick={()=>go(name)} title={name} aria-label={name}><Icon size={19}/><span className="nav-text">{name}</span>{name==='Live'&&<span className="live-dot"/>}</button>)}</nav>
 
