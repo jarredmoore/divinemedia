@@ -263,7 +263,7 @@ See [Sitemap and views](docs/SITEMAP-AND-VIEWS.md). Studio/account tools use ful
 
 ### Shared navigation
 
-Artist pages, public channels and playlist tools now share a logo-and-menu header. The menu card groups Explore, Create & manage, account links, installation, display controls and themes. Public artist/channel pages and playlist management use **Back to creators** → `/creators`. The existing discovery sidebar is unchanged in this pass.
+Artist pages, public channels and playlist tools now share a logo-and-menu header. The menu card groups Explore, Create & manage, account links, installation, display controls and themes. Creator navigation uses the hamburger menu and Cozy sidebar; dedicated Back to creators controls have been removed. The existing discovery sidebar is unchanged in this pass.
 
 The shared logo/menu header stays fixed with a transparent background in Cozy Creative, Backstage and Code Black. Cozy Creative removes sidebar marketing copy and provides a reduced-motion-aware back-to-top control after scrolling.
 
