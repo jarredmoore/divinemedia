@@ -1,3 +1,4 @@
+import SiteHeader from './SiteHeader.jsx';
 import MeshGradient from './MeshGradient.jsx';
 import InstallApp from './InstallApp.jsx';
 import DisplayControls from './DisplayControls.jsx';
@@ -11,15 +12,7 @@ export {readCurrentTheme as readTheme} from '../shared/theme.mjs';
 export function ThemePicker({theme,onChange}){
  return <label className="theme-picker"><span className="sr-only">Viewing theme</span><select aria-label="Viewing theme" value={theme} onChange={e=>onChange(e.target.value)}><option value="default">Cozy Creative</option><option value="code-black">Code Black</option><option value="backstage">Backstage</option></select></label>;
 }
-export function ColdBlackHeader({tab,go,query,setQuery,theme,onTheme,links}){
- const[expanded,setExpanded]=useState(false);
- useEffect(()=>{if(!expanded)return;const close=e=>{if(e.key==='Escape')setExpanded(false)};addEventListener('keydown',close);return()=>removeEventListener('keydown',close)},[expanded]);
- return <header className="cb-header">
-  <button className="cb-wordmark" aria-label="Divine Media home" onClick={()=>{go('Discover');setExpanded(false)}}><img className="dm-brand-mark" src="/icons/divine-logo.svg" alt="" aria-hidden="true"/><span>DIVINE MEDIA</span></button>
-  <nav className={'cb-navigation '+(expanded?'is-open':'')} id="cb-navigation" aria-label="Explore Divine Media">{links.map(([name])=><button type="button" key={name} aria-current={tab===name?'page':undefined} onClick={()=>{go(name);setExpanded(false)}}>{name}</button>)}<label className="cb-mobile-search search"><Search size={17}/><input aria-label="Search titles" placeholder="Search the culture…" value={query} onChange={e=>setQuery(e.target.value)}/></label><div className="cb-mobile-install"><InstallApp/><ThemePicker theme={theme} onChange={onTheme}/></div><div className="cb-mobile-native"><NativeActions/></div></nav>
-  <div className="cb-header-tools"><label className="cb-desktop-search search"><Search size={17}/><input aria-label="Search titles" placeholder="Search…" value={query} onChange={e=>setQuery(e.target.value)}/></label><InstallApp/><DisplayControls/><button className="cb-mobile-create" aria-label="Upload and creator tools" aria-haspopup="dialog" onClick={()=>{setExpanded(false);workspace('creator')}}><Upload size={18}/></button><NativeActions/><ThemePicker theme={theme} onChange={onTheme}/><button className="cb-menu" aria-label={expanded?'Close navigation':'Open navigation'} aria-expanded={expanded} aria-controls="cb-navigation" onClick={()=>setExpanded(v=>!v)}>{expanded?<X size={20}/>:<Menu size={20}/>}</button></div>
- </header>;
-}
+export function ColdBlackHeader(props){return <SiteHeader {...props}/>}
 
 const POSTER='/themes/cold-black/stage-poster.jpg';
 export function ColdBlackHero({onWatch,onListen,suspended}){

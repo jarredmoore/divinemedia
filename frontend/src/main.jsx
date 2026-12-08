@@ -1,3 +1,4 @@
+import SiteHeader from './SiteHeader.jsx';
 import MediaCollection from './MediaCollection.jsx';
 import {applyRouteMetadata} from './route-metadata.mjs';
 import SpotlightHero from './SpotlightHero.jsx';
@@ -74,6 +75,7 @@ function App(){
  const[theme,setTheme]=useState(readTheme);const backstage=theme==='backstage';const coldBlack=theme==='code-black'||backstage;
  const changeTheme=value=>{setTheme(value);window.scrollTo({top:0,behavior:'instant'});try{const u=new URL(location.href);u.searchParams.set('theme',value);history.replaceState(null,'',u)}catch{/* preference still works without URL storage */}};
  useEffect(()=>{document.documentElement.dataset.theme=theme;persistTheme(theme)},[theme]);
+ useEffect(()=>{const update=e=>setTheme(e.detail);window.addEventListener('divine:theme-change',update);return()=>window.removeEventListener('divine:theme-change',update)},[]);
  const[sidebarCollapsed,setSidebarCollapsed]=useState(true);const[dockTrack,setDockTrack]=useState(null);const[dockVideo,setDockVideo]=useState(null);const[dockPlaying,setDockPlaying]=useState(false);const[dockTime,setDockTime]=useState(0);const[dockDuration,setDockDuration]=useState(0);const[dockVolume,setDockVolume]=useState(0.8);const[volumeBeforeMute,setVolumeBeforeMute]=useState(0.8);const dockAudioRef=useRef(null);const[dockError,setDockError]=useState('');const dockAutoPlay=useRef(false);const[creatorFilter,setCreatorFilter]=useState(null),[playing,setPlaying]=useState(false),[queueIndex,setQueueIndex]=useState(0),[tab,setTab]=useState(()=>artistFromPath(location.pathname)?'Creators':discoveryTab(location.pathname)||'Discover'),[query,setQuery]=useState(''),[menu,setMenu]=useState(false),[saved,setSaved]=useState(readSaved),[selected,setSelected]=useState(null),[items,setItems]=useState(sampleItems),[sourceStatus,setSourceStatus]=useState('sample');
  const dockPlayback=useNativePlayback(dockTrack);
  useEffect(()=>{writeSaved(saved)},[saved]);
@@ -113,7 +115,7 @@ function App(){
  </aside>}
  <div className="content">
  <a className="skip-content" href={artist?"#artist-releases":"#discover-grid"}>Skip to titles</a>
- {coldBlack?<ColdBlackHeader tab={artist?"Creators":tab} go={go} query={query} setQuery={setQuery} theme={theme} onTheme={changeTheme} links={links}/>:<header><button className="menu-button" aria-label="Toggle menu" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button><div className="breadcrumb">EXPLORE <span>/</span> {tab.toUpperCase()}</div><div className="header-actions"><label className="search"><Search size={18}/><input aria-label="Search titles" placeholder="Search the culture..." value={query} onChange={e=>setQuery(e.target.value)}/></label><InstallApp/><DisplayControls/><ThemePicker theme={theme} onChange={changeTheme}/><NativeActions/></div></header>}
+ <SiteHeader theme={theme} onTheme={changeTheme} query={query} setQuery={setQuery}/>
  {!coldBlack&&!artist&&<div className="cozy-backdrop"><CosmicBackdrop className="cozy-cosmos" src="/themes/cozy-creative/cosmos.webp"/></div>}
  {artist?<React.Suspense fallback={<main className="dm-artist-page"><p role="status">Loading artist…</p></main>}><ArtistChannel artist={artist} items={items} onOpen={openItem} onBack={()=>{go('Creators');window.scrollTo({top:0,behavior:'instant'})}}/></React.Suspense>:<>
  {coldBlack&&!backstage&&tab==='Discover'&&!query&&<ColdBlackHero onWatch={()=>featured?openItem(featured):go('Watch')} onListen={()=>go('Listen')} suspended={Boolean(selected)||(dockPlaying&&Boolean(dockTrack))}/>}

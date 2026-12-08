@@ -260,3 +260,7 @@ Studio’s EPK section now offers original Artist, DJ, Film/Education and Photog
 ### Routed Studio and homepage templates
 
 See [Sitemap and views](docs/SITEMAP-AND-VIEWS.md). Studio/account tools use full-page layouts and normal document scroll. Cozy Creative and Backstage use one shared Spotlight slider from native Featured selections. Discovery routes support `?view=rows` or `?view=grid`; public pages have generated sitemap entries and share metadata while private workspaces stay non-indexable.
+
+### Shared navigation
+
+Artist pages, public channels and playlist tools now share a logo-and-menu header. The menu card groups Explore, Create & manage, account links, installation, display controls and themes. Public artist/channel pages and playlist management use **Back to creators** → `/creators`. The existing discovery sidebar is unchanged in this pass.
