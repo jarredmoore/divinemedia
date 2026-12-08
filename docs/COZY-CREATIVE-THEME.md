@@ -1,3 +1,5 @@
+> Current update: the planet backdrop has been removed in favor of DCG black. Fixed transparent controls overlay hero artwork. Historical theme details below describe the earlier cosmic treatment.
+
 # Cozy Creative
 
 Cozy Creative is the display name of the existing Default/Cozy theme. Keep the stored theme value and shared cookie as `default`; accept `?theme=cozy-creative`, `?theme=cozy`, and existing `?theme=default` links. No preference migration is required.
