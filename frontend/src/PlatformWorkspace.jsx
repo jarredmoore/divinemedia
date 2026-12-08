@@ -43,7 +43,7 @@ export default function PlatformWorkspace({onOpenItem,items}){
   if(root)root.hidden=true;window.dispatchEvent(new CustomEvent('divine:workspace-visibility',{detail:true}));window.scrollTo({top:0,behavior:'instant'});box.current?.focus();
   return()=>{if(root)root.hidden=wasHidden;window.dispatchEvent(new CustomEvent('divine:workspace-visibility',{detail:false}));before?.focus({preventScroll:true})}
  },[Boolean(state)]);
- useEffect(()=>{if(!state)return;const old=document.title;applyRouteMetadata(location.pathname);document.title=(titles[view]||'Digital Portal')+' | Divine Media';return()=>{document.title=old}},[view]);
+ useEffect(()=>{if(!state)return;const old=document.title;applyRouteMetadata(location.pathname);document.title=(titles[view]||'Digital Portal')+' | Divine Media';return()=>{document.title=old;applyRouteMetadata(location.pathname)}},[view]);
 
  const run=async fn=>{setBusy(true);setError('');setNotice('');try{await fn()}catch(e){setError(e.message)}finally{setBusy(false)}};
  const submit=(action,extra={},after)=>async e=>{e.preventDefault();const values=Object.fromEntries(new FormData(e.currentTarget));await run(async()=>{const result=await platform(action,{method:'POST',data:{...values,...extra}});setNotice(result.message||'Saved.');if(after)await after(result)});if(action==='login')await refresh().catch(()=>{})};

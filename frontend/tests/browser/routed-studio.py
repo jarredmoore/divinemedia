@@ -24,7 +24,7 @@ with sync_playwright() as p:
    page.evaluate("window.dispatchEvent(new CustomEvent('divine:workspace',{detail:{view:'catalogIntake'}}))")
    page.get_by_role('heading',name='Catalog intake & readiness').wait_for();assert page.locator('#root').evaluate('(el)=>el.hidden');assert not page.get_by_role('dialog').count();assert page.evaluate('getComputedStyle(document.body).overflow')!='hidden';assert page.url.endswith('/creator/catalog');assert page.locator('meta[name=robots]').get_attribute('content').startswith('noindex')
    page.screenshot(path=f'{OUT}/studio-{theme}-{width}.png')
-   page.get_by_role('link',name='Back to Divine Media').click();assert not page.locator('#root').evaluate('(el)=>el.hidden')
+   page.get_by_role('link',name='Back to Divine Media').click();assert not page.locator('#root').evaluate('(el)=>el.hidden');assert page.locator('meta[name=robots]').get_attribute('content')=='index, follow';assert page.locator('link[rel=canonical]').get_attribute('href')=='https://divinemedia.us/'
    assert not errors,errors
    print(theme,width,'slider/grid/history/routed Studio/accessibility OK');page.close()
  b.close()
