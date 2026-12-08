@@ -270,3 +270,7 @@ The shared logo/menu header stays fixed with a transparent background in Cozy Cr
 All three discovery themes now use the fixed transparent header. Cozy Creative displays its logo in the desktop sidebar, retaining the header logo on mobile where the sidebar is hidden. Sidebar marketing copy stays removed.
 
 Cozy Creative now uses DCG black without the former planet backdrop. Header controls overlay hero artwork without a reserved black strip. Spotlight supports one muted public video preview at a time and slow image motion, with static fallbacks for reduced motion/data saving and blocked autoplay. All creator-directory entry points use `/creators`.
+
+### Spotlight slider order
+
+Open **Digital Portal → Homepage & Spotlight → Slider order** as an administrator. Drag with the handle (desktop or touch), or use Move up/Move down, then **Save slider order**. Reload saved order restores the persisted sequence. This shared presentation setting does not change native publishing, privacy, Featured selection or playlist order. New/unranked Featured titles append after ranked slides. Concurrent edits require reloading before overwriting another administrator’s saved order.

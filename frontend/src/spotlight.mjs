@@ -1,5 +1,5 @@
 // AVideo's native Featured flag is the sole homepage selection source.
-export function spotlightItems(items){return items.filter(i=>i.featured===true)}
+export function spotlightItems(items){return items.filter(i=>i.featured===true).sort((a,b)=>(Number.isInteger(a.spotlightOrder)&&a.spotlightOrder>=0?a.spotlightOrder:Infinity)-(Number.isInteger(b.spotlightOrder)&&b.spotlightOrder>=0?b.spotlightOrder:Infinity))}
 // Only direct public catalog video is eligible for a decorative muted preview.
 // Embeds, private items and signed-in review media stay in the permissioned player.
 export function spotlightVideo(item){

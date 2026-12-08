@@ -38,6 +38,7 @@ if ($method === 'GET') {
             if($own){$item['status']=dm_text($row['status']??'',30);$item['visibility']=($row['status']??'')==='u'?'unlisted':(($row['status']??'')==='a'?'public':'private');}
             $out[]=$item;
         }
+        if($action==='catalog'){require_once __DIR__.'/homepage-order.php';$rank=array_flip(DivineHomepageOrder::read($root.'videos/.divine-private')['ids']);foreach($out as &$entry)$entry['spotlightOrder']=$rank[$entry['id']]??null;unset($entry);}
         if($action==='channel'){usort($out,fn($a,$b)=>(int)$b['channelFeatured']<=>(int)$a['channelFeatured']);}
         $meta=[];if($action==='channel'&&!empty($out)){require_once $root.'objects/subscribe.php';$target=(int)$out[0]['userId'];$meta=['profile'=>dm_public_profile(User::getUserFromID($target)),'userId'=>$target,'following'=>User::isLogged()&&!empty(Subscribe::getSubscribeFromID(User::getId(),$target)),'followers'=>(int)Subscribe::getTotalSubscribes($target)];}
         dm_reply(['items'=>$action==='channels'?array_values($channels):$out,'channel'=>$meta,'page'=>(int)$_REQUEST['current']]);
