@@ -20,7 +20,7 @@ with sync_playwright() as p:
     nav.get_by_role('button',name='Display options',exact=True).click();assert nav.get_by_role('button',name='Fullscreen site').is_visible()
     page.get_by_role('button',name='Close display options').click()
    page.keyboard.press('Escape');assert not nav.count();assert header.get_by_role('button',name='Open navigation').evaluate('(el)=>document.activeElement===el')
-   if path not in ['/','/creator-preview']:assert page.get_by_role('link',name='Back to creators',exact=True).count()+page.get_by_role('button',name='Back to creators',exact=True).count()==1,path
+   assert not page.get_by_role('link',name='Back to creators',exact=True).count();assert not page.get_by_role('button',name='Back to creators',exact=True).count()
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),path
    assert not errors,(path,errors)
    print(width,path,'OK');page.close()
