@@ -4,7 +4,7 @@ function useCosmicParallax(){
  const background=useRef(null);
  useEffect(()=>{const el=background.current;if(!el)return;const media=matchMedia('(prefers-reduced-motion: reduce)'),connection=navigator.connection;let frame=0;
   const render=()=>{frame=0;const active=!media.matches&&!connection?.saveData&&!document.hidden;el.dataset.motion=active?'true':'false';el.style.setProperty('--pd-parallax',active?Math.min(32,Math.max(0,window.scrollY*.045))+'px':'0px')};
-  const schedule=()=>{if(!frame&&!document.hidden)frame=requestAnimationFrame(render)};
+  const schedule=()=>{if(!frame&&!document.hidden&&!document.getElementById('root')?.hidden)frame=requestAnimationFrame(render)};
   const settings=()=>{if(frame){cancelAnimationFrame(frame);frame=0}render()};
   settings();addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);document.addEventListener('visibilitychange',settings);media.addEventListener('change',settings);connection?.addEventListener?.('change',settings);
   return()=>{cancelAnimationFrame(frame);removeEventListener('scroll',schedule);removeEventListener('resize',schedule);document.removeEventListener('visibilitychange',settings);media.removeEventListener('change',settings);connection?.removeEventListener?.('change',settings)};

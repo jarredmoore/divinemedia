@@ -256,3 +256,7 @@ Studio’s EPK section now offers original Artist, DJ, Film/Education and Photog
 - Public presentation: `/artists/t-dubb-o`, linked from the existing `tdubbo` creator roster record. Uses archive display copies and a dedicated social preview image; original PSDs and audio are not public build assets.
 - DivineCreative's private Studio catalog: **T-Dubb-O**, Artist/Band view, 16 source-file track records from *The Drop that Spilled the Cup*. Two selected records demonstrate the EPK layout. Media attachment, release status, detailed credits, ownership and readiness still require review. No artist account, public audio grant or licensing clearance is inferred.
 - Review at `/creator/catalog`: choose T-Dubb-O, inspect metadata, attach permissioned native media, confirm credits/rights, then export the EPK or completed submission package.
+
+### Routed Studio and homepage templates
+
+See [Sitemap and views](docs/SITEMAP-AND-VIEWS.md). Studio/account tools use full-page layouts and normal document scroll. Cozy Creative and Backstage use one shared Spotlight slider from native Featured selections. Discovery routes support `?view=rows` or `?view=grid`; public pages have generated sitemap entries and share metadata while private workspaces stay non-indexable.
