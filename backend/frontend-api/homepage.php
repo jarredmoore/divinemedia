@@ -1,11 +1,24 @@
 <?php
 if(!defined('DM_FRONTEND_API')){http_response_code(404);exit;}
 dm_require_user();if(!User::isAdmin())dm_error('Administrator access required.',403);
+require_once __DIR__.'/homepage-order.php';
+$orderDirectory=$root.'videos/.divine-private';
 if($method==='GET'){
     $rows=$global['mysqli']->query("SELECT id,title,type,isSuggested,isChannelSuggested FROM videos WHERE status='a' ORDER BY id DESC LIMIT 200");
     if(!$rows)dm_error('Homepage options unavailable.',503);
     $items=[];while($r=$rows->fetch_assoc())$items[]=['id'=>(int)$r['id'],'title'=>dm_text($r['title'],140),'kind'=>dm_text($r['type'],30),'featured'=>!empty($r['isSuggested']),'channelFeatured'=>!empty($r['isChannelSuggested'])];
-    dm_reply(['items'=>$items]);
+    dm_reply(['items'=>$items,'sliderOrder'=>DivineHomepageOrder::read($orderDirectory)]);
+}
+if(($body['kind']??'')==='slider-order'){
+    try{
+        if(!is_int($body['revision']??null))throw new InvalidArgumentException('Reload slider settings before saving.');
+        $ids=DivineHomepageOrder::ids($body['ids']??null);
+        $rows=$global['mysqli']->query("SELECT id FROM videos WHERE status='a' AND isSuggested<>0");
+        if(!$rows)throw new RuntimeException('Slider titles unavailable.');$eligible=[];while($row=$rows->fetch_assoc())$eligible[(int)$row['id']]=true;
+        foreach($ids as $id)if(!isset($eligible[$id]))throw new UnexpectedValueException('Featured titles changed. Reload before saving.');
+        $saved=DivineHomepageOrder::save($orderDirectory,$body['revision'],$ids);
+        dm_reply(['message'=>'Slider order saved.','sliderOrder'=>$saved]);
+    }catch(UnexpectedValueException $e){dm_error($e->getMessage(),409);}catch(InvalidArgumentException $e){dm_error($e->getMessage(),422);}
 }
 $id=dm_id($body['id']??0);$kind=$body['kind']??'';
 $columns=['featured'=>'isSuggested','channelFeatured'=>'isChannelSuggested'];
