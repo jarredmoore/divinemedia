@@ -42,3 +42,5 @@ Inspected installed `Gallery` and `Layout` code and Gallery view files: `BigVide
 Build generates `sitemap.xml` and `robots.txt`. Listed public artists, channels, discovery pages and Privacy have canonical URLs; public presentations and generic workspace routes receive crawler-readable OG/Twitter and WebPage JSON-LD. Client navigation updates metadata too. Layout/theme query parameters are not separate sitemap entries. Unlisted Derrty Player and account workspaces are excluded.
 
 Individual dynamic media `/watch/:id` routes continue using the existing permissioned player. They are not enumerated into the static sitemap; per-media crawler HTML still needs a public-only server resolver before claiming full per-track OG coverage. Authenticated EPK previews remain private and are not indexed.
+
+Hosted directory URLs are normalized before the app mounts: `/creator/` and `/creator` resolve to the same workspace, as do nested tools and public discovery paths. Query parameters and fragments survive normalization. Regression checks must use the built static site with real directory redirects, not just Vite development routing.

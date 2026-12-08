@@ -1,7 +1,8 @@
 import {socialPages} from '../build/artist-social.mjs';
-import {workspaceRoutes} from './site-routes.mjs';
+import {workspaceRoutes,normalizeRoutePath} from './site-routes.mjs';
 const origin='https://divinemedia.us';
 export function applyRouteMetadata(path){
+ path=normalizeRoutePath(path);
  const page=socialPages().find(p=>new URL(p.url).pathname===path);
  const privatePage=Object.values(workspaceRoutes).includes(path)&&!['/channels','/categories','/live','/shop'].includes(path);
  const set=(selector,attributes)=>{let el=document.head.querySelector(selector);if(!el){el=document.createElement(selector.startsWith('link')?'link':'meta');document.head.append(el)}for(const[k,v]of Object.entries(attributes))el.setAttribute(k,v)};
