@@ -6,6 +6,7 @@ export const featuredArtists=[{
  description:'Music, film, and the artwork behind the releases. Explore Murphy Lee’s world, presented by Divine Media.',
  portrait:'/artists/murphy-lee/portrait.webp',header:'/artists/murphy-lee/studio-background.webp',heroFullBleed:true,store:'https://store.newmurph.com/',
  artworkCredit:'Artwork by Divine Creative Group',
+ videoPlaylistId:376,videoIds:[73,72,36,89,86,87,88],
  releases:[
   {id:'you-see-me',title:'You See Me DVD',kind:'Documentary + companion soundtrack',cover:'/artists/murphy-lee/you-see-me-dvd.webp',description:'The documentary and its companion soundtrack, together as the DVD release.',checkout:'https://store.newmurph.com/Home/Details/2',checkoutLabel:'View DVD release',privateBonus:true,previewIds:[]},
   {id:'2nd-time-around',title:'2nd Time Around',kind:'Album',cover:'/2ndTimeAround.jpg',description:'Explore the project and listen to the artist’s published previews.',checkout:'https://store.newmurph.com/Home/Details/4',checkoutLabel:'View album',nativePlaylistId:129,previewIds:[15,13,11,14,16,21,23,22,25,28,27,29,26,24]},

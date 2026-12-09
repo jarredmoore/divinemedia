@@ -274,3 +274,9 @@ Cozy Creative now uses DCG black without the former planet backdrop. Header cont
 ### Spotlight slider order
 
 Open **Digital Portal → Homepage & Spotlight → Slider order** as an administrator. Drag with the handle (desktop or touch), or use Move up/Move down, then **Save slider order**. Reload saved order restores the persisted sequence. This shared presentation setting does not change native publishing, privacy, Featured selection or playlist order. New/unranked Featured titles append after ranked slides. Concurrent edits require reloading before overwriting another administrator’s saved order.
+
+### Studio portraits and Murphy Lee videos
+
+Nelly’s golden-mic studio hero and City Spud’s centered microphone portrait use optimized display copies and updated social images. Originals remain in the private source archive. City Spud’s car artwork stays in his gallery.
+
+Murphy Lee’s native artist playlist (376) now includes the existing public videos **Tear the Mall Up**, **Ready — Shot by Dana Christian**, and **Murphy Lee**; **Check** was already a member and was not duplicated. Existing playlist order and the separate album playlist remain intact. The artist page surfaces the approved video selections through the existing permissioned player; inactive media are not added to the public selection.

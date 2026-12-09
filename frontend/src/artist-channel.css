@@ -32,3 +32,8 @@
 /* Keep the upper edge of portraits visible; overscan extends below the frame. */
 .dm-artist-full-bleed .dm-artist-backdrop{top:0;transform:translate3d(0,calc(-1 * var(--artist-parallax,0px)),0)}
 @media(prefers-reduced-motion:reduce){.dm-artist-full-bleed .dm-artist-backdrop{transform:none}}
+
+.dm-artist-video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}.dm-artist-video{display:grid;gap:14px;text-align:left;border:1px solid #ffffff25;border-radius:14px;background:#101217;color:#fff;padding:12px;cursor:pointer;min-width:0}.dm-artist-video img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px}.dm-artist-video>span{display:flex;gap:12px;align-items:center;padding:5px}.dm-artist-video strong{font-size:14px;line-height:1.5}.dm-artist-video:focus-visible{outline:2px solid #8cdeff;outline-offset:4px}
+
+/* Casting portrait: retain the complete mic composition without enlarging a portrait to cover a landscape. */
+.dm-artist-studio-portrait{background:#050506}.dm-artist-studio-portrait .dm-artist-backdrop{top:0;height:100%;object-fit:contain;transform:none;will-change:auto}.dm-artist-studio-portrait .dm-artist-hero-shade{background:linear-gradient(90deg,#050506aa,transparent 55%),linear-gradient(0deg,#050506 0%,transparent 35%)}
