@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "brand": "Divine Media",
+  "intendedSender": "studio@divinemedia.us",
+  "senderStatus": "Mailbox and sending permission verification pending; current verified sender remains active",
+  "templates": [
+    {
+      "id": "welcome-verification",
+      "subject": "Welcome to Divine Media — verify your email",
+      "trigger": "New self-service account; native AVideo verification token",
+      "status": "Draft replacement for the existing native verification wording",
+      "text": "Hi {{displayName}},\n\nWelcome to Divine Media. Your Digital Portal brings your catalog, uploads and creative projects together.\n\nVerify your email to finish setting up your account:\n{{verificationUrl}}\n\nIf you didn’t create this account, you can ignore this message.\n\nDivine Media Studio"
+    },
+    {
+      "id": "password-reset",
+      "subject": "Reset your Divine Media password",
+      "trigger": "User-requested password recovery; native AVideo reset token",
+      "status": "Draft replacement for the existing native recovery wording",
+      "text": "Hi {{displayName}},\n\nWe received a request to reset your Divine Media password.\n\nChoose a new password:\n{{resetUrl}}\n\nIf you didn’t request this, ignore this email. Your password stays the same. Never send your password by email.\n\nDivine Media Studio"
+    },
+    {
+      "id": "account-ready",
+      "subject": "Your Divine Media portal is ready",
+      "trigger": "Successful verification; send once, after an implemented verified-account event",
+      "status": "Draft — no automatic dispatch implemented",
+      "text": "Hi {{displayName}},\n\nYour email is verified. Open your Digital Portal to manage uploads, organize your catalog and prepare your press kit.\n\n{{portalUrl}}\n\nPublic and private settings stay under your control.\n\nDivine Media Studio"
+    },
+    {
+      "id": "managed-artist-invitation",
+      "subject": "{{artistName}}, your Divine Media portal is ready for review",
+      "trigger": "Manager explicitly approves handover after unique artist email verification",
+      "status": "Draft — invitation/claim-link workflow not yet implemented",
+      "text": "Hi {{artistName}},\n\n{{managerName}} has prepared your artist page and catalog on Divine Media.\n\nUse your personal invitation to review access and finish setting up your account:\n{{invitationUrl}}\n\nAn invitation does not transfer copyright or change which works are public. Contact your manager if anything looks unfamiliar.\n\nDivine Media Studio"
+    },
+    {
+      "id": "media-ready",
+      "subject": "{{workTitle}} is ready to review",
+      "trigger": "Confirmed Encoder completion for the correct native owner and media ID",
+      "status": "Draft — encoding notification event not yet connected",
+      "text": "Hi {{displayName}},\n\nProcessing is complete for {{workTitle}}. Review playback, artwork, credits and visibility in your portal:\n{{mediaReviewUrl}}\n\nThis notice does not change the work’s publishing or access settings.\n\nDivine Media Studio"
+    },
+    {
+      "id": "private-review-request",
+      "subject": "{{artistName}} shared {{projectTitle}} for review",
+      "trigger": "Creator or manager explicitly sends to an approved recipient",
+      "status": "Draft — recipient selection and review-access check required before sending",
+      "text": "Hi {{recipientName}},\n\n{{artistName}} would like your feedback on {{projectTitle}}.\n\nOpen the review page:\n{{reviewUrl}}\n\nSign in with the account granted access. This link does not grant permission to redistribute the material.\n\nDivine Media Studio"
+    },
+    {
+      "id": "support-acknowledgment",
+      "subject": "We received your message — Divine Media",
+      "trigger": "Verified support intake or an explicitly configured mailbox acknowledgment",
+      "status": "Draft — no inbound mailbox rule or support-intake dispatcher enabled",
+      "text": "Hi {{displayName}},\n\nThanks for contacting Divine Media Studio. We received your message about {{requestTopic}}.\n\nReference: {{requestReference}}\n\nPlease keep replies in this thread. Don’t send passwords, payment-card details, or private access tokens.\n\nDivine Media Studio"
+    },
+    {
+      "id": "catalog-intake-received",
+      "subject": "Your catalog intake is saved — {{artistName}}",
+      "trigger": "Successful private catalog save, only if the creator opts into intake emails",
+      "status": "Draft — save-event notification and preferences not yet implemented",
+      "text": "Hi {{displayName}},\n\nYour catalog intake for {{artistName}} is saved. Continue reviewing ownership, contributor credits, registrations and approved media in your Digital Portal:\n{{portalUrl}}\n\nSaving an intake does not publish your catalog, register copyrights, or submit royalty claims.\n\nDivine Media Studio"
+    }
+  ]
+}
