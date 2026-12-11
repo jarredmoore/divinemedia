@@ -13,7 +13,12 @@ export const featuredArtists=[{
   {id:'murphys-law',title:'Murphy’s Law DVD',kind:'DVD + free ML10 album',cover:'/artists/murphy-lee/murphys-law.webp',description:'The 10th anniversary documentary, with the ML10 companion album included free.',checkout:'https://store.newmurph.com/Home/Details/1',checkoutLabel:'View DVD package',privateBonus:true,previewIds:[]},
   {id:'you-see-me-cd',title:'You See Me companion CD',kind:'Included free with DVD',cover:'/artists/murphy-lee/you-see-me-cover.webp',description:'The companion album included free inside the You See Me DVD package. Not sold separately.',checkout:'https://store.newmurph.com/Home/Details/2',checkoutLabel:'View included DVD package',privateBonus:true,previewIds:[],includedWith:'you-see-me'}
  ],
+ discography:[
+  {id:'im-free',title:'I’m Free',kind:'Mixtape',cover:'/artists/murphy-lee/im-free.webp',description:'Murphy Lee’s I’m Free mixtape, with original UC ME cover artwork from the Divine Creative archive.',url:'https://www.discogs.com/release/15576833-Murphy-Lee-Im-Free',source:'View Discogs release'},
+  {id:'you-see-me-reference',title:'You See Me',kind:'Catalog reference',cover:'/artists/murphy-lee/you-see-me-cover.webp',description:'Explore the release reference alongside the DVD and included companion CD featured above.',url:'https://www.discogs.com/release/15576741-Murphy-Lee-You-See-Me',source:'View Discogs release'}
+ ],
  gallery:[
+  {id:'im-free-cover',title:'I’m Free — original mixtape cover artwork',image:'/artists/murphy-lee/im-free.webp',layout:'square',width:700,height:700},
   {id:'exterior',title:'You See Me — exterior artwork',image:'/artists/murphy-lee/package-exterior.webp',layout:'wide',width:2400,height:600},
   {id:'interior',title:'You See Me — interior artwork',image:'/artists/murphy-lee/package-interior.webp',layout:'wide',width:2400,height:600},
   {id:'disc',title:'You See Me — companion album disc',image:'/artists/murphy-lee/oncd.webp',layout:'square',width:850,height:850},
