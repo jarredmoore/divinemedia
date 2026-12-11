@@ -280,3 +280,5 @@ Open **Digital Portal → Homepage & Spotlight → Slider order** as an administ
 Nelly’s golden-mic studio hero and City Spud’s centered microphone portrait use optimized display copies and updated social images. Originals remain in the private source archive. City Spud’s car artwork stays in his gallery.
 
 Murphy Lee’s native artist playlist (376) now includes the existing public videos **Tear the Mall Up**, **Ready — Shot by Dana Christian**, and **Murphy Lee**; **Check** was already a member and was not duplicated. Existing playlist order and the separate album playlist remain intact. The artist page surfaces the approved video selections through the existing permissioned player; inactive media are not added to the public selection.
+
+The fixed transparent logo/hamburger header is now shared by public pages, channels, playlists, Studio, editorial and Privacy views. It has no background, border or backdrop blur; open navigation keeps its readable menu card. Content-only views reserve space for readable headings, while photo/video heroes begin behind the controls.
