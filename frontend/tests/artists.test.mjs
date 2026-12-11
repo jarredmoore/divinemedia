@@ -14,14 +14,14 @@ test('listening previews preserve approved selection and drop private, absent an
  assert.deepEqual(releasePreviews(release,items).map(i=>i.avideoId),[4,1]);
 });
 test('official purchase destinations remain release specific; masters are not web assets',()=>{
- const artist=featuredArtists[0];assert.equal(new URL(artist.releases[0].checkout).pathname,'/Home/Details/2');assert.equal(new URL(artist.releases[1].checkout).pathname,'/Home/Details/4');
- for(const release of artist.releases){const u=new URL(release.checkout);assert.equal(u.origin,'https://store.newmurph.com');assert(!u.username&&!u.password)}
+ const artist=featuredArtists[0];assert.equal(new URL(artist.releases.find(r=>r.id==='you-see-me').checkout).pathname,'/Home/Details/2');assert.equal(new URL(artist.releases.find(r=>r.id==='2nd-time-around').checkout).pathname,'/Home/Details/4');
+ for(const release of artist.releases.filter(r=>r.checkout)){const u=new URL(release.checkout);assert.equal(u.origin,'https://store.newmurph.com');assert(!u.username&&!u.password)}
  for(const art of artist.gallery){assert(art.image.startsWith('/artists/murphy-lee/'));assert(art.image.endsWith('.webp'));assert(art.width>0&&art.height>0)}
  assert.equal(artist.merchandise.length,0);
 });
 test('track display formatting leaves native records untouched',()=>{const item={title:'1DIVINEIntro'};assert.equal(artistTrackTitle(item.title),'DIVINE Intro');assert.equal(item.title,'1DIVINEIntro');assert.equal(artistTrackTitle('12FlowersandBars'),'Flowersand Bars')});
 
-test('four offerings pair the colorful companion CD with the You See Me DVD',()=>{const releases=featuredArtists[0].releases;assert.equal(releases.length,4);const dvd=releases.find(r=>r.id==='you-see-me'),album=releases.find(r=>r.id==='you-see-me-cd');assert.equal(album.includedWith,dvd.id);assert.notEqual(album.cover,dvd.cover);assert.equal(album.cover,'/artists/murphy-lee/you-see-me-cover.webp');assert(!releases.some(r=>r.id==='ml10'));assert.equal(album.checkout,dvd.checkout);assert.equal(album.privateBonus,true);assert.deepEqual(releasePreviews(album,[]),[])});
+test('four offerings pair the colorful companion CD with the You See Me DVD',()=>{const releases=featuredArtists[0].releases;assert.equal(releases.filter(r=>r.checkout).length,4);const lead=releases[0];assert.equal(lead.id,'murphy-lee-vs-jay-e');assert.equal(lead.checkout,undefined);assert.deepEqual(lead.previewIds,[]);const dvd=releases.find(r=>r.id==='you-see-me'),album=releases.find(r=>r.id==='you-see-me-cd');assert.equal(album.includedWith,dvd.id);assert.notEqual(album.cover,dvd.cover);assert.equal(album.cover,'/artists/murphy-lee/you-see-me-cover.webp');assert(!releases.some(r=>r.id==='ml10'));assert.equal(album.checkout,dvd.checkout);assert.equal(album.privateBonus,true);assert.deepEqual(releasePreviews(album,[]),[])});
 
 test('Lunatics presentations link the existing managed roster without fabricating accounts or offers',()=>{
  for(const slug of ['nelly','city-spud','kyjuan','slo-down']){const a=artistFromPath('/artists/'+slug);assert(a);assert.equal(a.memberOf,'St. Lunatics');assert.equal(a.nativeUserId,null);assert(a.heroFullBleed);assert.equal(a.releases.length,0);assert(!a.store);assert(a.relatedChannels.some(c=>c.href==='/channel/st-lunatics'));assert(a.socialImage.startsWith('/artists/'+slug+'/'));}
