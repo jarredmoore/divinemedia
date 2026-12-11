@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import handler from '../netlify/functions/platform.mjs';
+test('managed artist gateway rejects anonymous-origin writes and arbitrary methods',async()=>{assert.equal((await handler(new Request('https://divinemedia.us/api/platform/managed-creators',{method:'DELETE'}))).status,405);assert.equal((await handler(new Request('https://divinemedia.us/api/platform/managed-creators',{method:'POST',headers:{origin:'https://evil.invalid','content-type':'application/json'},body:'{}'}))).status,403)});
