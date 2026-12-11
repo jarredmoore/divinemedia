@@ -282,3 +282,8 @@ Nelly’s golden-mic studio hero and City Spud’s centered microphone portrait 
 Murphy Lee’s native artist playlist (376) now includes the existing public videos **Tear the Mall Up**, **Ready — Shot by Dana Christian**, and **Murphy Lee**; **Check** was already a member and was not duplicated. Existing playlist order and the separate album playlist remain intact. The artist page surfaces the approved video selections through the existing permissioned player; inactive media are not added to the public selection.
 
 The fixed transparent logo/hamburger header is now shared by public pages, channels, playlists, Studio, editorial and Privacy views. It has no background, border or backdrop blur; open navigation keeps its readable menu card. Content-only views reserve space for readable headings, while photo/video heroes begin behind the controls.
+
+
+### Managed artist onboarding and authentication
+
+See [login/plugin audit and vendor links](docs/AUTHENTICATION-AND-PLUGIN-AUDIT.md) for the live configuration findings, staged Lunatics accounts and setup requirements. [Creator Business Essentials](docs/CREATOR-BUSINESS-ESSENTIALS.md) maps royalty-account services and the additional catalog fields from the supplied plan. Social provider activation requires credentials and a verified frontend session return; enabled plugins alone do not establish working login.

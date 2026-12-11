@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: php backend/tests/managed-creators-contract.php
+      - run: find backend/divine-mail -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: find backend/frontend-api -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: php ops/divinemedia/test-unified-routes.php backend/frontend-api
       - run: python ops/divinemedia/prepare-unified-frontend-stage.py --output /tmp/unified-build

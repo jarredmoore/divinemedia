@@ -4,12 +4,15 @@ if($action==='register'){
     $name=dm_text($body['name']??'',100);$username=dm_text($body['user']??'',50);$email=dm_text($body['email']??'',254);$pass=(string)($body['password']??'');
     if(!preg_match('/^[a-zA-Z0-9_.-]{3,50}$/D',$username)||!filter_var($email,FILTER_VALIDATE_EMAIL)||$name===''||strlen($pass)<8||strlen($pass)>200){dm_error('Enter a valid username, email, name and password.');}
     $result=dm_native('objects/userCreate.json.php',['user'=>$username,'name'=>$name,'email'=>$email,'pass'=>$pass,'captcha'=>dm_text($body['captcha']??'',30),'is_company'=>0]);
-    dm_reply(['message'=>'Account request submitted. Check your email for verification.']);
+    if(empty($result['status'])||!is_numeric($result['status']))dm_error('The account could not be created. Check the form and verification challenge.');
+    $verification=AVideoPlugin::getDataObjectIfEnabled('CustomizeUser');
+    dm_reply(['message'=>!empty($verification->sendVerificationMailAutomatic)?'Account created. Check your email to verify your address.':'Account created. Sign in to continue.']);
 }
 if($action==='recover'){
     $email=dm_text($body['email']??'',254);if(!filter_var($email,FILTER_VALIDATE_EMAIL)){dm_error('Enter your email address.');}
     // Use the native recovery handler; do not expose whether the address is registered.
     enforceRateLimit('divine_recovery',5,3600);
+    if(dm_text($body['captcha']??'',30)==='')dm_error('Complete the verification challenge.');
     dm_native('objects/userRecoverPass.php',['user'=>$email,'captcha'=>dm_text($body['captcha']??'',30)],false,true);
     dm_reply(['message'=>'If this account exists, reset instructions will be sent.']);
 }

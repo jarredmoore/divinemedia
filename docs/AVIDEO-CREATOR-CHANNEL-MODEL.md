@@ -1,3 +1,5 @@
+> Update — December 11, 2026: five inactive native artist accounts now exist (Murphy Lee 7, Nelly 8, Kyjuan 9, City Spud 10, Slo Down 11), managed by administrator 1. No artist invitations or ownership transfers were sent/performed during provisioning. Studio now exposes their admin-only managed roster and private-draft assignment. See [Authentication and plugin audit](AUTHENTICATION-AND-PLUGIN-AUDIT.md). The historical state below describes the November decision.
+
 # Native creator, channel and collection model
 
 Decision recorded November 28, 2026. DivineCreative remains the main administrator/creator identity. Planet Derrty is managed by that administrator. Murphy Lee is the first artist whose page will be managed before artist access is enabled. Use AVideo's native identity, ownership, permissions and organizational objects as the source of truth.
