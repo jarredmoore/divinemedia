@@ -51,3 +51,15 @@ test('thumbnail multipart stays binary and enforces the same-origin size boundar
   const big=new FormData();big.set('file_data',new Blob([new Uint8Array(3*1024*1024)]),'large.jpg');assert.equal((await handler(new Request('https://divinemedia.us/api/platform/creator-thumbnail',{method:'POST',headers:{origin:'https://divinemedia.us'},body:big}))).status,413);
  }finally{global.fetch=before;if(old===undefined)delete process.env.DIVINE_GATEWAY_KEY;else process.env.DIVINE_GATEWAY_KEY=old}
 });
+
+test('draft roster is served only after native manager authorization, never cached',async()=>{
+ const before=global.fetch,key=process.env.DIVINE_GATEWAY_KEY;process.env.DIVINE_GATEWAY_KEY='x'.repeat(40);
+ try{
+  for(const status of [401,403,200]){
+   global.fetch=async(url)=>{assert.equal(new URL(url).searchParams.get('action'),'managed-creators');return new Response(JSON.stringify(status===200?{artists:[]}:{error:'Denied'}),{status,headers:{'content-type':'application/json'}})};
+   const response=await handler(new Request('https://divinemedia.us/api/platform/creator-preview'));
+   assert.equal(response.status,status);assert.match(response.headers.get('cache-control'),/no-store/);
+   const data=await response.json();assert.equal(Array.isArray(data.records),status===200);
+  }
+ }finally{global.fetch=before;if(key===undefined)delete process.env.DIVINE_GATEWAY_KEY;else process.env.DIVINE_GATEWAY_KEY=key}
+});
