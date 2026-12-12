@@ -1,5 +1,6 @@
 <?php
 if(!defined('DM_FRONTEND_API')){http_response_code(404);exit;}
+if($action==='timed-text'){require __DIR__.'/timed-text.php';}
 if($action==='managed-creators'){require __DIR__.'/managed-creators.php';}
 if($action==='creator-catalog'){require __DIR__.'/catalog.php';}
 if($action==='homepage'){require __DIR__.'/homepage.php';}
