@@ -1,3 +1,5 @@
+import {divineCreator} from '../src/public-profile.mjs';
+import {pressStories} from '../src/editorial.mjs';
 import {publicDiscovery,workspaceRoutes} from '../src/site-routes.mjs';
 import {featuredArtists} from '../src/artists.mjs';
 import {listedChannels} from '../src/managed-channels.mjs';
@@ -10,6 +12,8 @@ const origin='https://divinemedia.us';
 const fallback=origin+'/social/divine-media-og-v1.jpg';
 const channelImages=new Set(['start-the-peace','trife-trizzil','st-lunatics','planet-derrty','derrty-djs']);
 export function socialPages(){return [
+ {url:origin+divineCreator.href,title:'DivineCreative · Jarred Moore | Divine Media',description:divineCreator.description,image:fallback,alt:'Divine Creative Group'},
+ ...pressStories.filter(s=>s.status==='published').map(s=>({url:origin+'/articles/'+s.slug,title:s.title+' | Divine Media',description:s.summary,image:origin+s.image,alt:s.imageAlt,type:'article'})),
  ...publicDiscovery.map(p=>({url:origin+p.path,title:p.name+' | Divine Media',description:p.description,image:fallback,alt:'Divine Media — music, artists and culture.'})),
  ...Object.entries(workspaceRoutes).filter(([k])=>k!=='playlists').map(([key,path])=>({url:origin+path,title:(key==='catalogIntake'?'Catalog intake & readiness':key==='creator'?'Digital Portal':key.charAt(0).toUpperCase()+key.slice(1))+' | Divine Media',description:['channels','categories','live','shop'].includes(key)?'Explore '+key+' on Divine Media.':'Your Divine Media workspace. Private catalogs and account tools require authorized sign-in.',image:fallback,alt:'Divine Media',noindex:!['channels','categories','live','shop'].includes(key)})),
  ...featuredArtists.map(a=>a.slug==='murphy-lee'?murphySocial:{url:origin+(a.href||'/artists/'+a.slug),title:a.name+' | Divine Media',description:a.description||a.byline||'Music, artists and culture on Divine Media.',image:a.socialImage?new URL(a.socialImage,origin).href:fallback,alt:a.name+' on Divine Media.'}),

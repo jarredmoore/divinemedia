@@ -8,6 +8,9 @@ check(array_keys($profile)===['name','channelName','about','photoURL','backgroun
 check($profile['name']==='Creator'&&$profile['photoURL']==='https://media.divinemedia.us/videos/userPhoto/photo1.png');
 foreach(['javascript:alert(1)','http://example.com','https://user:pass@example.com','https://example.com?token=secret'] as $url)check(dm_profile_url($url)==='');
 check(dm_profile_url('https://divinecreativegroup.com/')==='https://divinecreativegroup.com/');
+check(dm_article_text('&lt;p&gt;First&lt;/p&gt;&lt;h2&gt;Heading&lt;/h2&gt;&lt;p&gt;Second&lt;/p&gt;')==="First\n\nHeading\n\nSecond");
+check(dm_article_text('<script>bad()</script><p>Safe <a href="https://example.com/source">Reference</a></p>')==='Safe Reference (https://example.com/source)');
+check(!str_contains(dm_article_text('<a href="javascript:alert(1)">Reference</a>'),'javascript:'));
 class User{static function getId(){return 7;}}
 class ProfileReply extends Exception{}
 function dm_reply($data){throw new ProfileReply();}
