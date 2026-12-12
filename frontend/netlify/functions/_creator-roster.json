@@ -289,12 +289,16 @@
     "slug": "jarred-moore",
     "name": "Jarred Moore",
     "kind": "creator",
-    "status": "draft",
+    "status": "linked",
     "needsName": false,
-    "nativeUserId": null,
+    "nativeUserId": 1,
     "clientId": null,
     "projectIds": [],
-    "credits": []
+    "credits": [],
+    "publicProfileHref": "/creators/divinecreative",
+    "publicProfileLabel": "DivineCreative · Jarred Moore",
+    "role": "Creative director",
+    "profileSummary": "Jarred Moore · Divine Creative Group. Public profile and catalog are linked to the existing AVideo creator account."
   },
   {
     "id": "draft-28e6e24c6d81",

@@ -10,6 +10,13 @@ function dm_profile_url($value): string {
     if(preg_match('/(?:[?&])(?:token|access_token|key|signature|sig|password|code)=/i',$value))return '';
     return filter_var($value,FILTER_VALIDATE_URL)&&($p['scheme']??'')==='https'&&empty($p['user'])&&empty($p['pass'])?$value:'';
 }
+function dm_article_text($value): string {
+    $text=html_entity_decode(is_string($value)?$value:'',ENT_QUOTES|ENT_HTML5,'UTF-8');
+    $text=preg_replace('~<(script|style)\b[^>]*>.*?</\1>~is','',$text);
+    $text=preg_replace_callback('~<a\b[^>]*href\s*=\s*([\"\'])(.*?)\1[^>]*>(.*?)</a>~is',function($m){$label=dm_text($m[3],500);$url=dm_profile_url($m[2]);return $label.($url!==''&&$url!==$label?' ('.$url.')':'');},$text);
+    $text=preg_replace('~</?(?:p|div|h[1-6]|li|br)\b[^>]*>~i',"\n\n",$text);
+    return preg_replace('/\n{3,}/',"\n\n",dm_text($text,10000));
+}
 function dm_public_profile(array $row): array {
     $image=function($v){if(is_string($v)&&preg_match('~^videos/[A-Za-z0-9_./-]+$~D',$v)&&!str_contains($v,'..'))$v='https://media.divinemedia.us/'.$v;return dm_profile_url($v);};
     return ['name'=>dm_text($row['name']??'',100),'channelName'=>dm_text($row['channelName']??'',100),
@@ -82,7 +89,7 @@ function dm_item(array $row): array {
         }
     }
 
-    return ['id'=>$id,'avideoId'=>$id,'featured'=>!empty($row['isSuggested']),'channelFeatured'=>!empty($row['isChannelSuggested']),'title'=>dm_text($row['title']??'',140),'description'=>dm_text($row['description']??'',10000),
+    return ['id'=>$id,'avideoId'=>$id,'featured'=>!empty($row['isSuggested']),'channelFeatured'=>!empty($row['isChannelSuggested']),'title'=>dm_text($row['title']??'',140),'description'=>$kind==='article'?dm_article_text($row['description']??''):dm_text($row['description']??'',10000),
         'userId'=>(int)($row['users_id']??0),'creator'=>dm_text($user['channelName']??$user['name']??$user['user']??'Creator',100),'channel'=>dm_text($user['channelName']??$user['user']??'',100),
         'categoryId'=>(int)($row['categories_id']??0),'image'=>dm_media_url(Video::getPoster($id)),'img'=>dm_media_url(Video::getPoster($id))??'/placeholder.svg',
         'type'=>$audio?'Listen':'Watch','tag'=>dm_text($row['category']??($audio?'AUDIO':'VIDEO'),100),'duration'=>dm_text($row['duration']??'',30),

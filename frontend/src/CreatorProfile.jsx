@@ -1,3 +1,4 @@
+import {publicText} from './public-profile.mjs';
 import React from 'react';
 export function CreatorProfileFields({user}){
  const p=user.publicProfile||{};
@@ -12,6 +13,6 @@ export function CreatorProfileFields({user}){
 export function PublicCreatorProfile({profile:p}){
  return <section className="dm-public-profile" aria-label="Creator profile">
  {p.backgroundURL&&<img className="dm-profile-banner" src={p.backgroundURL} alt=""/>}
- <div>{p.photoURL&&<img className="dm-profile-avatar" src={p.photoURL} alt=""/>}<h2>{p.name||p.channelName}</h2><p>@{p.channelName}</p><div className="dm-profile-bio">{(p.about||'').split('\n').map((line,i)=>{const parts=line.split(/(https:\/\/[^\s]+)/g);return <p key={i}>{parts.map((part,j)=>part.startsWith('https://')?<a key={j} href={part} target="_blank" rel="noopener noreferrer">{part}</a>:part)}</p>})}</div>
+ <div>{p.photoURL&&<img className="dm-profile-avatar" src={p.photoURL} alt=""/>}<h2>{p.name||p.channelName}</h2><p>@{p.channelName}</p><div className="dm-profile-bio">{publicText(p.about).split('\n').map((line,i)=>{const parts=line.split(/(https:\/\/[^\s]+)/g);return <p key={i}>{parts.map((part,j)=>part.startsWith('https://')?<a key={j} href={part} target="_blank" rel="noopener noreferrer">{part}</a>:part)}</p>})}</div>
  {p.donationLink&&<a href={p.donationLink} target="_blank" rel="noopener noreferrer">Website / support ↗</a>}</div></section>
 }
