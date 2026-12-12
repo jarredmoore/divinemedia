@@ -289,3 +289,8 @@ The fixed transparent logo/hamburger header is now shared by public pages, chann
 See [login/plugin audit and vendor links](docs/AUTHENTICATION-AND-PLUGIN-AUDIT.md) for the live configuration findings, staged Lunatics accounts and setup requirements. [Creator Business Essentials](docs/CREATOR-BUSINESS-ESSENTIALS.md) maps royalty-account services and the additional catalog fields from the supplied plan. Social provider activation requires credentials and a verified frontend session return; enabled plugins alone do not establish working login.
 
 See [Studio communications and social setup](docs/STUDIO-COMMUNICATIONS-AND-SOCIAL-SETUP.md) for the existing Studio mailbox, draft communication templates, private artist-name references and the Google-first app setup checklist.
+
+
+### Media board and timed text
+
+[Media board, timed lyrics/captions/chapters, Cinema and printing](docs/MEDIA-BOARD-AND-TIMED-TEXT.md) describes the single native-media viewer and its optional creator-supplied text tracks. Cinema is selectable from the menu. Page, artwork and record printing uses the browser print dialog; PDF pages use the built-in PDF controls.

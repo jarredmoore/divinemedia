@@ -1,14 +1,11 @@
+import MediaBoard from './MediaBoard.jsx';
 import React,{useEffect,useRef,useState} from 'react';
 import UnifiedPlayer from './UnifiedPlayer.jsx';
 import {MediaActions} from './NativeActions.jsx';
 import PagedItems from './PagedItems.jsx';
 import {X,Play} from './GlassIcons.jsx';
 import {recoverArtwork} from './artwork.mjs';
-export function ChannelMediaDialog({item,onClose}){
- const dialog=useRef(null);
- useEffect(()=>{const d=dialog.current;if(item&&!d.open)d.showModal();if(!item&&d.open)d.close();return()=>{if(d.open)d.close()}},[item]);
- return <dialog ref={dialog} className="dm-channel-media-dialog" aria-label={item?.title||'Media viewer'} onCancel={e=>{e.preventDefault();onClose()}} onClick={e=>{if(e.target===e.currentTarget)onClose()}}>{item&&<><button className="dm-channel-media-close" aria-label="Close media" onClick={onClose}><X size={20}/></button><UnifiedPlayer item={item}/><div className="dm-channel-media-details"><h2>{item.title}</h2><p>{item.creator}</p><MediaActions item={item}/></div></>}</dialog>
-}
+export function ChannelMediaDialog({item,onClose}){return item?<MediaBoard item={item} onClose={onClose}/>:null;}
 export default function ChannelMedia({items,onOpen}){
  const[kind,setKind]=useState('all');
  if(!items.length)return null;
