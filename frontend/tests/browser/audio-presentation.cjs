@@ -1,0 +1,23 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('path');
+(async()=>{
+ const server=await require('./fixture-server.cjs')(path.resolve(__dirname,'../../dist'));
+ const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+ const bytes=Buffer.alloc(44+8000*2*30);bytes.write('RIFF');bytes.writeUInt32LE(bytes.length-8,4);bytes.write('WAVEfmt ',8);bytes.writeUInt32LE(16,16);bytes.writeUInt16LE(1,20);bytes.writeUInt16LE(1,22);bytes.writeUInt32LE(8000,24);bytes.writeUInt32LE(16000,28);bytes.writeUInt16LE(2,32);bytes.writeUInt16LE(16,34);bytes.write('data',36);bytes.writeUInt32LE(bytes.length-44,40);for(let i=0;i<8000*30;i++)bytes.writeInt16LE(Math.round(Math.sin(i/8000*440*Math.PI*2)*16000),44+i*2);
+ try{for(const width of [1440,390]){
+  const page=await browser.newPage({viewport:{width,height:950},serviceWorkers:'block'}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.addInitScript(()=>{window.__audioContexts=[];const Original=window.AudioContext;window.AudioContext=class extends Original{constructor(...args){super(...args);window.__audioContexts.push(this)}}});
+  const item={id:991,avideoId:991,title:'You See Me',type:'Listen',creator:'Murphy Lee',img:'/artists/murphy-lee/you-see-me-cover.webp',audioUrl:server.origin+'/test.wav'};
+  await page.route('**/api/platform/**',r=>{const action=new URL(r.request().url()).pathname.split('/').pop();const data=action==='session'?{user:null}:action==='video'?{item}:action==='catalog'?{items:[item]}:action==='timed-text'?{revision:0,tracks:{}}:{items:[]};return r.fulfill({contentType:'application/json',body:JSON.stringify(data)})});
+  await page.route('**/media.json',r=>r.fulfill({contentType:'application/json',body:'[]'}));
+  await page.route('**/test.wav',r=>{const range=r.request().headers()['range']?.match(/bytes=(\d+)-(\d*)/),start=range?Number(range[1]):0,end=range&&range[2]?Math.min(Number(range[2]),bytes.length-1):bytes.length-1;return r.fulfill({status:range?206:200,headers:{'content-type':'audio/wav','accept-ranges':'bytes',...(range?{'content-range':`bytes ${start}-${end}/${bytes.length}`}:{})},body:bytes.subarray(start,end+1)})});
+  await page.goto(server.origin+'/watch/991?theme=cinema');await page.locator('.dm-audio-presentation').waitFor();assert.equal(await page.evaluate(()=>window.__audioContexts.length),0);
+  await page.getByRole('button',{name:'Vinyl',exact:true}).click();await page.getByRole('button',{name:'Play audio',exact:true}).click();await page.waitForFunction(()=>document.querySelector('audio').currentTime>.2);assert.equal(await page.locator('.dm-audio-presentation').getAttribute('data-playing'),'true');
+  await page.screenshot({path:'/tmp/audio-vinyl-'+width+'.png'});await page.getByRole('button',{name:'Orbit',exact:true}).click();await page.getByRole('button',{name:'Enable live spectrum',exact:true}).click();await page.getByText('Live spectrum',{exact:true}).waitFor();await page.waitForFunction(()=>{const c=document.querySelector('.dm-audio-spectrum');return c&&c.getContext('2d').getImageData(0,0,600,600).data.some((v,i)=>i%4===3&&v>0)});
+  assert.equal(await page.locator('.dm-media-board audio').count(),1);await page.screenshot({path:'/tmp/audio-orbit-'+width+'.png'});
+  await page.getByRole('button',{name:'Pause audio',exact:true}).click();await page.getByRole('button',{name:'Artwork',exact:true}).click();assert(await page.locator('audio').evaluate(el=>el.paused&&el.currentTime>0));await page.screenshot({path:'/tmp/audio-artwork-'+width+'.png'});
+  await page.emulateMedia({reducedMotion:'reduce'});await page.getByRole('button',{name:'Vinyl',exact:true}).click();assert.equal(await page.locator('.dm-audio-disc').evaluate(el=>getComputedStyle(el).animationName),'none');assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await page.keyboard.press('Escape');await page.waitForFunction(()=>window.__audioContexts.every(c=>c.state==='closed'));assert.equal(await page.locator('audio').count(),0);await page.goto(server.origin+'/listen?theme=cinema');await page.locator('.dm-audio-card').first().waitFor();await page.screenshot({path:'/tmp/audio-thumbnails-'+width+'.png'});assert.equal(await page.locator('.dm-audio-card audio,.dm-audio-card canvas,.dm-audio-card video').count(),0);assert.deepEqual(errors,[]);await page.close();
+ }
+ console.log('Audio desktop/mobile: looks retain one source and position; real captured spectrum draws; paused/reduced-motion behavior; context/source cleanup passed');
+ }finally{await browser.close();await server.close()}
+})().catch(e=>{console.error(e);process.exit(1)});
