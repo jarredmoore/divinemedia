@@ -2,6 +2,7 @@
 if(!defined('DM_FRONTEND_API')){http_response_code(404);exit;}
 if($action==='creator-catalog'){require __DIR__.'/catalog.php';}
 if ($method === 'GET') {
+    if($action==='public-playlist'){require __DIR__.'/public-playlists.php';}
     if($action==='timed-text'){require __DIR__.'/timed-text.php';}
     if($action==='managed-creators'){require __DIR__.'/managed-creators.php';}
     if($action==='homepage'){require __DIR__.'/homepage.php';}
@@ -21,8 +22,9 @@ if ($method === 'GET') {
             else{$categoryRow=Category::getCategoryByName(dm_text($value,100));$category=(int)($categoryRow['id']??0);}
             if(!$category){dm_error('Category unavailable.',404);}
         }
+        $channelOwner=0;if($action==='channel'&&!str_starts_with((string)($query['channel']??''),'category:')){$channelUser=!empty($query['id'])?User::getUserFromID(dm_id($query['id'])):User::getChannelOwner(dm_text($query['channel']??'',100));if(empty($channelUser['id'])||($channelUser['status']??'')!=='a')dm_error('Channel unavailable.',404);$channelOwner=(int)$channelUser['id'];}
         $own=$action==='creator-videos'; if($own){dm_require_user();}
-        $rows=Video::getAllVideos($own?'':Video::SORT_TYPE_VIEWABLE,$own);
+        $rows=Video::getAllVideos($own?'':Video::SORT_TYPE_VIEWABLE,$channelOwner?:$own);
         $out=[];$channels=[];
         foreach(array_slice(is_array($rows)?$rows:[],0,100) as $row){
             if($own && (int)$row['users_id'] !== (int)User::getId()){continue;}
@@ -35,15 +37,16 @@ if ($method === 'GET') {
             if($action==='channel'){
                 $filter=(string)($query['channel']??'');
                 if(str_starts_with($filter,'category:')){if($item['categoryId']!==(int)substr($filter,9)){continue;}}
-                elseif($item['channel']!==$filter && $item['creator']!==$filter){continue;}
+                elseif($channelOwner?($item['userId']!==$channelOwner):($item['channel']!==$filter && $item['creator']!==$filter)){continue;}
             }
             if($own){$item['status']=dm_text($row['status']??'',30);$item['visibility']=($row['status']??'')==='u'?'unlisted':(($row['status']??'')==='a'?'public':'private');}
             $out[]=$item;
         }
         if($action==='catalog'){require_once __DIR__.'/homepage-order.php';$rank=array_flip(DivineHomepageOrder::read($root.'videos/.divine-private')['ids']);foreach($out as &$entry)$entry['spotlightOrder']=$rank[$entry['id']]??null;unset($entry);}
         if($action==='channel'){usort($out,fn($a,$b)=>(int)$b['channelFeatured']<=>(int)$a['channelFeatured']);}
-        $meta=[];if($action==='channel'&&!empty($out)){require_once $root.'objects/subscribe.php';$target=(int)$out[0]['userId'];$meta=['profile'=>dm_public_profile(User::getUserFromID($target)),'userId'=>$target,'following'=>User::isLogged()&&!empty(Subscribe::getSubscribeFromID(User::getId(),$target)),'followers'=>(int)Subscribe::getTotalSubscribes($target)];}
-        dm_reply(['items'=>$action==='channels'?array_values($channels):$out,'channel'=>$meta,'page'=>(int)$_REQUEST['current']]);
+        $meta=[];if($action==='channel'&&($channelOwner||!empty($out))){require_once $root.'objects/subscribe.php';$target=$channelOwner?:((int)$out[0]['userId']);$meta=['profile'=>dm_public_profile(User::getUserFromID($target)),'userId'=>$target,'following'=>User::isLogged()&&!empty(Subscribe::getSubscribeFromID(User::getId(),$target)),'followers'=>(int)Subscribe::getTotalSubscribes($target)];}
+        $homepagePlaylists=[];if($action==='channel'||$action==='catalog'){require_once __DIR__.'/public-playlists.php';if($action==='channel'&&$channelOwner)$meta['playlists']=dm_public_playlists($channelOwner);if($action==='catalog')$homepagePlaylists=dm_public_playlists(0,true);}
+        dm_reply(['homepagePlaylists'=>$homepagePlaylists,'items'=>$action==='channels'?array_values($channels):$out,'channel'=>$meta,'page'=>(int)$_REQUEST['current']]);
     }
     if($action==='video'){
         $row=dm_video(dm_id($query['id']??0));if(($query['mode']??'')==='embed'){forbiddenPageIfCannotEmbed((int)$row['id']);}$likes=Video::getVideoLikes((int)$row['id']);
