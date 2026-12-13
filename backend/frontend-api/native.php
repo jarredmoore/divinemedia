@@ -17,11 +17,12 @@ function dm_article_text($value): string {
     $text=preg_replace('~</?(?:p|div|h[1-6]|li|br)\b[^>]*>~i',"\n\n",$text);
     return preg_replace('/\n{3,}/',"\n\n",dm_text($text,10000));
 }
+require_once __DIR__.'/profile-socials.php';
 function dm_public_profile(array $row): array {
     $image=function($v){if(is_string($v)&&preg_match('~^videos/[A-Za-z0-9_./-]+$~D',$v)&&!str_contains($v,'..'))$v='https://media.divinemedia.us/'.$v;$url=dm_profile_url($v);$path=parse_url($url,PHP_URL_PATH)??'';$root=$GLOBALS['global']['systemRootPath']??'';if($url!==''&&$root&&str_starts_with($path,'/videos/userPhoto/')&&!str_contains($path,'..')&&parse_url($url,PHP_URL_HOST)==='media.divinemedia.us'&&is_file($root.ltrim($path,'/'))){$url.=(str_contains($url,'?')?'&':'?').'v='.filemtime($root.ltrim($path,'/'));}return $url;};
     return ['name'=>dm_text($row['name']??'',100),'channelName'=>dm_text($row['channelName']??'',100),
         'about'=>dm_text($row['about']??'',4000),'photoURL'=>$image($row['photo']??$row['photoURL']??''),
-        'backgroundURL'=>$image($row['background']??$row['backgroundURL']??''),'donationLink'=>dm_profile_url($row['donationLink']??'')];
+        'backgroundURL'=>$image($row['background']??$row['backgroundURL']??''),'donationLink'=>dm_profile_url($row['donationLink']??''),'socialLinks'=>dm_profile_socials($row)];
 }
 function dm_user(): ?array {
     if(!User::isLogged()){return null;}

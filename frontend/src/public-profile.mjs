@@ -6,3 +6,5 @@ export function publicText(value=''){
 }
 export function publicLinks(text){return [...new Set((publicText(text).match(/https:\/\/[^\s<>"']+/g)||[]).map(url=>url.replace(/[.,;)]+$/,'')))].filter(value=>{try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&!/(?:token|password|signature|secret|code|key)=/i.test(u.search)}catch{return false}}).map(href=>({href,name:new URL(href).hostname.replace(/^www\./,'')}));}
 export const divineCreator={slug:'divinecreative',href:'/creators/divinecreative',name:'DivineCreative',byline:'Jarred Moore · Creative director · Divine Creative Group',portrait:'/icons/divine-logo.svg',brandLogo:true,nativeUserId:1,nativeChannel:'DivineCreativeGroup',description:'Creative direction, design, production and technology. Original projects and stories from Jarred Moore and Divine Creative Group.'};
+
+export const socialProfileFields={website:'Website',facebook:'Facebook',youtube:'YouTube',instagram:'Instagram',linkedin:'LinkedIn',tiktok:'TikTok',twitter:'X / Twitter',whatsapp:'WhatsApp',threads:'Threads',vimeo:'Vimeo',patreon:'Patreon',pinterest:'Pinterest',reddit:'Reddit',telegram:'Telegram'};

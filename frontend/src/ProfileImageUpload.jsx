@@ -1,0 +1,7 @@
+import React,{useId,useState} from 'react';
+import {prepareProfileImage} from './profile-image.mjs';
+import {platform} from './platform-client.mjs';
+export default function ProfileImageUpload({kind,url,onSaved}){
+ const input=useId(),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[error,setError]=useState('');const label=kind==='avatar'?'Profile photo':'Cover image';
+ return <div className="dm-profile-image-upload"><strong>{label}</strong>{url&&<img src={url} alt={label+' preview'} className={kind==='avatar'?'dm-profile-upload-avatar':'dm-profile-upload-cover'}/>}<label htmlFor={input}>Choose {label.toLowerCase()}<input id={input} type="file" accept="image/jpeg,image/png,image/webp,image/gif" disabled={busy} onChange={async e=>{const file=e.target.files?.[0];if(!file)return;setBusy(true);setError('');setNotice('Preparing display image…');try{const prepared=await prepareProfileImage(file,kind),body=new FormData();body.set('kind',kind);body.set('file_data',prepared);setNotice('Saving image…');const result=await platform('profile-image',{method:'POST',data:body});await onSaved(result);setNotice('Saved to AVideo.')}catch(e){setNotice('');setError(e.message)}finally{setBusy(false);e.target.value=''}}}/></label><small>Up to 20 MB. A quality display copy is prepared before upload. Animated images use a still frame.</small>{notice&&<p role="status">{notice}</p>}{error&&<p role="alert">{error}</p>}</div>;
+}

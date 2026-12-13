@@ -40,7 +40,7 @@ $action = (string)($_GET['action'] ?? '');
 $query = $_GET; unset($query['action']);
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if (!in_array($method, ['GET','POST'], true)) { dm_error('Method not allowed',405); }
-$multipart = in_array($action,['upload-chunk','creator-thumbnail'],true);
+$multipart = in_array($action,['upload-chunk','creator-thumbnail','profile-image'],true);
 $envelope = $method === 'POST' && !$multipart ? json_decode((string)file_get_contents('php://input'), true) : [];
 $body = $multipart ? $_POST : ($method === 'POST' ? ($envelope['payload'] ?? null) : []);
 if (!is_array($body)) { dm_error('Invalid request body'); }

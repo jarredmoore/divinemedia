@@ -4,7 +4,7 @@ define('DM_FRONTEND_API',true);
 require __DIR__.'/../frontend-api/native.php';
 function check($ok){if(!$ok)throw new RuntimeException('Profile contract failed');}
 $profile=dm_public_profile(['name'=>'<b>Creator</b>','channelName'=>'creator','about'=>'Public bio','photoURL'=>'videos/userPhoto/photo1.png','email'=>'private','password'=>'secret','externalOptions'=>'private']);
-check(array_keys($profile)===['name','channelName','about','photoURL','backgroundURL','donationLink']);
+check(array_keys($profile)===['name','channelName','about','photoURL','backgroundURL','donationLink','socialLinks']);
 check($profile['name']==='Creator'&&$profile['photoURL']==='https://media.divinemedia.us/videos/userPhoto/photo1.png');
 foreach(['javascript:alert(1)','http://example.com','https://user:pass@example.com','https://example.com?token=secret'] as $url)check(dm_profile_url($url)==='');
 check(dm_profile_url('https://divinecreativegroup.com/')==='https://divinecreativegroup.com/');

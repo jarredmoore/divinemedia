@@ -1,5 +1,6 @@
 <?php
 if(!defined('DM_FRONTEND_API')){http_response_code(404);exit;}
+if($action==='profile-image'){require __DIR__.'/profile-image.php';}
 if($action==='timed-text'){require __DIR__.'/timed-text.php';}
 if($action==='managed-creators'){require __DIR__.'/managed-creators.php';}
 if($action==='creator-catalog'){require __DIR__.'/catalog.php';}
@@ -45,12 +46,14 @@ if($action==='profile'){
     // Update only whitelisted public columns, never identity, credentials or permissions.
     $fields=['name'=>$name];
     if(array_key_exists('about',$body))$fields['about']=dm_text($body['about'],4000);
-    foreach(['photoURL','backgroundURL','donationLink'] as $field){if(array_key_exists($field,$body)){$value=trim(is_string($body[$field])?$body[$field]:'');if($value!==''&&dm_profile_url($value)==='')dm_error('Use a valid public HTTPS URL for profile images and support links.');$fields[$field]=$value;}}
+    foreach(['photoURL','backgroundURL','donationLink'] as $field){if(array_key_exists($field,$body)){$value=trim(is_string($body[$field])?$body[$field]:'');if($value!==''&&dm_profile_url($value)==='')dm_error('Use a valid public HTTPS URL for profile images and support links.');$path=parse_url($value,PHP_URL_PATH)??'';if(in_array($field,['photoURL','backgroundURL'],true)&&parse_url($value,PHP_URL_HOST)==='media.divinemedia.us'&&str_starts_with($path,'/videos/userPhoto/')&&!str_contains($path,'..'))$value=ltrim($path,'/');$fields[$field]=$value;}}
+    $socialUpdates=[];foreach(dm_profile_social_fields() as $social){if(array_key_exists('social_'.$social,$body)){$url=trim(is_string($body['social_'.$social])?$body['social_'.$social]:'');if($url!==''&&dm_profile_url($url)==='')dm_error('Use a valid public HTTPS social link.');$socialUpdates[$social]=$url;}}
+    $socialOriginal=null;if($socialUpdates){$actor=(int)User::getId();$read=$global['mysqli']->prepare('SELECT externalOptions FROM users WHERE id=?');$read->bind_param('i',$actor);$read->execute();$old=$read->get_result()->fetch_assoc();$read->close();$socialOriginal=(string)($old['externalOptions']??'');try{$fields['externalOptions']=dm_profile_social_options((string)($old['externalOptions']??''),$socialUpdates);}catch(InvalidArgumentException $e){dm_error($e->getMessage(),422);}}
     $columns=implode(',',array_map(fn($key)=>'`'.$key.'`=?',array_keys($fields)));
-    $stmt=$global['mysqli']->prepare('UPDATE users SET '.$columns.' WHERE id=?');
+    $stmt=$global['mysqli']->prepare('UPDATE users SET '.$columns.' WHERE id=?'.($socialOriginal!==null?" AND COALESCE(externalOptions,'')=?":''));
     if(!$stmt)dm_error('Profile could not be saved.',503);
-    $values=array_values($fields);$values[]=(int)User::getId();$types=str_repeat('s',count($fields)).'i';
-    $stmt->bind_param($types,...$values);if(!$stmt->execute())dm_error('Profile could not be saved.');
+    $values=array_values($fields);$values[]=(int)User::getId();$types=str_repeat('s',count($fields)).'i';if($socialOriginal!==null){$values[]=$socialOriginal;$types.='s';}
+    $stmt->bind_param($types,...$values);if(!$stmt->execute())dm_error('Profile could not be saved.');if($socialOriginal!==null&&$fields['externalOptions']!==$socialOriginal&&$stmt->affected_rows===0)dm_error('Social settings changed in another tab. Refresh before saving.',409);
     dm_reply(['message'=>'Profile saved.']);
 }
 if($action==='studio-save'){
