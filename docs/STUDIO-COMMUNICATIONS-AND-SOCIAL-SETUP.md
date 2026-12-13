@@ -1,6 +1,21 @@
 # Studio sender, communications and social-app setup
 
-December 11, 2026.
+Initial checkpoint: December 11, 2026. Status reviewed against subsequent merged work on December 13, 2026.
+
+## Current handoff — December 13
+
+The Microsoft Graph AVideo test email was received and confirmed by the owner. The working consented sender remains in place; this does not confirm the Studio mailbox or complete signup/reset testing. No subsequent work in this checkpoint establishes provider credentials, switches the sender to Studio or activates the eight draft templates.
+
+| Area | Verified / implemented | Remaining |
+| --- | --- | --- |
+| Transactional transport | Native AVideo → Microsoft Graph; accepted test and confirmed receipt; reproducible guarded installer | Real non-admin signup, confirmation and password-reset round trip |
+| Studio mailbox | Existing directory identity located | Exchange recipient/mailbox availability, inbound test, sending authority, reply address and token renewal |
+| Social sign-in | Seven installed native plugins audited; Google setup checklist below | Provider app credentials and native-to-frontend return/link/logout validation for each provider |
+| Managed artists | Five inactive native identities, admin-only registry and private-draft assignment; private name references | Unique verified artist emails/aliases, real claim/invitation flow, activation and handover; general multi-manager delegation |
+| Message templates | Eight saved drafts | Event wiring, recipient/claim-link validation and support auto-reply loop suppression; no inbound auto-reply enabled |
+| Public profile links | Native public social links and owner-only frontend image/profile editing now available | These are profile links, not OAuth login or connected royalty accounts |
+
+**Resume with the non-admin email round trip, then the Studio mailbox and Google sign-in.** The original setup checklist below remains applicable. The intervening releases are summarized in [the December 7–13 development recap](DEVELOPMENT-WEEK-2026-12-07.md): EPK views, media board/read-along/printing, Cinema, audio presentation, public creator articles, native playlist publishing and the image-upload repairs. Public roster preview data remains owner-restricted.
 
 ## Studio address
 

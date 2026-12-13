@@ -1,8 +1,16 @@
 # Divine Media — Consolidated Development History
 
-Updated: November 24, 2026 · Owner: Jarred Moore / Divine Creative Group
+Updated: December 13, 2026 · Owner: Jarred Moore / Divine Creative Group
 
 This is the continuity document for the Divine Media Codex workspace. It consolidates decisions, recorded releases, unresolved work, and the way we will develop features together. It is not a fresh certification of every live service. Repository files and release records were reviewed for this update; Azure and third-party accounts were not re-audited.
+
+## Latest continuity checkpoint
+
+The [December 7–13 recap](docs/DEVELOPMENT-WEEK-2026-12-07.md) carries forward 39 merged changes (#81–#119), evidence and the next work queue. The [Studio communications/social setup document](docs/STUDIO-COMMUNICATIONS-AND-SOCIAL-SETUP.md) remains the starting point for unfinished authentication and email setup.
+
+Current work has progressed beyond the older one-card Studio goal below: Studio/account tools now use full pages; selected media uses one fullscreen media board. Native catalog intake gained four original EPK views. Supplied timed text, printing, Cinema and lightweight audio presentations are implemented. Native playlist/homepage refresh and DivineCreative owner-only image/profile editing are released. Creator roster preview data is server-restricted to the owner.
+
+Graph transport was tested and the owner confirmed receipt. Five native artist identities are staged inactive. The Studio mailbox, social provider credentials/return, signup/reset acceptance, unique artist email handover and draft email automation remain unfinished. Commercial tiers, royalty registrations, Shopify/ShippingEasy fulfillment and general delegated management are not activated by those releases. Preserve the earlier milestones below as historical context rather than treating their next-session lists as current status.
 
 ## Source of truth and scope
 
@@ -101,7 +109,7 @@ Shared theme sources include `frontend/src/black-glass.css`, `cold-black.css`, `
 
 ## Creator workflow to streamline
 
-One studio card, with a flat path and progressive options rather than a maze of backend pages:
+Current direction: full-page Studio tools with progressive options, plus one media board for selected content. This supersedes the earlier single Studio popup/card goal. Keep a flat path rather than a maze of backend pages:
 
 1. Choose a supported creation method: upload/encode, embed a link, bulk embed, or a configured live/article tool.
 2. Select a file or provider link; show supported formats, limits, and available processing options accurately.
@@ -164,7 +172,7 @@ Work on one focused feature at a time. For each feature, record:
 | Evidence | Relevant tests, preview URL, and real-device feedback |
 | Release | PR, explicit production approval, deploy reference, rollback |
 
-Suggested next order, pending the user's choice:
+The following November work list is historical. Use the [weekly handoff queue](docs/DEVELOPMENT-WEEK-2026-12-07.md#resume-here-next-work-in-order) for the current order. Earlier suggested work:
 
 1. Walk through studio upload and embed flows, metadata, categories, visibility, and thumbnail selection on desktop/mobile.
 2. Remove remaining creator-facing native-route detours and confusing or unconfigured options.

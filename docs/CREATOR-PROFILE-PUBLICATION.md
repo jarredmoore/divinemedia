@@ -9,3 +9,11 @@ The original Murphy Lee / St. Louis Sound feature is published as AVideo article
 Nelly's artist page carries official website, Derrty Entertainment, Instagram, TikTok, Facebook, YouTube and X links sourced from the two official sites supplied by the owner. Those public links are also synchronized into the managed native Nelly identity's biography without replacing existing biography text, changing login state or transferring media.
 
 Commerce vendor research and the proposed fields/admin split are in [SHOPIFY-MERCH-EVENTS-AND-FULFILLMENT.md](SHOPIFY-MERCH-EVENTS-AND-FULFILLMENT.md). No paid commerce service or checkout connection was activated.
+
+## December 13 follow-up: frontend editing and image repair
+
+Sign in on `divinemedia.us`, open `/creators/divinecreative` and choose **Edit profile**. Only the native owner sees this editor. Display name, biography, public social links, avatar and cover are saved to AVideo. The API binds writes to the authenticated account; sign-in details and private account fields are excluded. Native public social links are projected from an explicit whitelist, never the complete externalOptions record.
+
+The hero now uses its own class rather than a media-card width rule. Long biography URLs and catalog titles wrap on mobile; failed catalog/playlist artwork uses a fallback only after the native image fails. The supplied blue cosmic cover is saved as a public display derivative.
+
+Browser image preparation resolves the 20 MB source UI / 2 MB upload mismatch, and native account croppers share the server normalizer. Generated immutable JPEG paths are admitted by a narrow media delivery rule. Originals and existing media permissions remain intact. See [image operations](../ops/divinemedia/creator-profile-images.md), [native publishing](NATIVE-PUBLISHING-WORKFLOW.md) and [weekly recap](DEVELOPMENT-WEEK-2026-12-07.md). PRs #117–119.
