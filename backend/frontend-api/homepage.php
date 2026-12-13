@@ -7,8 +7,10 @@ if($method==='GET'){
     $rows=$global['mysqli']->query("SELECT id,title,type,isSuggested,isChannelSuggested FROM videos WHERE status='a' ORDER BY id DESC LIMIT 200");
     if(!$rows)dm_error('Homepage options unavailable.',503);
     $items=[];while($r=$rows->fetch_assoc())$items[]=['id'=>(int)$r['id'],'title'=>dm_text($r['title'],140),'kind'=>dm_text($r['type'],30),'featured'=>!empty($r['isSuggested']),'channelFeatured'=>!empty($r['isChannelSuggested'])];
-    dm_reply(['items'=>$items,'sliderOrder'=>DivineHomepageOrder::read($orderDirectory)]);
+    $playlists=[];$lists=$global['mysqli']->query("SELECT id,name,showOnFirstPage FROM playlists WHERE status='public' ORDER BY id DESC LIMIT 100");while($r=$lists->fetch_assoc())$playlists[]=['id'=>(int)$r['id'],'name'=>dm_text($r['name'],140),'homepage'=>!empty($r['showOnFirstPage'])];
+    dm_reply(['playlists'=>$playlists,'items'=>$items,'sliderOrder'=>DivineHomepageOrder::read($orderDirectory)]);
 }
+if(($body['kind']??'')==='playlist-homepage'){$id=dm_id($body['id']??0);if(!is_bool($body['enabled']??null))dm_error('Choose a homepage setting.');$enabled=$body['enabled']?1:0;$stmt=$global['mysqli']->prepare("UPDATE playlists SET showOnFirstPage=? WHERE id=? AND status='public'");$stmt->bind_param('ii',$enabled,$id);if(!$stmt->execute())dm_error('Playlist setting could not be saved.',503);dm_reply(['message'=>'Public playlist homepage setting saved.']);}
 if(($body['kind']??'')==='slider-order'){
     try{
         if(!is_int($body['revision']??null))throw new InvalidArgumentException('Reload slider settings before saving.');

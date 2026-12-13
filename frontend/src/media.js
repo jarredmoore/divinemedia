@@ -43,7 +43,7 @@ export function mapAVideoVideo(row){
 }
 /** Read sanitized public AVideo catalog from same-origin Netlify function; no credentials. */
 export async function loadAVideoCatalog(){
- try{const data=await platform('catalog');if(Array.isArray(data.items))return data.items.map(row=>({...row,avideoId:row.avideoId||row.id,img:row.type==='Listen'&&[10,11,12,13,14,15,16].includes(Number(row.id))?murphyAlbumCover:row.img}));}catch{/* The existing public-only feed remains available during service maintenance. */}
+ try{const data=await platform('catalog');if(Array.isArray(data.items)){window.dispatchEvent(new CustomEvent('divine:published-playlists',{detail:data.homepagePlaylists||[]}));return data.items.map(row=>({...row,avideoId:row.avideoId||row.id,img:row.img||'/placeholder.svg'}));}}catch{/* The existing public-only feed remains available during service maintenance. */}
  const res=await fetch(catalogEndpoint,{cache:'no-store',credentials:'omit'});
  if(!res.ok)throw Error('AVideo catalog HTTP '+res.status);
  const data=await res.json();
