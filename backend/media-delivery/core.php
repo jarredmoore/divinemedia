@@ -43,7 +43,7 @@ final class DivineMediaAssets {
     }
     public static function siteAsset(string $path): bool {
         self::path($path);
-        return (bool)preg_match('~^(?:favicon\.(?:png|ico)|userPhoto/logo(?:_small)?\.(?:jpg|png|webp)|faviconPWA(?:72|96|120|128|144|152|180|192|384|512)\.png|userPhoto/photo[0-9]+\.(?:jpg|jpeg|png|webp)|categories/(?:assets/)?[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp))$~D',$path);
+        return (bool)preg_match('~^(?:favicon\.(?:png|ico)|userPhoto/logo(?:_small)?\.(?:jpg|png|webp)|faviconPWA(?:72|96|120|128|144|152|180|192|384|512)\.png|userPhoto/creator-[1-9][0-9]*-(?:avatar|cover)-[a-f0-9]{20}\.jpg|userPhoto/photo[0-9]+\.(?:jpg|jpeg|png|webp)|categories/(?:assets/)?[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp))$~D',$path);
     }
     public static function file(string $root, string $path): string {
         self::path($path);self::mime($path);$base=realpath($root);$file=realpath($root.'/'.$path);

@@ -26,4 +26,8 @@ try {
 } finally {
  foreach(glob($tmp.'/store/*')?:[] as $p)unlink($p);rmdir($tmp.'/store');unlink($tmp.'/media/escape.png');unlink($tmp.'/media/alias.png');unlink($tmp.'/media/picture.png');rmdir($tmp.'/media');unlink($tmp.'/outside.png');rmdir($tmp);
 }
+
+
+foreach(['userPhoto/creator-1-cover-7001fe8604f4eea3d5ec.jpg','userPhoto/creator-7-avatar-0123456789abcdef0123.jpg'] as $p)check(DivineMediaAssets::siteAsset($p));
+foreach(['userPhoto/creator-0-cover-7001fe8604f4eea3d5ec.jpg','userPhoto/creator-1-original-7001fe8604f4eea3d5ec.jpg','userPhoto/creator-1-cover-short.jpg','userPhoto/creator-1-cover-7001fe8604f4eea3d5ec.png','userPhoto/private-document.pdf'] as $p)check(!DivineMediaAssets::siteAsset($p));
 echo json_encode(['result'=>'pass','checks'=>$count])."\n";
