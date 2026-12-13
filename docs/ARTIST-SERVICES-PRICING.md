@@ -24,7 +24,7 @@ These are proposed ceilings for cost modeling, not current quotas. Meter storage
 
 **Not yet productized or verified end to end:** self-service hosted EPK publishing; plan enrollment and recurring billing; per-plan quotas/usage meter; custom-domain onboarding; multi-user delegated management; recipient/expiring review links; a native PDF renderer; audience analytics; original-media delivery ZIPs; restore/import of catalog backups; pay-to-unlock fulfillment. An installed plugin or payment link is not proof these workflows are ready.
 
-**First EPK enhancement:** template selection over the existing single catalog data model. Maintain one record for biography, images, work, links and credits; render it as an artist/band EPK, DJ/promoter EPK or film/education pitch. Preserve permissions in every version. Distinguish exported copies from hosted pages and account-gated media.
+**Completed EPK enhancement (December 7):** original Artist/Band, DJ/Performer, Film/Education and Photography/Visual Art views now render the existing catalog. View selection persists and is reused in EPK/submission exports. Preserve the distinction between exported copies, future hosted EPK pages and existing permission-gated media. See [catalog workflow](STUDIO-CATALOG-READINESS.md).
 
 ## EPK Builder comparison
 
@@ -51,7 +51,7 @@ A local starter ZIP was prepared with the Creative/Grayscale HTML, CSS, JavaScri
 ## Next implementation order
 
 1. Approve the price points, media budgets and managed-service scope; validate them against actual Azure/Netlify costs.
-2. Add original Divine EPK layout variants to the existing renderer, without new runtime dependencies.
+2. Completed: original Divine EPK layout variants in the existing renderer, without new runtime dependencies. Test with the next approved creator catalogs.
 3. Build permission-aware hosted EPK routes, then usage metering and free-plan enrollment.
 4. Test recurring billing, cancellation, quota behavior and purchase fulfillment before selling paid plans.
 5. Add delegated artist management, domains and analytics as separate verified capabilities.
@@ -84,7 +84,7 @@ All layouts use the same catalog/profile records and existing media permissions.
 
 ### Current gaps and rollout
 
-The present export supports biography, a public display-image URL, selected works/credits, contact text and permission-preserving review links. Next: original template selection, structured social/press fields and rider attachments, followed by permission-aware hosted EPKs with inline playback. Calendar, inquiry workflows and privacy-reviewed analytics follow after those foundations. Analytics and third-party tracking are not activated by this research.
+The present export supports biography, a public display-image URL, selected works/credits, contact text and permission-preserving review links. Original template selection is implemented. Next EPK work: structured social/press fields and rider attachments, followed by permission-aware hosted EPKs with inline playback. Public native creator social links are now editable; that does not establish structured EPK press/rider fields. Calendar, inquiry workflows and privacy-reviewed analytics follow after those foundations. Analytics and third-party tracking are not activated by this research.
 
 Keep a free, useful basic EPK. Premium value should come from expanded catalogs/media budgets, richer customization and management—not from weakening baseline privacy or withholding accurate creator credits. Hands-on Divine Creative Group setup remains a separate professional service. Storydoc research does not change the proposed price points or activate billing.
 
@@ -95,3 +95,5 @@ Direct download: https://divinemedia.us/downloads/divine-media-epk-template-star
 ## Direction adopted: original catalog views
 
 The Bootstrap starter direction is superseded for product development. Original Artist, DJ, Film/Education and Photography EPK views now use the existing catalog and export renderer; the stored view is presentation only. The earlier starter ZIP remains an archived research download and is not integrated into Divine Media. Hosted EPK URLs, calendars, analytics and paid-plan activation remain separate work.
+
+Current implementation/setup boundary and next queue: [December 7–13 recap](DEVELOPMENT-WEEK-2026-12-07.md). This update does not revise the proposed prices or activate plans.

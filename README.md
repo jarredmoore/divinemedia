@@ -69,16 +69,16 @@ Validate API responses, media playback, navigation, and mobile layouts in a fron
 
 ## Current release and next session
 
-The approved Code Black update is released through [PR #38](https://github.com/jarredmoore/divinemedia/pull/38): a slow cyan/blue/violet/pink WebGL mesh, deeper blacks, and a clearer transition into the featured section and library. Cozy remains the alternate warm theme. White text, glass controls, and existing creator/player workflows are preserved.
+Updated December 13, 2026. The [December 7–13 development recap](docs/DEVELOPMENT-WEEK-2026-12-07.md) records 39 merged changes, shipped outcomes, validation and unfinished setup. It continues the [Studio communications/social checkpoint](docs/STUDIO-COMMUNICATIONS-AND-SOCIAL-SETUP.md).
 
-- One dependency-free fragment shader, loaded after first paint; added JavaScript source stays below 8 KB.
-- Rendering is capped at 24 fps, DPR 2, and approximately 1.2 megapixels. Hidden tabs, offscreen sections, and active media pause the animation.
-- Reduced motion and data saving use a static frame. CSS gradients cover unavailable or lost WebGL; the motion control can pause the background.
-- Validation: 42 frontend tests, production build, and Chromium desktop/mobile checks for sizing, pause/resume, hidden-tab pause, reduced motion, WebGL fallback, and Cozy isolation. Physical-device testing remains useful.
+- Full-page Studio/account routes, consistent transparent navigation, cinematic Spotlight and saved drag-and-drop slider order.
+- Original catalog/EPK views, one fullscreen media board with supplied lyrics/captions/chapters, Cinema, printing and Artwork/Vinyl/Orbit audio presentations.
+- Updated artist/channel pages, DivineCreative articles/profile, native playlist/homepage synchronization and owner-only frontend profile/image editing.
+- Microsoft Graph test mail received; five inactive managed artist identities and eight draft communication templates. Studio mailbox authorization, social OAuth configuration, artist handover and complete signup/reset testing remain unfinished.
 
-Next session: test playback, creator uploads/thumbnail selection, and section transitions on real phones and casting devices. Continue private casting/live-password entry validation and plugin configuration only where required; do not treat all installed plugins or paid services as configured. AVideo remains the media/account authority; creators should complete their workflow on the public frontend. External embedded providers retain their own privacy and playback rules.
+Next: validate a non-admin signup/confirmation/reset round trip, verify the existing Studio mailbox, configure Google sign-in and complete its frontend return, then test one managed artist handover and Samimah's catalog. Proposed service prices, Shopify/ShippingEasy research, royalty assistance and hosted EPK products are documented plans; billing, registrations and new fulfillment services are not activated.
 
-Deployment stays split: Netlify serves the frontend; Azure serves AVideo, Encoder, and the media authorization gate. This visual release does not change Azure services, stored media, encoding queues, or access rules. For rollback, restore the preceding Netlify production deploy and revert the visual release through a reviewed pull request.
+AVideo remains the account/media authority. Netlify frontend and Azure backend releases are separate; preserve media, private delivery and native permissions. Earlier Code Black history remains in [the consolidated history](DIVINE_MEDIA_PROJECT_HISTORY.md).
 
 ## Requirements
 
