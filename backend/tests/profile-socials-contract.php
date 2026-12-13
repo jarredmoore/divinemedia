@@ -1,0 +1,8 @@
+<?php
+const DM_FRONTEND_API=true;require __DIR__.'/../frontend-api/native.php';
+class User{static function getSocialMediaURL($key,$actor){return ['website'=>'https://example.com/','youtube'=>'https://www.youtube.com/@creator','facebook'=>'javascript:bad()','instagram'=>'https://example.com/?token=private'][$key]??'';}}
+$p=dm_public_profile(['id'=>7,'name'=>'Creator','email'=>'private','externalOptions'=>'secret']);if(array_keys($p['socialLinks'])!==['website','youtube'])throw new RuntimeException('Unsafe or private social data exposed');
+$old=['website'=>'https://old.example/','privateIntegrationSecret'=>'unchanged','nested'=>['notify'=>true]];$encoded=base64_encode(serialize($old));$saved=dm_profile_social_options($encoded,['website'=>'https://new.example/']);$after=unserialize(base64_decode($saved),['allowed_classes'=>false]);if($after['privateIntegrationSecret']!==$old['privateIntegrationSecret']||$after['nested']!==$old['nested']||$after['website']!=='https://new.example/')throw new RuntimeException('Unrelated options changed');
+foreach([['password'=>'bad'],['facebook'=>'http://example.com'],['youtube'=>'https://user:pass@example.com/']] as $bad){try{dm_profile_social_options($encoded,$bad);throw new LogicException('Unsafe social update accepted');}catch(InvalidArgumentException $e){}}
+try{dm_profile_social_options(base64_encode(serialize(['object'=>(object)['value'=>'x']])),['website'=>'https://example.com/']);throw new LogicException('Object data edited');}catch(InvalidArgumentException $e){}
+echo "Public social whitelist, HTTPS validation, native option preservation and object-data denial: PASS\n";

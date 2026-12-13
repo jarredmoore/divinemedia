@@ -1,6 +1,6 @@
 import creatorPreviewRecords from './_creator-roster.json' with {type:'json'};
 // Same-origin boundary for the native AVideo adapter. Never proxy arbitrary URLs or HTML.
-const actions=new Set(['public-playlist','creator-preview','timed-text','managed-creators','creator-catalog','homepage','delivery-grant','playback','captcha','catalog','session','video-unlock','login','logout','register','recover','reset-password','verify-email','categories','channels','channel','video','comments','comment','reaction','playlists','playlist','playlist-item','library','notifications','notification-read','follow','playlist-order','live','studio','studio-save','creator-videos','creator-video','upload-init','upload-chunk','upload-cancel','encoder-queue','encoder-action','profile','embed-preview','embed-add','link-preview','link-import','creator-options','creator-record','creator-thumbnail']);
+const actions=new Set(['profile-image','public-playlist','creator-preview','timed-text','managed-creators','creator-catalog','homepage','delivery-grant','playback','captcha','catalog','session','video-unlock','login','logout','register','recover','reset-password','verify-email','categories','channels','channel','video','comments','comment','reaction','playlists','playlist','playlist-item','library','notifications','notification-read','follow','playlist-order','live','studio','studio-save','creator-videos','creator-video','upload-init','upload-chunk','upload-cancel','encoder-queue','encoder-action','profile','embed-preview','embed-add','link-preview','link-import','creator-options','creator-record','creator-thumbnail']);
 const reads=new Set(['public-playlist','creator-preview','timed-text','managed-creators','creator-catalog','homepage','captcha','catalog','session','categories','channels','channel','video','comments','playlists','playlist','library','notifications','live','studio','creator-videos','encoder-queue','profile','creator-options','creator-record']);
 const sessionPattern=/^[A-Za-z0-9,-]{22,128}$/;
 export function appOrigin(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&(u.hostname==='divinemedia.us'||/^(?:[a-f0-9]{24}|deploy-preview-\d+)--mediaproduction\.netlify\.app$/.test(u.hostname))?u.origin:null}catch{return null}}
@@ -23,7 +23,7 @@ export default async function handler(request,context={}){
   let body;
   if(request.method==='POST'){
    const type=request.headers.get('content-type')||'';
-   const multipart=['upload-chunk','creator-thumbnail'].includes(action);
+   const multipart=['upload-chunk','creator-thumbnail','profile-image'].includes(action);
    if(multipart?!type.startsWith('multipart/form-data; boundary='):!type.startsWith('application/json'))return json('Unsupported request format',415);
    if(Number(request.headers.get('content-length'))>2.5*1024*1024)return json('Request is too large',413);
    body=await request.arrayBuffer();if(body.byteLength>2.5*1024*1024)return json('Request is too large',413);

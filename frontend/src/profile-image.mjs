@@ -1,0 +1,7 @@
+// Prepare a display copy locally; original files are neither altered nor uploaded.
+export async function prepareProfileImage(file,kind){
+ if(!file||file.size>20*1024*1024)throw Error('Choose an image up to 20 MB.');
+ if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type))throw Error('Choose a JPG, PNG, WebP or GIF image.');
+ const url=URL.createObjectURL(file),image=new Image();
+ try{image.src=url;await image.decode();if(!image.naturalWidth||image.naturalWidth*image.naturalHeight>60000000)throw Error('Choose an image below 60 megapixels.');const scale=Math.min(1,(kind==='avatar'?1024:2560)/Math.max(image.naturalWidth,image.naturalHeight)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));const context=canvas.getContext('2d');context.fillStyle='#07080b';context.fillRect(0,0,canvas.width,canvas.height);context.drawImage(image,0,0,canvas.width,canvas.height);for(const quality of [.94,.88,.82,.75]){const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));if(blob&&blob.size<1.8*1024*1024)return new File([blob],kind+'.jpg',{type:'image/jpeg'})}throw Error('This image is still too large after preparation. Choose a smaller image.');}catch(e){if(e.message&&e.name!=='EncodingError')throw e;throw Error('This image could not be opened. Try a JPG, PNG or WebP copy.');}finally{image.src='';URL.revokeObjectURL(url)}
+}
