@@ -6,7 +6,9 @@
   "nativeEntry": {"http": 302, "authorizationHost": "accounts.google.com", "callbackMatches": true, "statePresent": true, "scopes": ["openid", "email", "profile"]},
   "callback": "https://media.divinemedia.us/objects/login.json.php?type=Google",
   "runtimeFix": "Use the installed Composer vendor/autoload.php; bootstrap errors use the bounded failure path.",
-  "ownerConsentAndReturnAccepted": false,
+  "ownerConsentAndReturnAccepted": true,
+  "acceptanceEvidence": "Owner reported connecting the existing account and creating a separate new account on 2026-12-14.",
+  "returningGoogleSignInAfterSignOutAccepted": false,
   "realAccountCreatedByStartCheck": false,
   "tokensAndSessionIdentifiersIncluded": false
 }

@@ -1,0 +1,16 @@
+.dm-profile-editor{border:1px solid #ffffff30;border-radius:12px;margin:20px clamp(20px,5vw,80px);background:#11141c}.dm-profile-editor form{display:grid;gap:16px}.dm-profile-fields{border:1px solid #ffffff25;border-radius:10px;padding:20px;display:grid;gap:16px;min-width:0}.dm-profile-fields label{display:grid;gap:8px;font-size:13px}.dm-profile-fields input,.dm-profile-fields textarea{box-sizing:border-box;width:100%;min-width:0;background:#090c12;color:#f8f8fc;border:1px solid #ffffff30;border-radius:8px;padding:12px;font:inherit}.dm-profile-fields small{font-size:11px;color:#a7b0c2;line-height:1.6}.dm-profile-upload-grid{display:grid;grid-template-columns:1fr 2fr;gap:20px}.dm-profile-image-upload{border:1px solid #ffffff25;border-radius:10px;padding:16px;display:grid;gap:12px;align-content:start;min-width:0}.dm-profile-image-upload img{max-width:100%;width:100%;height:170px;object-fit:contain;background:#05070b}.dm-profile-image-upload .dm-profile-upload-avatar{max-width:170px;border-radius:50%}.dm-profile-image-upload input{padding:8px;font-size:12px}.dm-profile-editor button{background:#172436;color:#e0f1ff;border:1px solid #9bdfff55;padding:12px 18px;border-radius:8px;cursor:pointer;font:inherit}.dm-profile-fields summary{cursor:pointer}.dm-profile-fields [role=alert],.dm-profile-editor [role=alert]{color:#ffb2b2}@media(max-width:700px){.dm-profile-upload-grid{grid-template-columns:minmax(0,1fr)}.dm-profile-editor{margin:16px;padding:20px}}
+/* Shared by the account route and the public creator editor. */
+.dm-profile-fields{box-sizing:border-box;width:100%;max-width:100%;margin:0;grid-template-columns:minmax(0,1fr)}
+.dm-profile-fields>*,.dm-profile-fields label,.dm-profile-fields details{min-width:0;max-width:100%}
+.dm-profile-upload-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.dm-profile-fields p{margin:0;line-height:1.65}
+.dm-profile-fields details{margin:0;padding:12px 0;border-top:1px solid #ffffff20}
+.dm-profile-fields summary{margin:0;padding:4px 0;line-height:1.5}
+.dm-profile-fields details[open]>summary{margin-bottom:16px}
+.dm-profile-fields input:focus-visible,.dm-profile-fields textarea:focus-visible,.dm-profile-fields summary:focus-visible{outline:2px solid var(--dm-focus,#8edcff);outline-offset:2px}
+.dm-profile-fields input[readonly]{color:var(--dm-muted,#b8b8c2)}
+.dm-workspace form.dm-account-form{width:100%;max-width:960px;min-width:0}
+.dm-workspace .dm-profile-fields label{display:grid;flex:none;min-width:0}
+.dm-workspace .dm-profile-fields input,.dm-workspace .dm-profile-fields textarea{max-width:100%;min-width:0}
+.dm-workspace:focus{outline:none}
+@media(max-width:700px){.dm-profile-upload-grid{grid-template-columns:minmax(0,1fr)}.dm-profile-fields{padding:16px}.dm-profile-image-upload{padding:12px}}

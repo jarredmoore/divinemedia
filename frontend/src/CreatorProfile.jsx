@@ -1,3 +1,4 @@
+import './creator-profile.css';
 import {publicText,socialProfileFields} from './public-profile.mjs';
 import React,{useEffect,useState} from 'react';
 import ProfileImageUpload from './ProfileImageUpload.jsx';
