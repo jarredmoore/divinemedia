@@ -2,6 +2,14 @@
 
 December 14, 2026. Owner direction: Divine Media is a broadcast media platform for artist music, playlists, radio, podcasts and visual programming, with distribution services for approved creator releases. This extends the existing plan; it does not replace AVideo or activate a commercial catalog feed.
 
+## Operating model: Divine Media is the station and the platform
+
+Owner clarification, December 14: Divine Media operates its own radio/broadcast service and gives artists a platform for their music, shows, podcasts, releases and channels. Work directly with artists and indirectly through managers, labels and authorized representatives. External DSP delivery is an optional service, not the definition of distribution or a prerequisite for broadcasting on Divine.
+
+The primary path is **artist/representative → existing Studio intake → Divine review/curation → native program/playlist → Divine live station, on-demand page and native feed**. Keep creator ownership and approved use attached to the native record. Operators curate station programming; artists retain their own channels and catalog identities. Use existing authorization/evidence fields rather than making artists repeat four unrelated onboarding processes.
+
+AVideo already documents programs/series, live broadcasting, scheduled rebroadcast, weekly calendars, continuous program loops and RSS/podcast feeds. Use and expose that native foundation first. [The station implementation handoff](DIVINE-MEDIA-STATION-IMPLEMENTATION.md) records the exact upstream capabilities and live feed checks. The previous recommendation to build a podcast feed from scratch is superseded: validate the existing native feed and add only missing frontend controls/metadata.
+
 ## Existing work carried forward
 
 - [Broadcast/monetization plan](BROADCAST-MONETIZATION-PLAN.md): U.S.-first live and on-demand direction, AVideo Live/PlayLists/Scheduler, native module evaluation before adding playout infrastructure, advertising and territorial requirements. Its November inventory is historical, not a new installation audit.
@@ -11,7 +19,7 @@ December 14, 2026. Owner direction: Divine Media is a broadcast media platform f
 - The reviewed chat printout supports Samimah's private catalog documentation and live-show preparation. The pasted artist-development/catalog chats in this conversation remain relevant. The two shared-chat URLs returned only a generic shell during this review; there is no account-wide ChatGPT chat search here.
 - The reviewed licensing agreement/questionnaire concern software/development licensing, not a blanket music catalog license. The archived DistroKid agreement is a 2021 version, not proof of an active account, signed artist mandate or current provider terms. Private documents, signatures, contact details and negotiated terms stay outside public source and pages.
 
-## Four workflows, one catalog
+## Capabilities of the same Divine Media service
 
 | Workflow | Audience experience | What Divine needs |
 | --- | --- | --- |
@@ -20,9 +28,9 @@ December 14, 2026. Owner direction: Divine Media is a broadcast media platform f
 | Podcasts | Listener subscribes and receives individually published episodes | Show/episode model, stable public RSS/enclosure URLs, immutable episode GUIDs, metadata/artwork, redirects and delivery monitoring |
 | Release distribution | Creator's music appears on Deezer, Spotify, Apple Music and other stores | Authorized distributor/delivery partner, reviewed metadata/masters/art, artist-ID matching, release approval, status/takedown workflow and royalty statements |
 
-A queue or public playlist is not a synchronized radio station. A podcast episode is not automatically a music release. A link, embed, consumer subscription or artist page does not grant Divine a platform-wide streaming license. Distribution to a store does not grant Divine rights to that store's entire catalog.
+These are output modes of one platform, not four separate products or catalog systems. Use AVideo's existing mechanisms for each mode and preserve the artist's approved uses. Deezer/Spotify are comparison points and optional external destinations; their APIs are not required for Divine's own station.
 
-## Deezer and comparable listening platforms
+## Optional external platforms: Deezer and comparable services
 
 | Platform | Useful role | Integration boundary / decision |
 | --- | --- | --- |
@@ -36,7 +44,7 @@ The Spotify developer-policy page fetched on December 14 displays an **effective
 
 **Recommended first integration:** artist/release links with correctly matched provider IDs. Add provider embeds only after their terms and actual browser behavior are verified. Keep provider playback inside its supported player and label its source. Do not download provider streams, hide subscriptions/attribution or route Spotify/Deezer audio into a station encoder. User-supplied captions/visualizations for native audio do not imply permission to synchronize provider music with our lyric/visual tools.
 
-## Release distribution options
+## Optional external-store release distribution
 
 [Spotify's provider directory](https://artists.spotify.com/providers) is a useful current distributor shortlist. It does not make Divine a distributor or provide an ingestion contract.
 
@@ -62,11 +70,13 @@ For U.S. eligible noninteractive webcasting, [SoundExchange Licensing 101](https
 
 If Divine later needs a broad third-party commercial catalog rather than its managed artists, investigate a B2B music platform: [Tuned Global](https://www.tunedglobal.com/) advertises catalog delivery, streaming APIs and rights-management support. Request the exact recording/composition coverage, territories, minimum guarantees, reporting, DRM and commercial terms; infrastructure does not automatically include every desired music right. This is a later quote-led option, not the first pilot or a second frontend build.
 
-## Podcasts: publish a feed, not just a playlist
+## Podcasts: use AVideo's existing scoped RSS feeds
 
-Native audio already supports playback; public podcast syndication is a separate feature. Define **show → season/episode → native media ID**, with title, description, episode type/number, language, explicit flag, publication date, duration, cover/credit and approved public contact. Preserve a stable GUID per episode and a canonical show/feed URL.
+AVideo's [feed documentation](https://github.com/WWBN/AVideo/wiki/Feeds-(RSS,-MRSS,-Podcast,-Roku,-Vizio)) confirms an existing RSS engine with iTunes tags and media enclosures, scoped to site, channel, category or program. The PlayLists plugin already exposes feed links. Use a dedicated native program as the show and its items as episodes; map any needed show/episode metadata onto that foundation.
 
-[Apple's RSS requirements](https://podcasters.apple.com/support/823-podcast-requirements) specify required tags, artwork, at least one episode, unique enclosure URL/type/length and a permanent GUID, with HTTP HEAD and byte-range support. Our media range support is a useful foundation; no podcast feed or directory submission was deployed here. Private screener/session URLs cannot be public RSS enclosures. Private feeds require a separate revocable subscription design.
+Read-only checks on December 14 returned HTTP 200 and parseable RSS XML for the site's feed and program 376's feed. A two-item program sample had two enclosures. This verifies that native feed generation is present; it does not certify directory acceptance or every enclosure/header. Do not build a parallel RSS engine.
+
+[Apple's requirements](https://podcasters.apple.com/support/823-podcast-requirements) remain the acceptance checklist for the selected show: required tags/artwork, stable GUIDs, correct enclosure URL/type/length and HTTP HEAD/ranges. Review those existing native outputs, keep private records excluded, validate the chosen feed and submit through creator-controlled directory accounts. The native docs describe feed caching; check the installed cache behavior before promising immediate directory updates. Private feeds and directory acceptance require their own testing.
 
 Clear music for the downloadable/on-demand episode, including any relevant master/composition and promotional uses. A radio license or consumer streaming account does not authorize baking commercial tracks into a podcast. Keep guest releases and sponsor permissions with the episode evidence. Treat ad insertion, analytics and dynamic delivery as later features with explicit consent/reporting requirements.
 
@@ -94,11 +104,11 @@ Keep bank/tax data, tokens, agreements and private contact details in protected 
 
 ## First practical implementation sequence
 
-1. Finish existing account/email/artist authorization tasks in [the current handoff](STUDIO-COMMUNICATIONS-AND-SOCIAL-SETUP.md); do not conflate provider music subscriptions with artist login.
-2. Use Samimah's ten-work intake and four reviewed candidates to prove metadata, authorizations and private approvals. Inventory Murphy's current release/distributor identifiers separately; do not migrate existing releases blindly.
-3. Add verified artist/release listening links, then test one explicitly authorized single on Divine's existing player. Decide approved preview/full-track use per record.
-4. Prepare and submit one approved release through a selected existing distributor; track acceptance/live status and reconcile the first statement before automating bulk delivery.
-5. Build one public podcast show/feed using approved spoken content; validate RSS/enclosures and submit through creator-controlled directory accounts.
-6. Rehearse a station with owned/authorized programming, tested playout and reporting; select licensing/hosting only after the radio mode, territory and budget are defined.
+1. Choose Divine's existing native broadcast identity and an approved station program/playlist; retain source artist ownership. Record the station purpose, program order and direct/representative approval using the current catalog.
+2. Confirm Live/PlayLists/Scheduler configuration and cron health; rehearse one normal Divine live through the existing path before scheduled playout. Continue existing account/artist-handover work alongside this; do not turn external OAuth into a prerequisite for the operator's station rehearsal.
+3. Verify Rebroadcaster/VideoPlaylistScheduler installation and entitlement, then use their documented single-item, program, calendar or continuous-loop modes. Compare third-party station software only after a concrete native gap is observed.
+4. Validate one dedicated podcast program through AVideo's existing RSS engine and expose its subscribe/feed link in the frontend. Add only missing metadata/controls, then test directory submission.
+5. Test direct artist and manager-submitted content through the same native intake/review/programming path, including correction, withdrawal, replay and reporting. Extend approval/delegation only where current permissions do not cover the actual workflow.
+6. Offer external-store release delivery when an artist requests it. Preserve their current distributor/identifiers and use an agreed partner; this is additional reach beyond Divine's own publishing service.
 
-Deliverables from this change: Murphy IMDb link and documented research/decisions. No paid account, provider OAuth, distributor submission, podcast feed, live station, copyright registration or new media-rights grant is created.
+See [the station handoff](DIVINE-MEDIA-STATION-IMPLEMENTATION.md) for native options, verified feed observations and next operator steps. The external-company comparison above remains reference material. No paid account, provider OAuth, distributor submission, broadcast, rights grant or plugin installation was performed by this research/documentation change.

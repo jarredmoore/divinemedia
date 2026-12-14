@@ -1,6 +1,12 @@
 # Broadcast and monetization plan
 
-Owner direction: U.S. first, international later; both scheduled listening and on-demand selection. AdSense account/site approval is unconfirmed: owner needs to check. Audit only: no purchases, advertising configuration or broadcasts were started.
+Owner direction: **Divine Media is the radio station and broadcast/creator platform**, working directly with artists and indirectly through managers, labels and representatives. U.S. first, international later; scheduled programming, on-demand listening and podcast/channel distribution. AdSense account/site approval is unconfirmed: owner needs to check. Audit only: no purchases, advertising configuration or broadcasts were started.
+
+## Current station handoff — December 14
+
+Use the native foundation documented by AVideo: Live, PlayLists/programs/series, Scheduler, Rebroadcaster, VideoPlaylistScheduler and the built-in RSS/podcast feed engine. [The station implementation handoff](DIVINE-MEDIA-STATION-IMPLEMENTATION.md) includes upstream references, operator settings and fresh read-only checks showing the existing site/program RSS feeds return parseable XML. This supersedes planning a new feed engine or treating an external radio host/distributor as Divine's core service.
+
+The original inventory below is dated November 9; its enabled/absent labels are not a fresh installation check. Validate current configuration and entitlement before activating paid native features. The next step is a Divine-owned program and native live/scheduling rehearsal with approved artist material, not a platform migration.
 
 ## December 14 continuation: music, radio and podcast distribution
 
@@ -56,7 +62,7 @@ Track licensed territories, dates and permitted live/VOD/ad-supported uses. A U.
 
 1. Confirm AdSense site status and whether Google Ad Manager/video demand access exists, without sharing passwords or private tokens.
 2. Test an owned sponsor campaign through native AD_Server and the branded player, using isolated fixtures and test ads.
-3. Assess Rebroadcaster plus VideoPlaylistScheduler licensing, installed-version compatibility, APIs and native cron; test one new locally stored video/playlist before continuous scheduling.
+3. Follow the [Divine station handoff](DIVINE-MEDIA-STATION-IMPLEMENTATION.md): verify current native module entitlement/configuration and cron, test an approved station program, then its calendar/continuous-loop mode.
 4. Finish audio-only station, audio-ad and royalty-reporting requirements separately.
 5. Add approved advertising placements and rights/territory controls with rollback, then consider international availability.
 
