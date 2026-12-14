@@ -72,8 +72,9 @@ if ($method === 'POST' && !hash_equals($csrf, (string)($_SERVER['HTTP_X_DIVINE_C
 $rate=$action==='upload-chunk'?3000:($method==='POST'?80:300);
 enforceRateLimit('divine_frontend_'.$action,$rate,60);
 try {
+    if ($method==='POST'&&in_array($action,['google-start','google-finish'],true)){require __DIR__.'/google-actions.php';}
     if ($action === 'session' && $method === 'GET') {
-        dm_reply(['user'=>dm_user(),'csrf'=>$csrf,'capabilities'=>['comments'=>true,'reactions'=>true,'playlists'=>AVideoPlugin::isEnabledByName('PlayLists'),'live'=>AVideoPlugin::isEnabledByName('Live')],'captchaRequired'=>User::isCaptchaNeed()]);
+        dm_reply(['user'=>dm_user(),'csrf'=>$csrf,'capabilities'=>['comments'=>true,'reactions'=>true,'playlists'=>AVideoPlugin::isEnabledByName('PlayLists'),'live'=>AVideoPlugin::isEnabledByName('Live')],'googleReady'=>($frontendOrigin==='https://divinemedia.us'&&(function(){require_once __DIR__.'/google-native.php';return dm_google_ready();})()),'captchaRequired'=>User::isCaptchaNeed()]);
     }
     if ($action === 'login' && $method === 'POST') {
         $name = dm_text($body['user']??'',254); $password = (string)($body['password']??'');
