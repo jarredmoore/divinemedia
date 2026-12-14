@@ -52,3 +52,7 @@ Then repeat provider-specific app setup for Apple, Facebook, LinkedIn, X, WordPr
 ## Managed names
 
 The supplied alternative/full names belong in the guarded server-side artist registry and its admin-only projection. They do not replace public stage names, login usernames or per-artist email addresses. No private name reference is copied into public schema, OG data, EPKs or mail templates by this change.
+
+## Google implementation follow-up — December 14
+
+The saved Google Client ID and Secret were rechecked in the native plugin record and runtime loader; both are now present. The [frontend return implementation](GOOGLE-LOGIN-FRONTEND-RETURN.md) adds a session-bound handoff using the existing native callback. Existing users should sign in with their password and explicitly Connect Google so shared management emails do not merge artist identities. Deployment/owner acceptance should be recorded separately; saved credentials and fixtures alone do not prove real Google consent succeeded. Other providers and the Studio mailbox remain separate unfinished items.

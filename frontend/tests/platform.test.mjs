@@ -22,7 +22,7 @@ test('cross-site mutations and arbitrary proxy targets are refused before contac
 test('server secret and native cookies stay behind the HttpOnly frontend session boundary',async()=>{
  const before=global.fetch,old=process.env.DIVINE_GATEWAY_KEY;process.env.DIVINE_GATEWAY_KEY='test-only-gateway-key-'.repeat(3);
  const id='b'.repeat(26);let received;
- global.fetch=async(url,options)=>{received={url:String(url),options};return new Response(JSON.stringify({user:{id:7,name:'Creator'},csrf:'test-nonce'}),{headers:{'content-type':'application/json','x-divine-session':id,'set-cookie':'credentials=never-forward-this'}})};
+ global.fetch=async(url,options)=>{received={url:String(url),options};return new Response(JSON.stringify({user:{id:7,name:'Creator'},csrf:'test-nonce'}),{headers:{'content-type':'application/json','x-divine-session':'c'.repeat(26),'set-cookie':'credentials=never-forward-this'}})};
  try{
   const res=await handler(new Request('https://divinemedia.us/api/platform/login',{method:'POST',headers:{origin:'https://divinemedia.us','content-type':'application/json','x-divine-csrf':'test-nonce',cookie:'__Host-dm_session='+id+'; credentials=not-forwarded'},body:JSON.stringify({user:'creator',password:'test-only-password'})}),{ip:'192.0.2.1'});
   assert.equal(res.status,200);assert.equal(received.url,'https://media.divinemedia.us/divine-api/index.php?action=login');assert.equal(received.options.headers['x-divine-session'],id);assert.equal(received.options.headers.cookie,undefined);assert.deepEqual(Object.keys(JSON.parse(received.options.body)),['payload']);assert.equal(JSON.parse(received.options.body).payload.user,'creator');
@@ -62,4 +62,11 @@ test('draft roster is served only after native manager authorization, never cach
    const data=await response.json();assert.equal(Array.isArray(data.records),status===200);
   }
  }finally{global.fetch=before;if(key===undefined)delete process.env.DIVINE_GATEWAY_KEY;else process.env.DIVINE_GATEWAY_KEY=key}
+});
+
+
+test('an in-flight read cannot restore an old native session cookie after sign-in',async()=>{
+ const before=global.fetch,key=process.env.DIVINE_GATEWAY_KEY;process.env.DIVINE_GATEWAY_KEY='x'.repeat(40);const id='d'.repeat(26);
+ global.fetch=async()=>new Response('{"user":null}',{headers:{'content-type':'application/json','x-divine-session':id}});
+ try{const response=await handler(new Request('https://divinemedia.us/api/platform/session',{headers:{cookie:'__Host-dm_session='+id}}));assert.equal(response.status,200);assert.equal(response.headers.get('set-cookie'),null)}finally{global.fetch=before;if(key===undefined)delete process.env.DIVINE_GATEWAY_KEY;else process.env.DIVINE_GATEWAY_KEY=key}
 });
