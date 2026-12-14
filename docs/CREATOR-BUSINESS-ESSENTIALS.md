@@ -41,3 +41,7 @@ Registration assistance is a service charge for organization and expertise, not 
 ## Samimah pilot
 
 Start with ten original unreleased works. Inventory original masters without altering them; record collaborators and beat licenses; check composition/master clearance independently. Select four reviewed works for a private submission package. Capture account/registration status without collecting banking or tax data. Only publish approved portfolio selections, and keep original masters, private notes and agreement references out of the EPK.
+
+## Distribution and broadcast extension — December 14
+
+The [music/distribution/radio plan](MUSIC-STREAMING-DISTRIBUTION-AND-RADIO.md) extends this field backlog with release/delivery status, provider artist IDs, podcast/feed identity, station play history and separate on-demand/radio/podcast/distribution permissions. These are proposed extensions, not active provider connections or new registrations. Preserve one native-linked catalog, the private evidence boundary and separate composition/master records. A creator royalty-account registration is not the platform's streaming license or a completed distributor delivery.

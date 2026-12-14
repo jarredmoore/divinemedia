@@ -5,6 +5,7 @@ export const featuredArtists=[{
  slug:'murphy-lee',name:'Murphy Lee',nativeUserId:7,brand:{wordmarkStyle:'brush',fontFamily:'Kaushan Script',fontMatch:'Visual approximation; official screen wordmark font unconfirmed',ink:'#FFFFFF',surface:'#000000'},byline:'National recording artist · St. Lunatics',
  description:'Music, film, and the artwork behind the releases. Explore Murphy Lee’s world, presented by Divine Media.',
  portrait:'/artists/murphy-lee/portrait.webp',header:'/artists/murphy-lee/studio-background.webp',heroFullBleed:true,store:'https://store.newmurph.com/',
+ profileSources:[{name:'IMDb',href:'https://www.imdb.com/name/nm1197337/'}],
  artworkCredit:'Artwork by Divine Creative Group',
  videoPlaylistId:376,videoIds:[73,72,36,89,86,87,88],
  releases:[

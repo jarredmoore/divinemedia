@@ -2,6 +2,12 @@
 
 Owner direction: U.S. first, international later; both scheduled listening and on-demand selection. AdSense account/site approval is unconfirmed: owner needs to check. Audit only: no purchases, advertising configuration or broadcasts were started.
 
+## December 14 continuation: music, radio and podcast distribution
+
+The owner reaffirmed Divine Media as a broadcast platform for music, radio playlists, podcasts and visual programs, with artist release distribution. See [music streaming, distribution and radio](MUSIC-STREAMING-DISTRIBUTION-AND-RADIO.md) for the existing archive/research review, Deezer/Spotify/Apple Music boundaries, distributor comparison, radio options, podcast RSS requirements and proposed shared catalog fields.
+
+Keep the native-first module evaluation below. No replacement station stack, paid subscription or distribution rights are activated by the continuation. The November installation inventory below remains dated evidence; scheduled playlists, synchronized radio, downloadable podcasts and on-demand music need separate acceptance and rights checks.
+
 ## Reuse native AVideo modules
 
 Checked against the current upstream documentation index, individual module guides and a fresh read-only Azure inventory on November 9, 2026. Installation/activation must be distinguished from feature availability and from content rights.
