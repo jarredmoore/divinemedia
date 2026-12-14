@@ -4,6 +4,10 @@ Updated: December 13, 2026 · Owner: Jarred Moore / Divine Creative Group
 
 This is the continuity document for the Divine Media Codex workspace. It consolidates decisions, recorded releases, unresolved work, and the way we will develop features together. It is not a fresh certification of every live service. Repository files and release records were reviewed for this update; Azure and third-party accounts were not re-audited.
 
+## Current owner direction: Divine is the station
+
+December 14 clarification: Divine Media operates the station and artist platform, working with artists directly and through their representatives. Build on AVideo's native live, program/series, calendar/loop and podcast/RSS features. External DSP distribution is optional. See [station implementation](docs/DIVINE-MEDIA-STATION-IMPLEMENTATION.md) for upstream source review and verified existing feed responses; do not restart this as an external-radio migration or a new RSS engine.
+
 ## Latest continuity checkpoint
 
 The [December 7–13 recap](docs/DEVELOPMENT-WEEK-2026-12-07.md) carries forward 39 merged changes (#81–#119), evidence and the next work queue. The [Studio communications/social setup document](docs/STUDIO-COMMUNICATIONS-AND-SOCIAL-SETUP.md) remains the starting point for unfinished authentication and email setup.
