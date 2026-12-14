@@ -32,6 +32,8 @@ For consolidated decisions, release history, and the next feature workflow, see 
 
 The studio’s **Video link** card accepts a video or channel URL. YouTube embedding remains available; enabled public sources can be previewed and imported into a private draft with metadata and thumbnail controls. Native Encoder processes imports, and the creator publishes after completion. [Compatibility, security and rollback details](docs/UNIFIED-LINK-IMPORT.md).
 
+Music, radio, podcast and artist-release distribution share the same long-term platform direction. The [music streaming/distribution plan](docs/MUSIC-STREAMING-DISTRIBUTION-AND-RADIO.md) builds on the existing broadcast and catalog research, distinguishing native playback, scheduled radio, RSS syndication and external distributor delivery.
+
 ## Development and deployment
 
 - **Repository homepage:** `master`. This branch contains the historical backend source and this overview.
