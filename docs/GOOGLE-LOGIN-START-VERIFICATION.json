@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-12-14",
+  "readOnlyProviderStart": true,
+  "plugin": {"enabled": true, "webClientConfigured": true, "secretConfigured": true, "secretIsApiKey": false},
+  "frontendSession": {"http": 200, "googleReady": true},
+  "nativeEntry": {"http": 302, "authorizationHost": "accounts.google.com", "callbackMatches": true, "statePresent": true, "scopes": ["openid", "email", "profile"]},
+  "callback": "https://media.divinemedia.us/objects/login.json.php?type=Google",
+  "runtimeFix": "Use the installed Composer vendor/autoload.php; bootstrap errors use the bounded failure path.",
+  "ownerConsentAndReturnAccepted": false,
+  "realAccountCreatedByStartCheck": false,
+  "tokensAndSessionIdentifiersIncluded": false
+}

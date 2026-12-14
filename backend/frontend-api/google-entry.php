@@ -3,10 +3,13 @@
 header('Cache-Control: private, no-store');header('Referrer-Policy: no-referrer');header('X-Content-Type-Options: nosniff');
 define('DM_GOOGLE_BROWSER',true);global $global;
 $_REQUEST['do_not_login']=1;
-if(!isset($global['systemRootPath']))require __DIR__.'/../videos/configuration.php';
-require_once $global['systemRootPath'].'objects/user.php';require_once $global['systemRootPath'].'objects/hybridauth/autoload.php';require_once __DIR__.'/google-native.php';
-_session_start();$flow=null;
+$flow=null;
 try{
+    if(!isset($global['systemRootPath']))require __DIR__.'/../videos/configuration.php';
+    require_once $global['systemRootPath'].'objects/user.php';
+    require_once $global['systemRootPath'].'vendor/autoload.php';
+    require_once __DIR__.'/google-native.php';
+    _session_start();
     if(!dm_google_ready())throw new DomainException('Google sign-in is not configured yet.');
     enforceRateLimit('divine_google_browser',30,60);
     if(isset($_GET['ticket'])){
