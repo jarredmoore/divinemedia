@@ -22,6 +22,7 @@ jobs:
           node-version: '22'
       - run: php backend/tests/google-contract.php
       - run: php backend/tests/facebook-contract.php
+      - run: php backend/tests/linkedin-contract.php
       - run: php backend/tests/profile-socials-contract.php
       - run: php backend/tests/profile-image-contract.php
       - run: php backend/tests/public-playlists-contract.php

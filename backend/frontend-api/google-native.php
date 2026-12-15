@@ -15,7 +15,7 @@ function dm_google_actor(array $profile,int $actor): int {
 }
 function dm_oauth_actor(array $profile,int $actor,string $provider): int {
     global $global;
-    if(!in_array($provider,['Google','Facebook'],true))throw new DomainException('Unsupported identity provider.');
+    if(!in_array($provider,['Google','Facebook','LinkedIn'],true))throw new DomainException('Unsupported identity provider.');
     $slug=strtolower($provider);
     $identities=new DivineGoogleIdentities($global['systemRootPath'].'videos/.divine-private/'.$slug.'-identities',$provider);
     return $identities->resolve($profile,$actor,function($email)use($global){$s=$global['mysqli']->prepare('SELECT id FROM users WHERE LOWER(email)=LOWER(?) OR user=? LIMIT 1');$s->bind_param('ss',$email,$email);$s->execute();$found=(bool)$s->get_result()->fetch_assoc();$s->close();return $found;},function($p)use($provider){
