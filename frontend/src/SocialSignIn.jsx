@@ -4,7 +4,7 @@ import React,{useState} from 'react';
 import {usePlatform} from './PlatformContext.jsx';
 import {platform} from './platform-client.mjs';
 import {googleStart} from './google-auth.mjs';
-const providers=[['Google','G','cyan'],['Apple','A','blue'],['Facebook','f','purple'],['LinkedIn','in','blue'],['X / Twitter','X','pink'],['WordPress','W','green'],['Yahoo','Y!','purple']];
+const providers=[['Google','G','cyan'],['Facebook','f','purple'],['LinkedIn','in','blue'],['X / Twitter','X','pink']];
 export default function SocialSignIn({account=false}){
  const {session}=usePlatform(),[busy,setBusy]=useState(false),[error,setError]=useState(''),ready=session?.googleReady===true||session?.facebookReady===true||session?.linkedinReady===true;
  const signIns={Google:{action:'google',start:googleStart,ready:session?.googleReady===true},Facebook:{action:'facebook',start:facebookStart,ready:session?.facebookReady===true},LinkedIn:{action:'linkedin',start:linkedinStart,ready:session?.linkedinReady===true}};
