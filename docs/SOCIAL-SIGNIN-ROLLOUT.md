@@ -42,3 +42,7 @@ Official references:
 - [Apple web configuration](https://developer.apple.com/help/account/capabilities/configure-sign-in-with-apple-for-the-web/)
 - [WordPress.com OAuth](https://developer.wordpress.com/docs/oauth2/)
 - [Yahoo OAuth](https://developer.yahoo.com/oauth2/guide/)
+
+## Facebook implementation checkpoint
+
+The [Facebook frontend return](FACEBOOK-LOGIN-FRONTEND-RETURN.md) is implemented and tested with synthetic sessions. A live saved-record/runtime recheck still found credentials absent after the owner reported setup complete; real provider start and consent remain pending. See that checkpoint before treating the Facebook button as active.

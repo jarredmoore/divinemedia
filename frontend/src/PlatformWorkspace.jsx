@@ -1,3 +1,4 @@
+import {facebookReturn} from './facebook-auth.mjs';
 import {googleReturn} from './google-auth.mjs';
 import ManagedArtists from './ManagedArtists.jsx';
 import SiteHeader from './SiteHeader.jsx';
@@ -32,7 +33,7 @@ export default function PlatformWorkspace({onOpenItem,items}){
  const{session,status,refresh}=usePlatform(),box=useRef(null),previous=useRef('/'),request=useRef(0),view=state?.view,studioArea=studioViews.includes(view);
  const [googleNotice,setGoogleNotice]=useState('');
  const googleHandled=useRef(false);
- useEffect(()=>{if(status!=='ready'||googleHandled.current)return;const result=googleReturn(location.href);if(!result)return;googleHandled.current=true;history.replaceState(null,'',result.clean);if(result.error){setError(result.error);return;}setBusy(true);platform('google-finish',{method:'POST',data:{code:result.code,state:result.state}}).then(async d=>{await refresh();setGoogleNotice(d.message||'Google sign-in completed.')}).catch(e=>setError(e.message)).finally(()=>setBusy(false))},[status]);
+ useEffect(()=>{if(status!=='ready'||googleHandled.current)return;const result=facebookReturn(location.href)||googleReturn(location.href);if(!result)return;googleHandled.current=true;history.replaceState(null,'',result.clean);if(result.error){setError(result.error);return;}setBusy(true);platform(result.provider==='facebook'?'facebook-finish':'google-finish',{method:'POST',data:{code:result.code,state:result.state}}).then(async d=>{await refresh();setGoogleNotice(d.message||'Google sign-in completed.')}).catch(e=>setError(e.message)).finally(()=>setBusy(false))},[status]);
  const recoveryParams=new URLSearchParams(location.search),recoveryToken=recoveryParams.get('token')||recoveryParams.get('recoverpass');
  const publicView=['shop','account','signup','recover','verify','channels','channel','category','categories','live'].includes(view),signedIn=Boolean(session?.user);
  const catalogDirty=useRef(false);
