@@ -5,7 +5,7 @@ export function googleStart(result,storage=sessionStorage){
  storage.setItem(key,result.state);return url.href;
 }
 export function googleReturn(location,storage=sessionStorage){
- if(new URL(location).searchParams.get('oauth_provider')==='facebook')return null;
+ if(['facebook','linkedin'].includes(new URL(location).searchParams.get('oauth_provider')))return null;
  const url=new URL(location),code=url.searchParams.get('oauth_code'),state=url.searchParams.get('oauth_state'),error=url.searchParams.get('oauth_error');
  if(!code&&!error)return null;
  const expected=storage.getItem(key);storage.removeItem(key);for(const field of ['oauth_code','oauth_state','oauth_error'])url.searchParams.delete(field);

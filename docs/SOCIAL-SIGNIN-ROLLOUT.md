@@ -46,3 +46,7 @@ Official references:
 ## Facebook implementation checkpoint
 
 The [Facebook frontend return](FACEBOOK-LOGIN-FRONTEND-RETURN.md) is implemented and tested with synthetic sessions. A live saved-record/runtime recheck still found credentials absent after the owner reported setup complete; real provider start and consent remain pending. See that checkpoint before treating the Facebook button as active.
+
+## LinkedIn implementation checkpoint — December 15
+
+LinkedIn credentials are now saved in both the live native record and runtime. The [LinkedIn frontend return](LINKEDIN-LOGIN-FRONTEND-RETURN.md) uses the installed OpenID adapter and identity-only scopes. Fixtures passed for all three providers; real LinkedIn consent and account-return acceptance remain separate pending checks.
