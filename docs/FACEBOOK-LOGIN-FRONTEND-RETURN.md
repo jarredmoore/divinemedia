@@ -1,6 +1,6 @@
 # Facebook frontend return
 
-December 14, 2026. This adds Facebook alongside the working Google handoff without adding a runtime dependency. The shared identity storage implementation retains existing Google records and uses a separate Facebook identity directory and provider-qualified subject records. A matching email never automatically links an existing account; connect while signed into that account. New accounts require an email confirmed by the installed provider adapter.
+December 15, 2026. This adds Facebook alongside the working Google handoff without adding a runtime dependency. The shared identity storage implementation retains existing Google records and uses a separate Facebook identity directory and provider-qualified subject records. A matching email never automatically links an existing account; connect while signed into that account. New accounts require an email confirmed by the installed provider adapter.
 
 Facebook uses its existing registered callback:
 
@@ -19,3 +19,5 @@ The owner supplied public App ID 530706200734357 and reported setup complete. A 
 Frontend tests cover fixed destination, malformed response, cancellation, one-use tab state and isolation of Facebook vs Google returns. Browser fixtures cover desktop/mobile sign-in, explicit linking, cancellation, single completion, query cleanup and media-session refresh for both providers. Native Google and Facebook contracts cover shared-email denial, inactive accounts, explicit connection, conflicting identities, session binding, replay, expiry and guarded records. These fixtures do not claim real Facebook consent or new-account acceptance.
 
 `ops/divinemedia/install-facebook-return.py` defaults to a plan, checks the inspected native callback/index/shared helper hashes, backs up changed sources, installs helpers first and the callback last. Native lint and contracts must pass before applying. Preserve both provider identity directories in backups. No credentials, user records or media files are edited by the installer.
+
+Native deployment: lint and both identity contracts passed before installation; source backup `/srv/divinemedia/backups/facebook-return-20261215T162841Z`. The post-install Google authorization start remained successful. Real Facebook authorization remains blocked by absent saved credentials.
