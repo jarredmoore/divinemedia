@@ -24,3 +24,10 @@ test('Backstage is the new default, preserves saved choices and uses the dark na
  assert.equal(new URL(themedUrl('https://divinemedia.us/creator/upload','backstage')).searchParams.get('theme'),'backstage');
  assert.equal(new URL(themedUrl('https://media.divinemedia.us/Encoder/','backstage')).searchParams.get('theme'),'code-black');
 });
+test('DCG Signal is selectable and persists while native AVideo uses its supported dark theme',()=>{
+ assert.equal(resolveTheme({search:'?theme=signal'}),'signal');
+ assert.equal(resolveTheme({stored:'signal'}),'signal');
+ assert.equal(resolveTheme({cookie:'dm_view_theme=signal'}),'signal');
+ assert.equal(new URL(themedUrl('https://divinemedia.us/channel/st-lunatics','signal')).searchParams.get('theme'),'signal');
+ assert.equal(new URL(themedUrl('https://media.divinemedia.us/Encoder/','signal')).searchParams.get('theme'),'code-black');
+});
