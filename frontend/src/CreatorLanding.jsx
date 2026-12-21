@@ -1,3 +1,4 @@
+import {navigateSite} from './site-navigation.mjs';
 import {CreatorProfileFields} from './CreatorProfile.jsx';
 import {recoverArtwork} from './artwork.mjs';
 import usePublishingRefresh from './usePublishingRefresh.js';
@@ -16,7 +17,7 @@ import './creator-landing.css';
 export default function CreatorLanding(){
  const {session,requireAccount,refresh}=usePlatform();
  const [editing,setEditing]=useState(false),[saving,setSaving]=useState(false),[saveError,setSaveError]=useState('');
- useEffect(()=>{const navigate=e=>{const path=workspaceRoutes[e.detail?.view];if(path)location.assign(path)};window.addEventListener('divine:workspace',navigate);return()=>window.removeEventListener('divine:workspace',navigate)},[]);
+ useEffect(()=>{const navigate=e=>{const path=workspaceRoutes[e.detail?.view];if(path)navigateSite(path)};window.addEventListener('divine:workspace',navigate);return()=>window.removeEventListener('divine:workspace',navigate)},[]);
  const [data,setData]=useState(null),[error,setError]=useState(''),[kind,setKind]=useState('all'),[selected,setSelected]=useState(null),[page,setPage]=useState(1),[more,setMore]=useState(true),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
  const load=async(number=1)=>{setBusy(true);setError('');try{const result=await platform('channel',{query:{channel:creator.nativeChannel,id:creator.nativeUserId,page:number}});setData(old=>number===1?result:{...result,channel:result.channel?.profile?result.channel:old.channel,items:[...(old?.items||[]),...(result.items||[]).filter(i=>!old.items.some(v=>v.id===i.id))]});setMore(Boolean(result.items?.length));setPage(number)}catch(e){setError(e.message)}finally{setBusy(false)}};
  useEffect(()=>{load();document.title='DivineCreative · Jarred Moore | Divine Media'},[session?.user?.id]);
