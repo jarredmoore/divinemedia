@@ -45,3 +45,9 @@
 @font-face{font-family:'Kaushan Script';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/kaushan-script/kaushan-script-latin.ttf') format('truetype')}
 .dm-artist-page[data-wordmark="brush"] .dm-artist-identity h1{font-family:'Kaushan Script',cursive;font-weight:400;font-synthesis:none;text-transform:none;letter-spacing:-.045em;line-height:1.22;font-size:clamp(65px,9vw,148px);max-width:none;white-space:nowrap}
 @media(max-width:600px){.dm-artist-page[data-wordmark="brush"] .dm-artist-identity h1{font-size:clamp(43px,12vw,72px);letter-spacing:-.05em}}
+
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/anton/Anton-Regular.ttf') format('truetype')}
+.dm-artist-page[data-wordmark="condensed"] :is(.dm-artist-identity h1,.dm-artist-section-head h2,.dm-artist-release-copy h3){font-family:'Anton',Impact,'Arial Narrow',sans-serif;font-weight:400;font-synthesis:none;text-transform:uppercase;letter-spacing:.015em;line-height:1.05}
+.dm-artist-page[data-wordmark="condensed"] .dm-artist-identity h1{font-size:clamp(72px,10vw,156px);max-width:800px}
+.dm-artist-page[data-wordmark="condensed"] .dm-release-announcement{background:#f7f5f7}
+@media(max-width:600px){.dm-artist-page[data-wordmark="condensed"] .dm-artist-identity h1{font-size:clamp(46px,14vw,72px)}}
