@@ -21,3 +21,7 @@ Catalog thumbnails remain static CSS/artwork. They create no player, video, canv
 ## Validation
 
 `audio-scenes.cjs` plays a synthetic tone through the actual audio element and checks compiled native shaders, captured audio, one unchanged content source across looks, deferred/muted background, independent intensity, offscreen/pause/reduced-motion behavior and close cleanup. Separate cases refuse capture and WebGL while retaining audible playback. Desktop/mobile screenshots were visually inspected. Existing audio presentation and media-board tests cover the retained looks, timed seeking, chapters, print snapshot and native media cleanup. No real account, catalog ownership or media permissions are altered by these tests.
+
+## Native media-origin analysis
+
+Live playback verification found that cross-origin native audio played correctly but captureStream was unavailable without a CORS-mode request. Native audio now opts into `use-credentials` on the frontend origins already approved by the existing delivery gate. The attribute is set before assigning the source. This preserves private media cookies and existing authorization. Other media origins keep their existing playback mode and analysis fallback; no server allowlist or permission is widened.
