@@ -1,6 +1,6 @@
 // Presentation profiles only. Native users, playlists and media permissions remain authoritative.
 export const managedChannels=[{
- slug:'planet-derrty',name:'PLANET DERRTY',byline:'Derrty Entertainment · Music. Artists. Culture.',
+ slug:'planet-derrty',directoryListed:false,name:'PLANET DERRTY',byline:'Derrty Entertainment · Music. Artists. Culture.',
  href:'/channel/planet-derrty',portrait:'/channels/planet-derrty/cosmos.webp',
  description:'A collection of music from Derrty Entertainment artists, curated and presented on Divine Media.',
  ownerId:1,playlistId:372,previews:[{"avideoId": 39, "title": "Check", "artist": "St. Lunatics", "audioUrl": "/audio-previews/check-full-c34f4197dd.mp3", "publicFull": true, "duration": "00:04:28"}, {"avideoId": 68, "title": "Get Low 2 Da Flo", "artist": "St. Lunatics", "audioUrl": "/audio-previews/get-low-2-da-flo-90-b448afd08b.mp3"}],recordIds:Array.from({length:31},(_,i)=>i+39)
