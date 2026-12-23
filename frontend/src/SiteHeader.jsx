@@ -6,7 +6,7 @@ import {usePlatform} from './PlatformContext.jsx';
 import {readCurrentTheme,persistTheme} from '../shared/theme.mjs';
 import {Menu,X,ArrowUp,ArrowLeft,ArrowUpRight,Compass,Clapperboard,Headphones,Users,Upload,Library,UserRound,Search} from './GlassIcons.jsx';
 import './site-header.css';
-const explore=[['/','Discover','The Spotlight and new releases',Compass],['/watch','Watch','Films, performances and stories',Clapperboard],['/listen','Listen','Music and listening rooms',Headphones],['/creators','Creators','Artists, channels and playlists',Users],['/live','Live','Broadcasts and live events',Clapperboard],['/categories','Categories','Explore the media catalog',Library]];
+const explore=[['/','Discover','The Spotlight and new releases',Compass],['/watch','Watch','Films, performances and stories',Clapperboard],['/listen','Listen','Music and listening rooms',Headphones],['/creators','Directory','Artists, channels and playlists',Users],['/live','Live','Broadcasts and live events',Clapperboard],['/categories','Categories','Explore the media catalog',Library]];
 const create=[['/creator','Digital Portal','Your creative workspace',Upload],['/creator/upload','Upload media','Files, links and thumbnails',Upload],['/creator/catalog','Catalog & EPK','Credits, readiness and press kits',Library],['/library/playlists','Your playlists','Organize your collections',Headphones]];
 export default function SiteHeader({theme,onTheme,query,setQuery}){
  const[showTop,setShowTop]=useState(false),top=useRef(null);
