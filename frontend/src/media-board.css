@@ -2,3 +2,5 @@
 .dm-native-article{max-width:86ch;margin:0 auto;padding:40px clamp(22px,5vw,70px);line-height:1.85;color:#ced2dc}.dm-native-article h1{font-family:'DM Sans',Arial,sans-serif;font-size:clamp(30px,4vw,56px);line-height:1.15;letter-spacing:-.035em;color:white;overflow-wrap:anywhere}.dm-native-article p{white-space:pre-line}.dm-native-article a{color:#a4ddff;overflow-wrap:anywhere}
 
 .dm-timed-tools button{background:#ffffff08}
+/* Keep audio appearance and document tools below the floating header controls. */
+.dm-media-board .dm-audio-presentation{padding-top:82px}.dm-media-board :is(.dm-native-article,.dm-file-preview){padding-top:82px}
