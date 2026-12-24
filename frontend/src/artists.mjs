@@ -2,8 +2,8 @@ import {tdubboArtist} from './tdubbo-artist.mjs';
 import {lunaticsArtists} from './lunatics-artists.mjs';
 // Approved public presentation only. No masters, private soundtrack files or download grants.
 export const featuredArtists=[{
- slug:'murphy-lee',name:'Murphy Lee',nativeUserId:7,brand:{wordmarkStyle:'condensed',fontFamily:'Anton',fontMatch:'Condensed display approximation inspired by the supplied release poster',ink:'#FFFFFF',surface:'#000000'},byline:'National recording artist · St. Lunatics',
- description:'Music, film, and the artwork behind the releases. Explore Murphy Lee’s world, presented by Divine Media.',
+ slug:'murphy-lee',name:'Murphy Lee',fullName:'Tohri “Murphy Lee” Harper',nativeUserId:7,brand:{wordmarkStyle:'condensed',fontFamily:'Anton',fontMatch:'Condensed display approximation inspired by the supplied release poster',ink:'#FFFFFF',surface:'#000000'},byline:'National recording artist · St. Lunatics',
+ description:'Tohri “Murphy Lee” Harper. Music, film, and the artwork behind the releases. Explore Murphy Lee’s world, presented by Divine Media.',
  portrait:'/artists/murphy-lee/portrait.webp',header:'/artists/murphy-lee/studio-background.webp',heroFullBleed:true,store:'https://store.newmurph.com/',
  profileSources:[{name:'IMDb',href:'https://www.imdb.com/name/nm1197337/'}],
  artworkCredit:'Artwork by Divine Creative Group',

@@ -315,11 +315,13 @@
     "memberOf": "St. Lunatics",
     "role": "Artist · Producer · Co-Founder, Start the Peace",
     "roleSource": "Owner-provided biography; Start the Peace official team page.",
-    "profileSummary": "KyJuan Cleveland is a St. Lunatics artist, filmmaker, event curator and community organizer, and producer/co-founder of Start the Peace.",
+    "profileSummary": "Robert “Kyjuan” Cleveland is a St. Lunatics artist, filmmaker, event curator and community organizer, and producer/co-founder of Start the Peace.",
     "aliases": [
-      "KyJuan",
-      "KyJuan Cleveland"
-    ]
+      "Kyjuan",
+      "Robert Cleveland",
+      "Robert “Kyjuan” Cleveland"
+    ],
+    "fullName": "Robert “Kyjuan” Cleveland"
   },
   {
     "id": "draft-9a9b832e1d2e",
@@ -413,7 +415,13 @@
     "nativeUserId": null,
     "clientId": null,
     "projectIds": [],
-    "credits": []
+    "credits": [],
+    "fullName": "Tohri “Murphy Lee” Harper",
+    "aliases": [
+      "Murphy Lee",
+      "Tohri Harper",
+      "Tohri “Murphy Lee” Harper"
+    ]
   },
   {
     "id": "draft-24fe71b23cd0",

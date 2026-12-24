@@ -4,7 +4,7 @@ Canonical route: `/artists/kyjuan`. The existing managed profile and branded pla
 
 ## Biography
 
-Uses the owner-provided KyJuan Cleveland biography and the official team description at https://startthepeace.com/ . Role: artist, producer and co-founder of Start the Peace. Includes event curation, filmmaking, community organizing, youth engagement and creative partnerships. The creator roster uses the same role and summary. Existing St. Lunatics and Start the Peace channel relationships remain linked.
+Uses the owner-provided Robert “Kyjuan” Cleveland biography and the official team description at https://startthepeace.com/ . Role: artist, producer and co-founder of Start the Peace. Includes event curation, filmmaking, community organizing, youth engagement and creative partnerships. The creator roster uses the same role and summary. Existing St. Lunatics and Start the Peace channel relationships remain linked.
 
 ## Selected catalog references
 
